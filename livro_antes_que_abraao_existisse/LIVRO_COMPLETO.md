@@ -79,15 +79,23 @@ O Pai falou. A Palavra saiu. O Espírito pairou sobre as águas escuras.
 
 Assim começou o tempo. Não houve luta contra monstros antigos nem caos que nos resistisse; o nada obedeceu à voz que o chamou à existência. A terra era sem forma e vazia, coberta pela face do abismo, e ali mesmo o Espírito se movia como quem prepara uma casa antes de acender a lâmpada. Quando o Pai ordenou que houvesse luz, fui Eu a voz que cortou as trevas. A luz brotou sem esforço. Tudo o que passou a existir veio por meio de mim, e sem mim nada do que foi feito se fez.
 
-Nos seis dias da obra, agimos em concórdia indivisível. O Pai planejou cada limite, Eu pronunciei cada ordem e sustentei cada peso, e o Espírito adornou os céus e encheu de fôlego tudo o que respira. Estendemos a abóbada acima das águas. Separamos o seco do mar profundo e marcamos na areia o limite que as ondas não poderiam cruzar. Chamamos a erva verde, as árvores frutíferas com semente segundo a sua espécie, o sol para governar o dia, a lua e a multidão incontável das estrelas para vigiar a noite. Nenhuma estrela sabe seu próprio nome, mas todas respondem quando são chamadas. Povoamos as águas com grandes monstros marinhos e cardumes rápidos; enchemos os céus de asas; fizemos surgir da terra os répteis, o gado e os animais selvagens.
+Nos seis dias da obra, agimos em concórdia indivisível. O Pai planejou cada limite, Eu pronunciei cada ordem e sustentei cada peso, e o Espírito adornou os céus e encheu de fôlego tudo o que respira.
+
+Estendemos a abóbada acima das águas. Separamos o seco do mar profundo e marcamos na areia o limite que as ondas não poderiam cruzar. Chamamos a erva verde, as árvores frutíferas com semente segundo a sua espécie, o sol para governar o dia, a lua e a multidão incontável das estrelas para vigiar a noite.
+
+Nenhuma estrela sabe seu próprio nome, mas todas respondem quando são chamadas. Povoamos as águas com grandes monstros marinhos e cardumes rápidos; enchemos os céus de asas; fizemos surgir da terra os répteis, o gado e os animais selvagens.
 
 Olhamos para cada obra da nossa mão. Tudo era bom.
 
 Mas faltava a coroa da casa. Faltava o rosto que refletisse a nossa glória sobre o barro.
 
-Então falamos no conselho da nossa própria unidade: façamos o homem à nossa imagem, conforme a nossa semelhança. Nós o formamos com proximidade e cuidado de oleiro. Inclinei-me sobre o chão úmido e moldei o pó da terra com precisão. O corpo jazia quieto sobre o solo, perfeito em cada junta e ainda mudo. Então sopramos em suas narinas o fôlego de vida, e o Espírito despertou aquele barro para que se tornasse alma vivente. Ele respirou e passou a viver diante de nós.
+Então falamos no conselho da nossa própria unidade: façamos o homem à nossa imagem, conforme a nossa semelhança. Não usamos mãos de carne, pois o Deus invisível ainda não havia tomado corpo humano; essas mãos só seriam formadas muitos séculos depois.
 
-Plantamos um jardim no Éden, para o oriente, e ali colocamos o homem que havíamos formado. Quatro rios regavam o pomar fértil. Árvores agradáveis à vista e boas para alimento cresciam sob luz mansa. No meio do jardim erguiam-se duas árvores singulares: a árvore da vida, sinal da comunhão que nunca se esgota, e a árvore do conhecimento do bem e do mal, marco da obediência livre diante do Criador. Demos ao homem o domínio sobre os peixes, as aves e toda a terra. Demos a ele a missão de cultivar e guardar o solo. E, porque não era bom que vivesse só, fizemos cair sobre ele um sono profundo, tomamos uma de suas costelas e edificamos a mulher, carne da sua carne e ossos dos seus ossos, para que ambos andassem em paz sob o mesmo jugo de amor e fidelidade.
+Pelo poder criador que sustenta o universo, formamos o homem do pó da terra. O corpo jazia quieto sobre o solo, perfeito em cada junta e ainda mudo. Então sopramos em suas narinas o fôlego de vida, e o Espírito despertou aquele barro para que se tornasse alma vivente. Ele respirou e passou a viver diante de nós.
+
+Plantamos um jardim no Éden, para o oriente, e ali colocamos o homem que havíamos formado. Quatro rios regavam o pomar fértil. Árvores agradáveis à vista e boas para alimento cresciam sob luz mansa. No meio do jardim erguiam-se duas árvores singulares: a árvore da vida, sinal da comunhão que nunca se esgota, e a árvore do conhecimento do bem e do mal, marco da obediência livre diante do Criador.
+
+Demos ao homem o domínio sobre os peixes, as aves e toda a terra, e a missão de cultivar e guardar o solo. E, porque não era bom que vivesse só, fizemos cair sobre ele um sono profundo, tomamos uma de suas costelas e edificamos a mulher, carne da sua carne e ossos dos seus ossos, para que ambos andassem em paz sob o mesmo jugo de amor e fidelidade.
 
 No sétimo dia, descansamos. Não por fadiga, pois o Deus eterno não se cansa nem perde forças; cessamos a obra da criação porque a casa estava pronta e cheia de glória. Tudo era muito bom. No frescor da viração do dia, Eu descia ao jardim para andar com eles, e nenhuma sombra se interpunha entre a nossa santidade e o coração humano.
 
@@ -115,7 +123,9 @@ Mas antes mesmo de fechar a porta do jardim, pronunciei a promessa diante da ser
 
 Porei inimizade entre ti e a mulher, e entre a tua descendência e o seu descendente. Este te ferirá a cabeça, e tu lhe ferirás o calcanhar.
 
-Ali, no chão ferido da rebelião, ergueu-se o primeiro anúncio da minha própria descida. A serpente não venceria pelo silêncio eterno nem a criação seria abandonada às trevas. A guerra teria um alvo e um desfecho. Haveria uma semente nascida de mulher, uma linhagem de carne e sangue, que entraria na luta contra o enganador. O calcanhar seria ferido. A ferida seria real, funda e sangrenta, pertencente ao corpo humano que Eu mesmo haveria de tomar no tempo determinado pelo Pai. Mas o golpe final não pertenceria ao veneno da serpente; pertenceria ao pé que lhe esmagaria a cabeça até o pó.
+Ali, no chão ferido da rebelião, ergueu-se o primeiro anúncio da minha própria descida. A serpente não venceria pelo silêncio eterno nem a criação seria abandonada às trevas. A guerra teria um alvo e um desfecho.
+
+Haveria uma semente nascida de mulher, uma linhagem de carne e sangue, que entraria na luta contra o enganador. O calcanhar seria ferido. A ferida seria real, funda e sangrenta, pertencente ao corpo humano que Eu mesmo haveria de tomar no tempo determinado pelo Pai. Mas o golpe final pertenceria ao pé que lhe esmagaria a cabeça até o pó.
 
 Eles ainda tentavam cobrir a vergonha com folhas secas que murcham ao sol. Eu lhes dei outro sinal antes de expulsá-los.
 
@@ -141,7 +151,9 @@ A criatura partiu para o exílio dos espinhos e do suor. Nós permanecemos no pr
 
 O exílio fora do Éden multiplicou o pó e a violência sobre a terra.
 
-Os séculos correram entre altares erguidos em esperança e cidades levantadas em soberba. O dilúvio lavou a terra corrompida, enquanto a arca flutuava sobre o juízo das águas para preservar uma semente viva. Depois vieram os tijolos cozidos e o betume de Babel, onde os filhos dos homens tentaram erguer uma torre que tocasse os céus e fizesse famoso o próprio nome. O Pai, Eu e o Espírito descemos para confundir suas línguas e espalhá-los pela face da terra. A humanidade dispersa erguia deuses de madeira e pedra, mas não podia apagar a promessa que havíamos pronunciado no jardim.
+Os séculos correram entre altares erguidos em esperança e cidades levantadas em soberba. O dilúvio lavou a terra corrompida, enquanto a arca flutuava sobre o juízo das águas para preservar uma semente viva.
+
+Depois vieram os tijolos cozidos e o betume de Babel, onde os filhos dos homens tentaram erguer uma torre que tocasse os céus e fizesse famoso o próprio nome. O Pai, Eu e o Espírito descemos para confundir suas línguas e espalhá-los pela face da terra. A humanidade dispersa erguia deuses de madeira e pedra, mas não podia apagar a promessa que havíamos pronunciado no jardim.
 
 Em meio às nações idólatras, além do rio Eufrates, escolhemos um homem idoso cuja mulher era estéril.
 
@@ -149,7 +161,9 @@ Abrão não nos procurou. Nós o chamamos em Ur dos caldeus e em Harã, no conse
 
 Não havia merecimento naquele barro cansado. Havia somente a nossa fidelidade.
 
-Os anos passaram sobre as tendas de Canaã, e o ventre de Sarai continuou fechado como pedra seca. Quando Abrão temeu ficar sem herdeiro, levamo-lo para fora da tenda sob o céu escuro e mandamos que contasse as estrelas, se é que podia contá-las. Assim seria a sua descendência. Ele creu no Senhor, e isso lhe foi creditado como justiça. Naquela mesma aliança, quando as trevas caíram sobre os animais partidos ao meio, não exigimos que Abrão atravessasse o corredor de sangue para garantir a promessa com força própria. Nós mesmos passamos entre as metades como fogareiro fumegante e tocha de fogo. O juramento repousava sobre a nossa própria imutabilidade, e a bênção prometida às nações apontava para um único descendente, não para muitos, pois apontava para mim.
+Os anos passaram sobre as tendas de Canaã, e o ventre de Sarai continuou fechado como pedra seca. Quando Abrão temeu ficar sem herdeiro, levamo-lo para fora da tenda sob o céu escuro e mandamos que contasse as estrelas, se é que podia contá-las. Assim seria a sua descendência. Ele creu no Senhor, e isso lhe foi creditado como justiça.
+
+Naquela mesma aliança, quando as trevas caíram sobre os animais partidos ao meio, não exigimos que Abrão atravessasse o corredor de sangue para garantir a promessa com força própria. Nós mesmos passamos entre as metades como fogareiro fumegante e tocha de fogo. O juramento repousava sobre a nossa própria fidelidade imutável, e a bênção prometida às nações apontava para um único descendente, pois apontava para mim.
 
 Anos depois, no calor do dia, apareci a Abraão junto aos carvalhos de Manre.
 
@@ -209,7 +223,9 @@ Quando o carneiro ardeu em fumaça sobre a lenha de Moriá, Eu contemplava com o
 
 Os filhos de Abraão desceram ao Egito em tempo de fome e ali multiplicaram-se como a areia do mar.
 
-Quatrocentos e trinta anos se completavam desde o início da habitação do povo em terra estranha, e sob um novo rei que não conhecia José o chicote de Faraó caiu sobre os ombros de Israel com tijolos, palha e dura servidão. O povo gemia debaixo da opressão, e o seu clamor subiu até nós. Não havíamos esquecido a aliança feita com Abraão, Isaque e Jacó. No deserto de Midiã, junto ao monte de Deus, manifestei-me a Moisés no meio de uma sarça que ardia em fogo sem jamais se consumir. Quando ele perguntou qual era o meu nome para responder aos filhos de Israel, ouviu a mesma voz que havia chamado os mundos à existência: Eu Sou o que Sou.
+Quatrocentos e trinta anos se completavam desde o início da habitação do povo em terra estranha, e sob um novo rei que não conhecia José o chicote de Faraó caiu sobre os ombros de Israel com tijolos, palha e dura servidão. O povo gemia debaixo da opressão, e o seu clamor subiu até nós.
+
+Não havíamos esquecido a aliança feita com Abraão, Isaque e Jacó. No deserto de Midiã, junto ao monte de Deus, manifestei-me a Moisés no meio de uma sarça que ardia em fogo sem jamais se consumir. Quando ele perguntou qual era o meu nome para responder aos filhos de Israel, ouviu a mesma voz que havia chamado os mundos à existência: Eu Sou o que Sou.
 
 Eu não precisava de combustível do Egito nem de força emprestada do pó. O fogo eterno ardia em si mesmo, e ainda assim descemos para livrar o nosso povo com braço estendido.
 
@@ -223,7 +239,9 @@ Eles o guardariam até o décimo quarto dia do primeiro mês e o imolariam ao ca
 
 Quando a meia-noite desceu sobre o Egito, o sangue falava onde as palavras humanas não podiam defender ninguém.
 
-O destruidor percorreu cada rua, dos palácios de Faraó às prisões mais escuras, ferindo todo primogênito da terra. Mas onde o sangue estava aspergido sobre a madeira da porta, Eu passei por cima da casa. Não entrei para destruir. O juízo santo não foi anulado nem esquecido; caiu sobre o cordeiro inocente que morrera antes da meia-noite. A porta marcada pelo sangue tornou-se o único abrigo entre a ira justa de Deus e o pecador merecedor da morte. Naquela noite escura, o sangue na madeira já anunciava a hora em que Eu mesmo, o Cordeiro de Deus, seria sacrificado como a verdadeira Páscoa do meu povo.
+O destruidor percorreu cada rua, dos palácios de Faraó às prisões mais escuras, ferindo todo primogênito da terra. Mas onde o sangue estava aspergido sobre a madeira da porta, Eu passei por cima da casa e não entrei para destruir. O juízo santo caiu sobre o cordeiro inocente que morrera antes da meia-noite.
+
+A porta marcada pelo sangue tornou-se o único abrigo entre a ira justa de Deus e o pecador merecedor da morte. Naquela noite escura, o sangue na madeira já anunciava a hora em que Eu mesmo, o Cordeiro de Deus, seria sacrificado como a verdadeira Páscoa do meu povo.
 
 Ao romper da manhã, Israel saiu carregando a massa sem fermento. Atrás deles ficaram os carros quebrados de Faraó nas águas do mar aberto, onde o Espírito soprou um vento forte durante toda a noite para dividir o abismo e depois devolveu as ondas sobre os perseguidores.
 
@@ -233,7 +251,9 @@ Quando o povo olhou para a terra árida e desejou voltar às panelas de carne do
 
 O povo perguntou o que era aquilo, e Moisés respondeu que era o pão que o Senhor lhes dava para comer.
 
-Dia após dia, durante quarenta anos, o maná caiu do céu sem ser semeado por lavradores nem colhido por foices. Quem muito colhia não tinha sobra, e quem pouco colhia não tinha falta. Era um alimento diário para ensinar que o homem não vive só de pão, mas de tudo o que procede da boca de Deus. Ainda assim, aquele pão do deserto apodrecia de um dia para o outro, e todos os que dele comeram morreram na areia. Eles ainda não sabiam que Eu era o verdadeiro pão que desce do céu para dar vida ao mundo, e que o Espírito guardaria para sempre todo aquele que viesse a mim sem nunca mais ter fome.
+Dia após dia, durante quarenta anos, o maná caiu do céu sem ser semeado por lavradores nem colhido por foices. Quem muito colhia não tinha sobra, e quem pouco colhia não tinha falta. Era um alimento diário para ensinar que o homem não vive só de pão, mas de tudo o que procede da boca de Deus.
+
+Ainda assim, aquele pão do deserto apodrecia de um dia para o outro, e todos os que dele comeram morreram na areia. Eles ainda não sabiam que Eu era o verdadeiro pão que desce do céu para dar vida ao mundo, e que o Espírito guardaria para sempre todo aquele que viesse a mim sem nunca mais ter fome.
 
 Mais adiante, em Refidim, faltou água para beber, e a sede incendiou a revolta do povo contra Moisés.
 
@@ -253,11 +273,15 @@ Mas separando o Lugar Santo do Lugar Santíssimo pendia um véu espesso de azul,
 
 Aquele véu proclamava em silêncio uma verdade temível: o caminho para o Lugar Santíssimo ainda não estava aberto.
 
-Apenas uma vez por ano, no Dia da Expiação, o sumo sacerdote despia suas vestes gloriosas, vestia linho simples, imolava um novilho por seus próprios pecados e dois bodes pelo povo. Com um incensário de brasas ardentes para cobrir a arca em fumaça e com sangue fresco na ponta dos dedos, ele cruzava a cortina espessa tremendo diante da glória que repousava sobre o propiciatório. Ele aspergia o sangue sete vezes sobre a tampa de ouro onde a Lei quebrada dormia dentro da arca. Depois, punha as duas mãos sobre a cabeça do outro bode vivo, confessava sobre ele todas as iniquidades e transgressões de Israel e o enviava para longe, para uma terra solitária no deserto, levando para fora do arraial a culpa da congregação.
+Apenas uma vez por ano, no Dia da Expiação, o sumo sacerdote despia suas vestes gloriosas, vestia linho simples, imolava um novilho por seus próprios pecados e dois bodes pelo povo. Com um incensário de brasas ardentes para cobrir a arca em fumaça e com sangue fresco na ponta dos dedos, ele cruzava a cortina espessa tremendo diante da glória que repousava sobre o propiciatório.
+
+Ele aspergia o sangue sete vezes sobre a tampa de ouro onde a Lei quebrada dormia dentro da arca. Depois, punha as duas mãos sobre a cabeça do outro bode vivo, confessava sobre ele todas as iniquidades e transgressões de Israel e o enviava para longe, para uma terra solitária no deserto, levando para fora do arraial a culpa da congregação.
 
 Ano após ano, o sangue voltava a correr. O sumo sacerdote entrava, saía e no ano seguinte precisava voltar a entrar. Os touros e bodes jamais podiam remover pecados; a Lei trazia apenas a sombra dos bens futuros, não a imagem exata das coisas.
 
-E, no entanto, em cada umbral marcado de vermelho, em cada manhã de maná sobre o orvalho, em cada fio de água nascendo da pedra ferida e em cada cortina do Tabernáculo erguida no deserto, o nosso propósito avançava em direção à carne. O sangue nos umbrais anunciava o Cordeiro; o pão no chão anunciava o corpo entregue; a rocha partida anunciava a ferida que abriria fontes de água viva; e o véu bordado de querubins aguardava a hora em que seria rasgado de alto a baixo, não por mãos de sacerdotes mortais, mas pelo braço do próprio Deus.
+E, no entanto, em cada umbral marcado de vermelho, em cada manhã de maná sobre o orvalho, em cada fio de água nascendo da pedra ferida e em cada cortina do Tabernáculo erguida no deserto, o nosso propósito avançava em direção à carne.
+
+O sangue nos umbrais anunciava o Cordeiro; o pão no chão anunciava o corpo entregue; a rocha partida anunciava a ferida que abriria fontes de água viva. E o véu bordado de querubins aguardava a hora em que seria rasgado de alto a baixo, não por mãos de sacerdotes mortais, mas pelo braço do próprio Deus.
 
 #### Âncoras Bíblicas deste Capítulo
 
@@ -272,29 +296,31 @@ E, no entanto, em cada umbral marcado de vermelho, em cada manhã de maná sobre
 
 A entrada na terra prometida não sarou o coração rebelde de Israel.
 
-Durante os dias dos juízes, o povo caía diante dos ídolos das nações vizinhas, colhia a opressão dos inimigos, clamava por livramento e logo voltava ao mesmo barro de desobediência. Cada homem fazia o que parecia reto aos seus próprios olhos. Depois pediram um rei como todas as nações ao redor, rejeitando o nosso governo direto. Saul ergueu-se alto nos ombros, mas caiu na própria soberba. Então voltamos o olhar para Belém de Judá e escolhemos o filho caçula de Jessé, escondido atrás das ovelhas no campo.
+Durante os dias dos juízes, o povo caía diante dos ídolos das nações vizinhas, colhia a opressão dos inimigos, clamava por livramento e logo voltava ao mesmo barro de desobediência. Cada homem fazia o que parecia reto aos seus próprios olhos.
+
+Depois pediram um rei como todas as nações ao redor, rejeitando o nosso governo direto. Saul ergueu-se alto nos ombros, mas caiu na própria soberba. Então voltamos o olhar para Belém de Judá e escolhemos o filho caçula de Jessé, escondido atrás das ovelhas no campo.
 
 Quando Samuel derramou o chifre de azeite sobre a cabeça de Davi, o Espírito do Senhor apoderou-se dele daquele dia em diante.
 
-Davi foi guerreiro e rei em Israel, mas recebeu também a unção do doce salmista. O meu Espírito falava por sua boca, de modo que a minha palavra esteve em sua língua. Muito antes de a carne ser formada no ventre em Belém, o Espírito de Cristo já habitava os profetas e cantores de Israel, testificando de antemão os sofrimentos que haviam de vir sobre mim e as glórias que se seguiriam. Davi pesquisava e dedilhava as cordas da harpa, muitas vezes sem medir toda a altura e toda a profundidade do que o Espírito derramava em suas mãos.
+Davi foi guerreiro e rei em Israel, mas recebeu também a unção do doce salmista. O meu Espírito falava por sua boca, de modo que a minha palavra esteve em sua língua.
 
-Quando Davi descansou em seu palácio de cedro e quis construir uma casa para a arca da aliança, enviamos o profeta Natã com uma palavra que virou a intenção do rei pelo avesso.
+Muito antes de a carne ser formada no ventre em Belém, o Espírito de Cristo já habitava os profetas e cantores de Israel. Ele testificava de antemão os sofrimentos que haviam de vir sobre mim e as glórias que se seguiriam. Davi dedilhava as cordas da harpa sem medir toda a altura nem toda a profundidade do que o Espírito derramava em suas mãos.
 
-Não seria Davi quem construiria uma casa para Deus. Nós construiríamos uma casa para Davi.
+Quando o rei descansou em seu palácio de cedro e quis erguer um templo para a arca da aliança, enviamos o profeta Natã com uma palavra que virou seu intento pelo avesso. Não seria Davi quem edificaria uma casa para Deus. Nós edificaríamos uma casa para Davi.
 
-Quando os teus dias se cumprirem e descansares com teus pais, levantarei depois de ti a tua descendência, que procederá de ti, e estabelecerei o seu reino. Ele edificará uma casa ao meu nome, e Eu estabelecerei o trono do seu reino para sempre. Eu lhe serei por pai, e ele me será por filho. A tua casa e o teu reino permanecerão firmes para sempre diante de mim; o teu trono será estabelecido para sempre.
+Quando os dias do rei se cumprissem junto a seus pais, o Pai levantaria depois dele a sua semente e firmaria o seu trono para sempre. Eu e o Pai agiríamos ali em concórdia eterna: o Pai seria Pai para esse herdeiro prometido, e o Filho reinaria diante da nossa face sem que a coroa jamais se partisse.
 
-Davi assentou-se diante do Senhor maravilhado, e Israel cantou a esperança do Rei prometido. Mas enquanto a nação imaginava apenas espadas de ferro e fronteiras alargadas sobre os filisteus, o meu Espírito guiava a pena e o canto do rei por dois caminhos que pareciam irreconciliáveis aos olhos humanos: uma coroa eterna nas alturas e um pó ensanguentado fora dos muros.
+Davi assentou-se maravilhado diante dessa promessa, e Israel cantou a vinda do Rei ungido. Enquanto a nação esperava apenas espadas de ferro e fronteiras alargadas sobre os filisteus, o meu Espírito guiava a harpa do rei por dois caminhos que os olhos humanos não sabiam conciliar: um trono firme nos céus e um pó ensanguentado fora dos muros.
 
-Primeiro, fizemos soar a trombeta do trono.
+Primeiro, fizemos soar a trombeta do trono sobre o monte santo de Sião.
 
-Por que se amotinam as nações, e os povos tramam em vão? Os reis da terra se levantam e os príncipes conspiram juntos contra o Senhor e contra o seu Ungido. Mas Aquele que habita nos céus se ri. Nós já constituímos o nosso Rei sobre Sião, o nosso santo monte. A palavra eterna ecoou na boca do salmista: Tu és meu Filho; hoje Te gerei. Pede-me, e Eu Te darei as nações por herança, e os confins da terra por tua possessão.
+As nações se amotinavam, os povos tramavam em vão e os príncipes conspiravam contra o Senhor e contra o seu Ungido. Mas Aquele que habita nos céus ria das suas ameaças. O Pai já me havia constituído Rei sobre Sião; Eu era o Filho gerado antes dos séculos, a quem pertenciam as nações por herança e os confins da terra por possessão.
 
-E mais alto ainda subiu o canto de Davi quando o Espírito lhe revelou a conversa eterna no santuário celeste.
+Mais alto ainda subiu o cântico de Davi quando o Espírito lhe revelou a palavra eterna no santuário celeste.
 
-Disse o Senhor ao meu Senhor: assenta-te à minha direita, até que Eu ponha os teus inimigos por estrado dos teus pés. O Senhor jurou e não se arrependerá: Tu és sacerdote para sempre, segundo a ordem de Melquisedeque.
+Davi ouviu o Pai dizer ao seu Senhor que se assentasse à sua direita até que os inimigos fossem postos por estrado dos seus pés. Ouviu também o juramento imutável de que esse Rei seria sacerdote para sempre, segundo a ordem de Melquisedeque.
 
-Davi chamou de Senhor aquele que nasceria da sua própria linhagem. Ele viu um Rei que empunharia o cetro sobre a terra e entraria no céu como sacerdote eterno, unindo em si mesmo o trono de Judá e o altar do perdão. As nações tremiam diante desse Ungido, e os reis da terra eram advertidos a beijar o Filho para que não perecessem no caminho.
+O próprio Davi chamou de Senhor aquele que nasceria da sua linhagem. Ele contemplou de longe um Rei que empunharia o cetro sobre a terra e entraria no céu como sacerdote eterno, unindo em si mesmo o trono de Judá e o altar do perdão. As nações tremiam diante desse Ungido, e os reis da terra eram advertidos a beijar o Filho para que não perecessem no caminho.
 
 Então a harpa mudou de tom.
 
@@ -306,29 +332,29 @@ Mas o Espírito de Cristo que estava nele via a hora determinada pelo Pai. Na qu
 
 Deus meu, Deus meu, por que me desamparaste?
 
-Cada verso desse cântico de desamparo foi escrito como quem traça os cravos antes mesmo de Roma existir, séculos antes de os impérios da terra erguerem cruzes pelas estradas.
+Cada verso desse cântico de desamparo foi composto séculos antes de os impérios da terra erguerem cruzes pelas estradas. Ali estava desenhada a minha futura vergonha diante dos homens: feito opróbrio e desprezado do povo, cercado por zombadores que meneavam a cabeça e desafiavam o Senhor a livrar aquele em quem dizia confiar.
 
-Eu sou verme e não homem, opróbrio dos homens e desprezado do povo. Todos os que me veem zombam de mim; estendem os lábios e meneiam a cabeça, dizendo: confiou no Senhor, que o livre; salve-o, pois nele tem prazer.
+Enquanto Davi tocava sua harpa no palácio de Jerusalém, a profecia descia ainda mais fundo nas dores daquela agonia vindoura.
 
-Enquanto Davi cantava no palácio de Jerusalém, a profecia descia ainda mais fundo nas dores daquela agonia futura.
+Pela boca do salmista, Eu já via os touros fortes de Basã cercando-me como leões famintos. Via a água da minha força derramar-se no chão, todos os meus ossos se desconjuntarem e o coração derreter-se como cera dentro do peito. Via o vigor secar como um caco de barro e a língua pegar-se ao céu da boca no pó da morte.
 
-Cercam-me muitos touros; touros fortes de Basã me rodeiam. Abrem contra mim a sua boca, como leão que despedaça e ruge. Como água me derramei, e todos os meus ossos se desconjuntaram; o meu coração é como cera, derreteu-se no meio das minhas entranhas. A minha força secou como um caco de barro, e a minha língua se pega ao céu da boca; assim me puseste no pó da morte.
+Nenhuma palavra foi posta ali por simples enfeite poético. O Espírito conduziu a mão do rei para traçar o deslocamento das juntas sob o próprio peso, a sede ardente da carne exausta e o cerco implacável dos cães e dos malfeitores.
 
-Nenhuma palavra foi posta ali ao acaso poético. O Espírito conduziu a mão do rei para descrever o deslocamento das juntas sob o próprio peso, a sede ardente da carne exausta e o cerco dos cães e dos malfeitores.
+Eu sabia que minhas mãos e meus pés seriam traspassados. Eu sabia que todos os meus ossos poderiam ser contados enquanto os inimigos me contemplavam. Eu sabia que repartiriam entre si as minhas vestes e lançariam sortes sobre a minha túnica, séculos antes de qualquer soldado lançar dados ao pé da cruz.
 
-Traspassaram-me as mãos e os pés. Posso contar todos os meus ossos. Eles me olham e ficam a contemplar-me. Repartem entre si as minhas vestes, e sobre a minha túnica lançam sortes.
-
-O rei que governava em Sião olhou para essas palavras e soube que falava de outro maior do que ele, ainda que não visse o rosto do governador romano nem a madeira da colina da caveira. Ele cantou a vergonha do justo abandonado pelos seus, e no mesmo salmo viu o livramento chegar depois da morte, quando o nome do Pai seria anunciado aos irmãos no meio da congregação e todos os confins da terra se lembrariam e se converteriam ao Senhor.
+O rei que governava em Sião olhou para essas palavras e compreendeu que falava de outro maior do que ele, ainda que não visse o rosto do governador estrangeiro nem a madeira da colina da caveira. Ele cantou a angústia do justo entregue à morte e, no mesmo cântico, viu o livramento irromper depois da sepultura, quando o nome do Pai seria anunciado aos irmãos e todos os confins da terra se converteriam ao Senhor.
 
 Havia ainda outro selo gravado na harpa de Davi para que ninguém confundisse a entrega com derrota final.
 
-Em outro cântico de confiança, o Espírito fez o rei olhar além da própria sepultura em Jerusalém. Davi morreu, foi sepultado junto a seus pais, e a sua carne conheceu a corrupção da terra no túmulo que permaneceu entre o povo por gerações. Mas como era profeta e sabia que Deus lhe havia jurado com juramento fazer assentar um dos seus descendentes sobre o seu trono, ele previu e falou da ressurreição que haveria de acontecer.
+Em outro cântico de confiança, o Espírito fez o rei olhar além da própria sepultura em Jerusalém. Davi morreu, foi sepultado junto a seus pais, e a sua carne conheceu a corrupção da terra no túmulo que permaneceu entre o povo por gerações. Mas como era profeta e sabia que Deus lhe havia jurado fazer assentar um dos seus descendentes sobre o seu trono, ele previu a ressurreição que o Pai e o Espírito realizariam ao terceiro dia.
 
-Pois não deixarás a minha alma na morte, nem permitirás que o teu Santo veja corrupção.
+A minha alma não seria deixada no poder da morte, nem o Santo de Deus veria a corrupção do túmulo.
 
 Assim, a harpa do rei manteve diante de Israel as duas linhas da promessa que os olhos carnais se recusavam a unir. De um lado, o Filho assentado à direita do Pai, herdeiro das nações e sacerdote eterno. Do outro, o Ungido cercado por zombadores, com as mãos furadas, a língua seca no pó da morte e as vestes sorteadas aos pés do madeiro.
 
-Na glória imutável dos céus, antes de tomar carne humana, Eu ouvia os cânticos de Davi subirem do tabernáculo em Sião e, depois, dos pátios do templo em Jerusalém. Cada vez que o povo entoava aqueles salmos sem compreender por inteiro quem clamava ali, o meu propósito permanecia firme. Eu mesmo tomaria aquela língua de barro e aqueles ossos contáveis, entraria naquela agonia que ainda não havia provado e pronunciaria em carne real a primeira palavra do cântico, para que a última palavra fosse vitória até os confins da terra.
+Na glória imutável dos céus, antes de tomar carne humana, Eu ouvia os cânticos de Davi subirem do tabernáculo em Sião e, depois, dos pátios do templo em Jerusalém. O povo entoava aquelas palavras sem alcançar por inteiro quem clamava ali, mas o meu propósito permanecia firme.
+
+Eu mesmo tomaria aquela língua de barro e aqueles ossos contáveis. Entraria naquela agonia que ainda não havia provado e pronunciaria em carne real o primeiro clamor do salmo, para que a última palavra fosse louvor até os confins da terra.
 
 #### Âncoras Bíblicas deste Capítulo
 
@@ -345,59 +371,57 @@ Na glória imutável dos céus, antes de tomar carne humana, Eu ouvia os cântic
 
 Os filhos de Davi receberam o trono e quebraram a aliança.
 
-O reino dividiu-se em duas casas rivais. Reis levantaram altares nos altos e queimaram incenso diante de imagens de madeira e bronze. Os profetas foram enviados de madrugada e de tarde para chamar o povo de volta ao Deus vivo, mas Israel fechou os ouvidos, apedrejou os mensageiros e profanou o templo em Jerusalém. Por fim, a justiça santa trouxe a Assíria sobre Samaria e entregou Judá às mãos de Babilônia. Os muros caíram. A casa de ouro ardeu em fogo. A linhagem real de Davi pareceu um tronco cortado rente ao chão.
+O reino dividiu-se em duas casas rivais. Reis levantaram altares nos altos e queimaram incenso diante de imagens de madeira e bronze. Os profetas foram enviados de madrugada e de tarde para chamar o povo de volta ao Deus vivo, mas Israel fechou os ouvidos, apedrejou os mensageiros e profanou o templo em Jerusalém.
+
+Por fim, a justiça santa trouxe a Assíria sobre Samaria e entregou Judá às mãos de Babilônia. Os muros caíram. A casa de ouro ardeu em fogo. A linhagem real de Davi pareceu um tronco cortado rente ao chão.
 
 Ainda assim, não quebramos a palavra jurada. Enquanto os exilados choravam junto aos rios de Babilônia, o meu Espírito movia homens santos para escrever em rolos de pergaminho os traços exatos daquele que haveria de vir.
 
 No ano em que morreu o rei Uzias, abri os olhos do profeta Isaías dentro do templo.
 
-Ele viu o Senhor assentado num alto e sublime trono, e as abas das vestes enchiam o santuário. Os serafins cobriam o rosto e os pés com suas asas, clamando uns aos outros que santo, santo, santo é o Senhor dos Exércitos, e que toda a terra está cheia da sua glória. Os umbrais das portas moveram-se com a voz do que clamava, e a casa encheu-se de fumaça. Séculos depois, o evangelista João declararia sem rodeios o que Isaías havia visto naquela hora: ele disse essas coisas porque viu a minha glória e falou de mim.
+Ele viu o Senhor assentado num alto e sublime trono, enquanto as abas das vestes enchiam o santuário. Os serafins cobriam o rosto e os pés com suas asas, clamando uns aos outros que santo, santo, santo é o Senhor dos Exércitos e que toda a terra está cheia da sua glória. Os umbrais das portas tremeram, a casa encheu-se de fumaça, e Isaías viu ali a minha glória e falou de mim.
 
-Da boca desse mesmo profeta, diante de reis incrédulos e cercos de exércitos, fizemos ressoar os sinais da vinda do Verbo na carne.
+Da boca desse mesmo profeta, diante de reis incrédulos e cercos de exércitos, fizemos ressoar os sinais da vinda do Verbo na carne. O próprio Senhor daria um sinal claro: a virgem conceberia e daria à luz um filho chamado Emanuel, Deus conosco.
 
-Portanto, o mesmo Senhor vos dará um sinal: eis que a virgem conceberá e dará à luz um filho, e lhe chamará Emanuel, Deus conosco.
+Para um povo acostumado ao medo e à sombra da morte, acendemos uma promessa que nenhum rei mortal de Judá poderia sustentar. Um menino nasceria e um filho seria dado, trazendo sobre os ombros o governo de tudo. Seu nome seria Maravilhoso Conselheiro, Deus Forte, Pai da Eternidade e Príncipe da Paz.
 
-Para um povo acostumado ao medo e à escuridão da morte, acendemos uma promessa que nenhum rei de Judá poderia cumprir por força própria: um menino nos nasceu, um filho se nos deu, e o governo está sobre os seus ombros; e o seu nome será Maravilhoso Conselheiro, Deus Forte, Pai da Eternidade, Príncipe da Paz. O tronco da casa de Jessé havia sido decepado, mas dele brotaria um renovo santo, e sobre esse ramo repousaria em plenitude o Espírito do Senhor: Espírito de sabedoria e de entendimento, Espírito de conselho e de fortaleza, Espírito de conhecimento e de temor do Senhor.
+Embora o tronco da casa de Jessé tivesse sido decepado pelo juízo, dele brotaria um renovo santo. Sobre esse ramo repousaria em plenitude o Espírito do Senhor, trazendo sabedoria, entendimento, conselho, fortaleza, conhecimento e temor de Deus.
 
-Ao mesmo tempo, movemos a pena de Miqueias para apontar o lugar exato do nascimento, longe dos palácios de Jerusalém.
+Ao mesmo tempo, movemos a pena de Miqueias para apontar o berço distante dos palácios de Jerusalém. A pequena Belém Efrata, humilde demais entre os milhares de Judá, daria à luz aquele que governaria Israel e cujas origens já existiam desde os dias da eternidade.
 
-E tu, Belém Efrata, pequena demais para figurar entre os milhares de Judá, de ti me sairá o que há de reinar em Israel, e cujas origens são desde os tempos antigos, desde os dias da eternidade.
+Quem ouvisse apenas essas promessas esperaria estrondo de cavalos e coroa de ouro desde o berço. Mas o mesmo Espírito que ungiu Isaías e Miqueias ergueu também a voz de Zacarias depois do exílio, revelando um Rei que entraria em Sião humilde, justo e salvador, montado num simples jumentinho.
 
-Quem ouvisse apenas essas palavras esperaria estrondo de cavalos e coroa de ouro desde o berço. Mas o Espírito que ungiu Isaías e Miqueias ergueu também a voz de Zacarias, depois do retorno do exílio, para mostrar um Rei que entraria em Jerusalém com vestes de humildade e preço de escravo.
+Zacarias também pesou de antemão o preço que os chefes do povo pagariam pelo Pastor: trinta moedas de prata lançadas ao oleiro na casa do Senhor. E ouviu o Pai ordenar que a espada do juízo despertasse contra o seu Pastor, o homem que é o seu companheiro, ferindo o Pastor para que as ovelhas fossem dispersas.
 
-Alegra-te muito, ó filha de Sião; exulta, ó filha de Jerusalém! Eis que o teu rei vem a ti, justo e salvador, humilde e montado num jumento, num jumentinho, filho de jumenta. E o mesmo Zacarias pesou o valor que os chefes do povo pagariam pelo Pastor: trinta moedas de prata lançadas ao oleiro na casa do Senhor. E ouviu o Pai ordenar que a espada do juízo despertasse contra o seu Pastor, o homem que é o seu companheiro, ferindo o Pastor para que as ovelhas fossem dispersas. E viu o dia em que o Espírito de graça e de súplicas seria derramado sobre a casa de Davi e sobre os habitantes de Jerusalém, para que olhassem para mim, a quem traspassaram, e pranteassem como quem chora por um filho único.
+Ainda assim, viria o dia em que o Espírito de graça e de súplicas seria derramado sobre Jerusalém, e eles olhariam para mim, a quem traspassaram, chorando como quem pranteia por um filho único.
 
 Contudo, o retrato mais claro de toda a antiga aliança ainda estava guardado no meio do rolo de Isaías.
 
-Ali, antes que o menino chorasse na manjedoura, o Pai, Eu e o meu Espírito revelamos em palavra profética o rosto do Servo Sofredor. Nenhum olho humano poderia atribuir tais feridas ao acaso ou à simples maldade dos homens, pois o próprio propósito divino estava impresso em cada linha.
+Ali, antes que o menino chorasse na manjedoura, o Pai, Eu e o meu Espírito revelamos em palavra profética o rosto do Servo Sofredor. Nenhum olho humano poderia atribuir tais feridas ao acaso ou à simples maldade dos homens, pois o nosso próprio propósito estava gravado em cada linha.
 
-Quem creu na nossa pregação, e a quem foi revelado o braço do Senhor?
+Eu sabia que subiria diante do povo como renovo tenro e como raiz saída de terra seca. Não traria beleza exterior nem brilho de corte para atrair olhares vaidosos. Seria desprezado e rejeitado pelos homens, homem de dores e familiarizado com o sofrimento, alguém de quem os próprios seus esconderiam o rosto.
 
-Ele subiria diante de nós como renovo tenro e como raiz saída de terra seca. Não teria parecer nem formosura para atrair olhares vaidosos; nenhuma beleza que fizesse as multidões o desejarem pelo brilho exterior. Seria desprezado e rejeitado pelos homens, homem de dores e que sabe o que é padecer. Como alguém de quem os homens escondem o rosto, seria desprezado, e dele não fariam caso algum.
+Por que o Santo aceitaria tal rosto desfigurado? O rolo de Isaías respondeu sem sombras, séculos antes do pretório e do madeiro.
 
-Mas por que o Santo aceitaria tal rosto desfigurado? O rolo de Isaías respondeu sem sombras, palavra por palavra, séculos antes do pretório e do madeiro.
+Eu tomaria sobre mim as enfermidades deles e carregaria as suas dores. Enquanto os homens me julgassem ferido e oprimido por Deus por culpa própria, seria na verdade pelas transgressões deles que Eu seria traspassado, e pelas iniquidades do meu povo que seria moído. O castigo que lhes traria a paz cairia inteiro sobre mim, e pelas minhas pisaduras eles seriam sarados.
 
-Verdadeiramente, ele tomou sobre si as nossas enfermidades, e as nossas dores levou sobre si; e nós o reputávamos por aflito, ferido de Deus e oprimido. Mas ele foi traspassado pelas nossas transgressões e moído pelas nossas iniquidades; o castigo que nos traz a paz estava sobre ele, e pelas suas pisaduras fomos sarados.
-
-Todos andavam desgarrados como ovelhas; cada um se desviava pelo seu próprio caminho. E o Senhor fez cair sobre ele a iniquidade de todos nós.
+Todos andavam desgarrados como ovelhas; cada um se desviava pelo seu próprio caminho. E o Pai faria cair sobre mim a iniquidade de todos eles.
 
 Na altura imutável da eternidade, antes de tocar o pó humano, Eu lia naquele rolo a sentença que Eu mesmo abraçara junto ao Pai antes da fundação do mundo. Não havia em mim fraqueza nem sobressalto diante do custo. Havia a firmeza santa do Filho que se deleita em fazer a vontade do Pai e em receber em seu futuro corpo a dívida do povo amado.
 
-Ele foi oprimido e humilhado, mas não abriu a sua boca; como cordeiro foi levado ao matadouro, e como ovelha muda perante os seus tosquiadores, assim ele não abriu a sua boca.
+Quando fosse oprimido e humilhado, não abriria a boca em protesto. Como cordeiro levado ao matadouro e como ovelha muda diante dos tosquiadores, permaneceria calado diante de juízo injusto, cortado da terra dos viventes pela transgressão do povo.
 
-Por juízo e opressão seria levado, cortado da terra dos viventes e ferido por causa da transgressão do meu povo. Designar-lhe-iam a sepultura com os ímpios, mas na sua morte estaria com o rico, porquanto nunca havia feito injustiça, nem houvera engano algum em sua boca.
+Mesmo sem jamais ter cometido injustiça ou falado engano algum, a minha sepultura seria marcada entre os ímpios, embora na morte estivesse com o rico. E o profeta pronunciou a palavra que nenhum anjo ousaria imaginar se Deus não a tivesse revelado: ao Senhor agradou moer o seu Servo, pondo a sua alma como oferta pelo pecado.
 
-E então, no centro daquele cântico, o profeta pronunciou a palavra que nenhum anjo ousaria inventar se Deus não a tivesse revelado: ao Senhor agradou moê-lo, fazendo-o enfermar.
+Mas a morte não encerraria o caminho do Servo. Eu veria a minha posteridade, prolongaria os meus dias depois da oferta e veria o fruto do meu penoso trabalho até ficar satisfeito. Pelo conhecimento de mim mesmo, justificaria a muitos, porque as iniquidades deles levaria sobre mim e intercederia pelos transgressores.
 
-Quando a sua alma fosse posta como oferta pelo pecado, veria a sua posteridade, prolongaria os seus dias, e a vontade do Senhor prosperaria em suas mãos. Ele veria o fruto do penoso trabalho da sua alma e ficaria satisfeito. Pelo seu conhecimento, o meu Servo justo justificaria a muitos, porque as iniquidades deles levaria sobre si. E seria contado com os transgressores, levando o pecado de muitos e intercedendo pelos rebeldes.
+Depois que o rolo de Isaías foi fechado, os últimos profetas após o exílio entregaram as últimas palavras da antiga aliança. Ageu anunciou que a glória da última casa seria maior que a da primeira e que o Senhor abalaria os céus e a terra. Zacarias chamou o remanescente à fidelidade, e Malaquias anunciou o mensageiro da aliança que de repente viria ao seu templo, trazendo o sol da justiça com cura em suas asas.
 
-Depois que o rolo de Isaías foi fechado, os últimos profetas após o exílio entregaram as últimas palavras da antiga aliança. Ageu anunciou que a glória desta última casa seria maior que a da primeira e que o Senhor abalaria os céus e a terra; Zacarias chamou o remanescente à fidelidade; e Malaquias entregou a palavra sobre o mensageiro da aliança que de repente viria ao seu templo e sobre o sol da justiça trazendo cura em suas asas. Então a voz profética cessou em Israel.
-
-Quatrocentos anos de espera desceram sobre a terra.
+Então a voz profética cessou em Israel. Quatrocentos anos de espera desceram sobre a terra.
 
 Reinos ergueram-se e caíram como feno no campo. Os homens pensavam que o céu havia emudecido ou esquecido o trono de Davi. Durante aqueles séculos silenciosos, contudo, a promessa permanecia viva, e cada ano avançava até o tempo determinado pelo Pai.
 
-No alto da glória que Eu compartilhava com o Pai e o Espírito desde antes que o mundo existisse, todas as linhas dos pergaminhos convergiam para o mesmo instante. A semente prometida no Éden, o cordeiro substituído no Monte Moriá, o sangue nos umbrais do Egito, a água da rocha no deserto, o abandono cantado na harpa de Davi e o rosto moído do Servo em Isaías apontavam juntos para o corpo que estava prestes a nascer.
+No alto da glória que Eu compartilhava com o Pai e o Espírito desde antes que o mundo existisse, todas as linhas dos pergaminhos convergiam para o mesmo instante. A semente prometida no Éden, o cordeiro substituído no Monte Moriá, o sangue nos umbrais do Egito, a água da rocha no deserto, o clamor na harpa de Davi e o rosto moído do Servo em Isaías apontavam juntos para o corpo que estava prestes a nascer.
 
 Quando veio a plenitude dos tempos, o Pai enviou seu Filho, nascido de mulher, nascido sob a Lei.
 
@@ -423,39 +447,55 @@ A voz que havia chamado a luz das trevas estava prestes a chorar no frio da noit
 
 De repente, o vento de fora cessou, e havia carne quente ao meu redor.
 
-Continuava sendo um só com o Pai e o Espírito, pois Deus não se desfaz nem perde o que é; ainda assim, tomei sobre mim a semelhança da carne mortal. Quando o Espírito Santo veio sobre Maria em Nazaré e o poder do Altíssimo a cobriu com a sua sombra, um corpo pequeno começou a ser formado no segredo do ventre. Sacrifícios e ofertas o Pai não quis, mas preparou um corpo para mim, e ao entrar no mundo Eu disse: eis aqui estou para fazer, ó Deus, a tua vontade. Despojei-me da glória visível e assumi a forma de servo, nascendo em tudo semelhante aos homens.
+Continuava sendo um só com o Pai e o Espírito, pois Deus não se desfaz nem perde o que é; ainda assim, tomei sobre mim a semelhança da carne mortal. Quando o Espírito Santo veio sobre Maria em Nazaré e o poder do Altíssimo a cobriu com a sua sombra, um corpo pequeno começou a ser formado no segredo do ventre.
 
-Ali dentro do ventre, conheci pela primeira vez a espera dos dias e dos meses. Ouvia o bater contínuo do coração de minha mãe enquanto ossos pequenos e mãos humanas cresciam no escuro silencioso. Quando os dias de Maria se cumpriram em Belém de Judá, o ar frio da noite feriu a minha pele recém-nascida e encheu de golpe os meus pulmões pequenos. O primeiro som do Verbo feito carne sobre a terra foi o choro de um menino envolto em panos e deitado numa manjedoura, porque não havia lugar para nós na hospedaria.
+Sacrifícios e ofertas o Pai não quis, mas preparou um corpo para mim, e ao entrar no mundo Eu disse que vinha para fazer a sua vontade. Despojei-me da glória visível e assumi a forma de servo, nascendo em tudo semelhante aos homens.
 
-Naquela mesma noite, pastores que vigiavam seus rebanhos nos campos vizinhos ouviram a glória do Senhor brilhar ao redor deles e o exército celestial louvar a Deus nas alturas. Vieram apressados até o lugar onde Eu estava deitado, contemplaram o menino na manjedoura e contaram o que os anjos lhes haviam anunciado, enquanto Maria guardava todas essas palavras, meditando-as no coração. Mais tarde, vieram também magos do oriente seguindo uma estrela até a casa onde habitávamos; prostraram-se diante de mim e ofereceram ouro, incenso e mirra, sem saber que a última oferta já anunciava o perfume da minha sepultura.
+Ali dentro do ventre, conheci pela primeira vez a espera dos dias e dos meses. Ouvia o bater contínuo do coração de minha mãe enquanto ossos pequenos e mãos humanas cresciam no escuro silencioso.
 
-Ao oitavo dia, cumpriu-se em minha carne a marca da circuncisão, segundo a Lei. Nascido de mulher, nascido sob a Lei, recebi o nome que o anjo havia anunciado antes de Eu ser gerado: Jesus, porque salvaria o meu povo dos seus pecados. Poucos dias depois, no pátio do templo em Jerusalém, um ancião justo chamado Simeão tomou-me nos braços, e a profetisa Ana deu graças a Deus falando de mim a todos os que esperavam a redenção de Jerusalém. O Espírito Santo estava sobre Simeão e lhe havia revelado que veria o Cristo do Senhor antes da morte. Enquanto me segurava, ele louvou a Deus pela salvação preparada diante de todos os povos, luz para revelação aos gentios e glória de Israel; depois olhou para minha mãe e avisou que uma espada atravessaria também a sua própria alma.
+Quando os dias de Maria se cumpriram em Belém de Judá, o ar frio da noite feriu a minha pele recém-nascida e encheu de golpe os meus pulmões pequenos. O primeiro som do Verbo feito carne sobre a terra foi o choro de um menino envolto em panos e deitado numa manjedoura, porque não havia lugar para nós na hospedaria.
+
+Naquela mesma noite, pastores que vigiavam seus rebanhos nos campos vizinhos ouviram a glória do Senhor brilhar ao redor deles e o exército celestial louvar a Deus nas alturas. Vieram apressados até o lugar onde Eu estava deitado, contemplaram o menino na manjedoura e contaram o que os anjos lhes haviam anunciado, enquanto Maria guardava todas essas palavras no coração.
+
+Mais tarde, vieram também magos do oriente seguindo uma estrela até a casa onde habitávamos. Prostraram-se diante de mim e ofereceram ouro, incenso e mirra, sem saber que a última oferta já anunciava o perfume da minha sepultura.
+
+Ao oitavo dia, cumpriu-se em minha carne a marca da circuncisão, segundo a Lei. Nascido de mulher, nascido sob a Lei, recebi o nome que o anjo havia anunciado antes de Eu ser gerado: Jesus, porque salvaria o meu povo dos seus pecados.
+
+Poucos dias depois, no pátio do templo em Jerusalém, um ancião justo chamado Simeão tomou-me nos braços, e a profetisa Ana deu graças a Deus falando de mim a todos os que esperavam a redenção. O Espírito Santo estava sobre Simeão e lhe revelara que veria o Cristo do Senhor antes da morte. Ele louvou a Deus pela salvação preparada para todos os povos, depois olhou para minha mãe e avisou que uma espada atravessaria também a sua própria alma.
 
 Ainda pequeno, conheci a pressa da noite e o caminho do exílio. José levantou-se de madrugada, tomou minha mãe e a mim, e partimos para o Egito enquanto os soldados de Herodes matavam os meninos de Belém. Somente após a morte daquele rei regressamos à terra de Israel e fomos habitar na aldeia simples de Nazaré.
 
 Ali correram anos longos e silenciosos, escondidos dos olhos de Jerusalém.
 
-Os homens às vezes imaginam prodígios secretos na infância do Salvador, mas a Escritura cala porque Eu cresci como criança verdadeira entre meus irmãos de sangue. Aprendi a andar sobre a terra batida com passos vacilantes e aprendi a falar ouvindo a voz de minha mãe e de José. Eu crescia em estatura, em sabedoria e em graça, diante de Deus e dos homens. Eu amadurecia no entendimento dia após dia enquanto observava as chuvas sobre os montes da Galileia, os pardais caindo no chão, o fermento escondido na massa de farinha, os lírios do campo e as sementes de mostarda lançadas à terra. Sentia fome quando a refeição tardava, sede sob o sol do meio-dia, sono pesado ao cair da tarde e cansaço nos braços depois do trabalho.
+Os homens às vezes imaginam prodígios secretos na infância do Salvador, mas a Escritura cala porque Eu cresci como criança verdadeira entre meus irmãos de sangue. Aprendi a andar sobre a terra batida com passos vacilantes e aprendi a falar ouvindo a voz de minha mãe e de José.
+
+Eu crescia em estatura, em sabedoria e em graça, diante de Deus e dos homens. Eu amadurecia no entendimento dia após dia enquanto observava as chuvas sobre os montes da Galileia, os pardais caindo no chão, o fermento escondido na massa de farinha, os lírios do campo e as sementes de mostarda lançadas à terra. Sentia fome quando a refeição tardava, sede sob o sol do meio-dia, sono pesado ao cair da tarde e cansaço nos braços depois do trabalho.
 
 Na oficina de José, aprendi o trabalho do carpinteiro. A madeira resistia aos braços jovens e pedia esforço paciente com o serrote e aplainamento até tomar forma. Quando a casa dependeu das minhas mãos, os vizinhos de Nazaré passaram a me conhecer pelo nome simples do ofício cotidiano: não é este o carpinteiro, filho de Maria, irmão de Tiago, de José, de Judas e de Simão?
 
-Sábado após sábado, entrava na sinagoga de Nazaré e ouvia os rolos de Moisés, dos Salmos e dos Profetas. Aos doze anos, quando subimos a Jerusalém para a festa da Páscoa, já ardia dentro de mim a certeza filial de a quem pertencia. Enquanto minha mãe e José voltaram um dia de viagem julgando que Eu seguia na caravana, permaneci no templo, assentado no meio dos mestres, ouvindo-os e fazendo-lhes perguntas. Quando me encontraram após três dias de busca aflita, respondi com serenidade firme: por que me procuráveis? Não sabíeis que me cumpria estar na casa de meu Pai? Mesmo assim, ainda não era o tempo de levantar a voz diante de Israel. Desci com eles para Nazaré e lhes era sujeito em tudo.
+Sábado após sábado, entrava na sinagoga de Nazaré e ouvia os rolos das Escrituras. Aos doze anos, quando subimos a Jerusalém para a festa da Páscoa, já ardia dentro de mim a certeza filial de a quem pertencia. Enquanto minha mãe e José voltaram um dia de viagem julgando que Eu seguia na caravana, permaneci no templo, assentado no meio dos mestres, ouvindo-os e fazendo-lhes perguntas.
 
-Ao longo daquela juventude silenciosa, o Espírito Santo sustentava-me sem mancha, e Eu caminhava pelo fio estreito da obediência diária. Viver sem pecado num mundo que respira mentira, cobiça e impaciência cobra vigília constante. Cada palavra áspera ouvida na rua, cada injustiça contra os pequenos e cada hora de cansaço ao fim da tarde encontravam em mim um coração submisso ao Pai. Eu aprendi a obediência por meio das coisas que sofri. Antes de descer do céu, obedecer ao Pai jamais me custara suor ou lágrimas, pois compartilhávamos uma única vontade divina livre de fraqueza e dor. Em Nazaré, dentro de carne mortal, a obediência ganhou peso de horas lentas, sujeição a pais humanos falhos e espera paciente diante da missão que aguardava a hora do Pai.
+Quando me encontraram após três dias de busca aflita, respondi com serenidade firme: por que me procuráveis? Não sabíeis que me cumpria estar na casa de meu Pai? Mesmo assim, ainda não era o tempo de levantar a voz diante de Israel. Desci com eles para Nazaré e lhes era sujeito em tudo.
 
-Cada vez que os rolos antigos eram abertos na sinagoga, aquelas palavras falavam diretamente ao caminho que se estreitava sob os meus pés. Ao ouvir sobre o cordeiro morto ao cair da tarde no Egito, sobre a serpente de bronze levantada no deserto, sobre o clamor do justo abandonado nos salmos de Davi e sobre o Servo moído pelas iniquidades do povo em Isaías, meu coração reconhecia o cálice que me aguardava em Jerusalém. Eu não fugia daquela sombra, nem a apressava antes da hora.
+Ao longo daquela juventude silenciosa, o Espírito Santo sustentava-me sem mancha, e Eu caminhava pelo fio estreito da obediência diária. Viver sem pecado num mundo que respira mentira, cobiça e impaciência cobra vigília constante. Cada palavra áspera ouvida na rua, cada injustiça contra os pequenos e cada hora de cansaço ao fim da tarde encontravam em mim um coração submisso ao Pai.
+
+Eu aprendi a obediência por meio das coisas que sofri. Antes de descer do céu, obedecer ao Pai jamais me custara suor ou lágrimas, pois compartilhávamos uma única vontade divina livre de fraqueza e dor. Em Nazaré, dentro de carne mortal, a obediência ganhou peso de horas lentas, sujeição a pais humanos falhos e espera paciente diante da missão que aguardava a hora do Pai.
+
+Na sinagoga de Nazaré, semana após semana, o meu coração humano se alimentava da Palavra escrita e repousava no deleite de fazer a vontade do Pai. Enquanto os dias comuns da oficina e do lar se sucediam sem alarde, cada passo de fidelidade silenciosa no oculto preparava o caminho para a obra pública que ainda estava por vir. Eu não me adiantava ao tempo marcado, nem desperdiçava o silêncio daqueles anos humildes.
 
 Cerca de trinta anos passaram em silêncio sobre os telhados de Nazaré sem que uma multidão me seguisse pelas colinas, sem que um único leproso fosse limpo pelas minhas mãos, sem que um só demônio gritasse diante da minha voz. Em oração solitária antes de o sol nascer ou quando a vila dormia, buscava a face do Pai na dependência do Espírito, pronto para ser tentado em tudo como os meus irmãos, porém sem pecado.
 
-Então, no décimo quinto ano do reinado de Tibério César, chegou uma voz vinda do deserto junto ao Jordão. João, filho de Zacarias e de Isabel, minha parenta segundo a carne, vestia pelos de camelo, comia gafanhotos e mel silvestre e clamava para que Israel se arrependesse porque o reino dos céus estava próximo. Guardei as ferramentas na oficina de Nazaré, deixei para trás o silêncio da aldeia e caminhei pelas estradas da Galileia até a margem daquele rio. O tempo escondido havia terminado.
+Então, no décimo quinto ano do reinado de Tibério César, chegou uma voz vinda do deserto junto ao Jordão. João, filho de Zacarias e de Isabel, minha parenta segundo a carne, vestia pelos de camelo, comia gafanhotos e mel silvestre e clamava para que Israel se arrependesse porque o reino dos céus estava próximo.
+
+Guardei as ferramentas na oficina de Nazaré, deixei para trás o silêncio da aldeia e caminhei pelas estradas da Galileia até a margem daquele rio. O tempo escondido havia terminado.
 
 #### Âncoras Bíblicas deste Capítulo
 
-* **A Concepção pelo Espírito Santo e o Corpo Preparado:** Lucas 1:35; Filipenses 2:5-8; Hebreus 10:5-7.
+* **A Concepção pelo Espírito Santo e o Corpo Preparado:** Lucas 1:35; Filipenses 2:5-8; Hebreus 10:5-7; Salmos 40:8.
 * **O Nascimento em Belém, os Pastores, os Magos, a Circuncisão e Simeão:** Lucas 2:6-38; Mateus 2:1-12; Gálatas 4:4-5.
 * **A Fuga para o Egito e o Retorno a Nazaré:** Mateus 2:13-23.
-* **O Crescimento Humano, a Oficina e os Doze Anos no Templo:** Lucas 2:40-52; Marcos 6:3.
-* **As Escrituras Antigas e o Chamado de João no Jordão:** Êxodo 12:1-13; Números 21:8-9; Salmos 22:1-18; Isaías 53:1-12; Lucas 1:36; Lucas 3:1-3, 23; Mateus 3:4.
+* **O Crescimento Humano, a Oficina, a Sinagoga e os Doze Anos no Templo:** Lucas 2:40-52; Lucas 4:16; Marcos 6:3.
+* **O Chamado de João Batista no Jordão:** Lucas 1:36; Lucas 3:1-3, 23; Mateus 3:4.
 * **A Humanidade Real, a Tentação e o Aprendizado da Obediência:** Hebreus 2:14-17; Hebreus 4:15; Hebreus 5:8.
 
 ---
@@ -470,7 +510,9 @@ João reconheceu quem estava diante dele e tentou impedir-me: eu é que preciso 
 
 Quando saí da água, orando, os céus se abriram acima da minha cabeça. O Espírito Santo desceu sobre mim em forma corpórea, como pomba, repousando sobre a minha vida para o ministério diante do povo. E dos céus veio a voz do Pai, clara e amorosa: este é o meu Filho amado, em quem me comprazo. Ali, junto à correnteza barrenta, o Pai, o Filho e o Espírito agiam em perfeita unidade pela salvação dos perdidos.
 
-Logo depois daquelas águas, cheio do Espírito Santo, fui impelido pelo mesmo Espírito para o deserto árido da Judeia. Os pés deixaram a terra úmida do vale e pisaram pedras soltas, pó seco e encostas queimadas de sol. Durante quarenta dias permaneci entre os animais selvagens daquelas gargantas rochosas sem comer pão algum, sentindo o vento gelado das madrugadas e o calor pesado das tardes. Quando os quarenta dias terminaram, tive fome profunda; o estômago ardia vazio, os joelhos fraquejavam sobre a areia e a garganta secava.
+Logo depois daquelas águas, cheio do Espírito Santo, fui impelido pelo mesmo Espírito para o deserto árido da Judeia. Os pés deixaram a terra úmida do vale e pisaram pedras soltas, pó seco e encostas queimadas de sol.
+
+Durante quarenta dias permaneci entre os animais selvagens daquelas gargantas rochosas sem comer pão algum, sentindo o vento gelado das madrugadas e o calor pesado das tardes. Quando os quarenta dias terminaram, tive fome profunda; o estômago ardia vazio, os joelhos fraquejavam sobre a areia e a garganta secava.
 
 Foi exatamente nessa hora de fraqueza extrema que o tentador se aproximou de mim.
 
@@ -478,9 +520,13 @@ Era a mesma voz antiga que falara atrás da serpente no jardim do Éden. No Éde
 
 Se tu és o Filho de Deus, manda que estas pedras se transformem em pães.
 
-O golpe mirava o ponto mais agudo da minha dor física. Eu acabara de ouvir do Pai, no Jordão, que era o Filho amado, e agora o corpo tremia de fome diante de pedras que lembravam pães achatados. Bastava uma ordem minha para saciar a boca seca. Mas Eu havia assumido a fraqueza humana para vencer na obediência aos mandamentos do Pai, nunca para fugir da prova com força própria. Busquei sustento na Escritura aprendida em Nazaré e respondi com as palavras de Deuteronômio: está escrito que nem só de pão viverá o homem, mas de toda palavra que sai da boca de Deus.
+O golpe mirava o ponto mais agudo da minha dor física. Eu acabara de ouvir do Pai, no Jordão, que era o Filho amado, e agora o corpo tremia de fome diante de pedras que lembravam pães achatados.
 
-Então o diabo levou-me à cidade santa, pôs-me sobre o pináculo do templo, muito acima do vale profundo, e mudou a armadilha. Se Eu confiava nas Escrituras, que me atirasse dali para baixo, pois o salmo prometia que os anjos me segurariam nas mãos para que o pé não tropeçasse em pedra alguma. A serpente recitava versos sagrados, mas torcia o sentido para tentar o Pai com soberba. Recusei transformar a confiança num espetáculo para forçar a mão de Deus e respondi novamente com a Lei escrita: também está escrito que não tentarás o Senhor teu Deus.
+Bastava uma ordem minha para saciar a boca seca. Mas Eu havia assumido a fraqueza humana para vencer na obediência aos mandamentos do Pai, nunca para fugir da prova com força própria. Busquei sustento na Escritura aprendida em Nazaré e respondi com as palavras de Deuteronômio: está escrito que nem só de pão viverá o homem, mas de toda palavra que sai da boca de Deus.
+
+Então o diabo levou-me à cidade santa, pôs-me sobre o pináculo do templo, muito acima do vale profundo, e mudou a armadilha. Se Eu confiava nas Escrituras, que me atirasse dali para baixo, pois o salmo prometia que os anjos me segurariam nas mãos para que o pé não tropeçasse em pedra alguma.
+
+A serpente recitava versos sagrados, mas torcia o sentido para tentar o Pai com soberba. Recusei transformar a confiança num espetáculo para forçar a mão de Deus e respondi novamente com a Lei escrita: também está escrito que não tentarás o Senhor teu Deus.
 
 Por fim, o adversário levou-me a um monte muito alto, mostrou-me num instante todos os reinos do mundo e a sua glória e ofereceu o atalho sem sangue: tudo isso te darei se, prostrado, me adorares. Ele oferecia as nações sem a cruz, o trono prometido nos salmos sem os pregos e sem o clamor do abandono. O preço parecia um único joelho dobrado na poeira, mas um reino recebido das mãos do inimigo seria a perdição eterna de cada alma que o Pai me dera.
 
@@ -488,17 +534,21 @@ Vai-te, Satanás! Porque está escrito: ao Senhor teu Deus adorarás e só a ele
 
 O tentador afastou-se até ocasião oportuna. A antiga serpente havia encontrado um homem de carne e osso que permaneceu firme sob a fome e não quebrou uma única palavra do Pai. Vieram então anjos e me serviram naquela terra seca, trazendo alívio ao corpo exausto.
 
-Quando voltei para a região do Jordão após a prova do deserto, João deu testemunho aberto diante dos que o ouviam: eis o Cordeiro de Deus, que tira o pecado do mundo! Ele declarou diante de Israel que não me conhecia antes, mas aquele que o enviara a batizar com água lhe havia dado o sinal certo: sobre quem visse o Espírito descer e permanecer, esse era o que batizaria com o Espírito Santo. No dia seguinte, ao me ver passar novamente, repetiu diante de dois dos seus discípulos: eis o Cordeiro de Deus; e eles deixaram as margens do rio e me seguiram.
+Quando voltei para a região do Jordão após a prova do deserto, João deu testemunho aberto diante dos que o ouviam: eis o Cordeiro de Deus, que tira o pecado do mundo! Ele declarou diante de Israel que não me conhecia antes, mas aquele que o enviara a batizar com água lhe havia dado o sinal certo: sobre quem visse o Espírito descer e permanecer, esse era o que batizaria com o Espírito Santo.
+
+No dia seguinte, ao me ver passar novamente, repetiu diante de dois dos seus discípulos: eis o Cordeiro de Deus; e eles deixaram as margens do rio e me seguiram.
 
 Então regressei à Galileia no poder do Espírito proclamando o evangelho de Deus: o tempo está cumprido, e o reino de Deus está próximo; arrependei-vos e crede no evangelho. A minha fama correu por toda a região ao redor. Ensinava nas sinagogas e era glorificado por todos até que os passos me trouxeram de volta às ruas conhecidas de Nazaré, onde tantos me haviam visto crescer e trabalhar na carpintaria. No dia de sábado, entrei na sinagoga conforme o meu costume e levantei-me para ler.
 
-Entregaram-me o rolo do profeta Isaías. Desenrolei o pergaminho com dedos calejados pelo trabalho de anos e encontrei o lugar onde estava escrito o cântico da libertação. As palavras que o meu próprio Espírito havia soprado no profeta séculos antes agora saíam da minha boca humana naquela sala pequena: o Espírito do Senhor está sobre mim, pelo que me ungiu para evangelizar os pobres; enviou-me para proclamar libertação aos cativos e restauração da vista aos cegos, para pôr em liberdade os oprimidos e apregoar o ano aceitável do Senhor.
+Entregaram-me o rolo do profeta Isaías. Desenrolei o pergaminho com dedos calejados pelo trabalho de anos e encontrei o lugar onde estava escrito o cântico da libertação.
+
+As palavras que o meu próprio Espírito havia soprado no profeta séculos antes agora saíam da minha boca humana naquela sala pequena: o Espírito do Senhor está sobre mim, pelo que me ungiu para evangelizar os pobres; enviou-me para proclamar libertação aos cativos e restauração da vista aos cegos, para pôr em liberdade os oprimidos e apregoar o ano aceitável do Senhor.
 
 Fechei o livro, devolvi-o ao assistente e assentei-me. Todos os olhos na sinagoga estavam fixos em mim, num silêncio tenso entre os bancos de pedra. Então abri os lábios e anunciei o cumprimento de toda a espera antiga: hoje se cumpriu esta Escritura aos vossos ouvidos.
 
 No primeiro instante, todos davam testemunho de mim e se admiravam das palavras de graça que saíam da minha boca. Logo depois, a incredulidade azedou o coração deles quando lhes lembrei que a misericórdia de Deus alcançara a viúva de Sarepta e o sírio Naamã fora de Israel. Tomados de fúria, levantaram-se, expulsaram-me da cidade e levaram-me até o cume do monte sobre o qual Nazaré fora edificada, prontos para me precipitar dali abaixo.
 
-A minha hora ainda não havia chegado — passei por entre eles e segui o meu caminho rumo às estradas da Galileia.
+A minha hora ainda não havia chegado; passei por entre eles e segui o meu caminho rumo às estradas da Galileia.
 
 #### Âncoras Bíblicas deste Capítulo
 
@@ -513,23 +563,31 @@ A minha hora ainda não havia chegado — passei por entre eles e segui o meu ca
 
 As estradas da Galileia cobravam seu preço em poeira e cansaço.
 
-De Cafarnaum a Betsaida, das aldeias pesqueiras às colinas da Judeia, as multidões me seguiam desde a madrugada até o cair da noite. Muitas vezes não tínhamos tempo sequer para comer pão. Quando a tarde descia e os doentes eram trazidos às portas das casas, o corpo sentia o peso de cada dia longo sob o sol. Por isso, enquanto a cidade ainda dormia no escuro, Eu me levantava muito cedo e saía para um lugar deserto, onde orava ao Pai. Sem a comunhão constante com o Pai, sustentada pelo Espírito Santo, a carne se esgotaria sob a pressão dos homens.
+De Cafarnaum a Betsaida, das aldeias pesqueiras às colinas da Judeia, as multidões me seguiam desde a madrugada até o cair da noite. Muitas vezes não tínhamos tempo sequer para comer pão.
+
+Quando a tarde descia e os doentes eram trazidos às portas das casas, o corpo sentia o peso de cada dia longo sob o sol. Por isso, enquanto a cidade ainda dormia no escuro, Eu me levantava muito cedo e saía para um lugar deserto, onde orava ao Pai. Sem a comunhão constante com o Pai, sustentada pelo Espírito Santo, a carne se esgotaria sob a pressão dos homens.
 
 Eu nada fazia por mim mesmo, senão o que via o Pai fazer; porque tudo o que o Pai faz, o Filho também o faz igualmente. Eu e o Pai somos um. E era pelo Espírito de Deus que Eu expulsava os demônios para mostrar que havia chegado até eles o reino de Deus. Os sinais que realizava não eram espetáculos para entreter olhos curiosos; eram sinais da nova criação rompendo as ruínas do Éden caído.
 
 Quando desci do monte e um homem coberto de lepra prostrou-se na poeira diante de mim, ninguém ousava chegar perto dele. A Lei o declarava imundo, isolado fora dos muros, obrigado a manter distância dos sãos. Ele não pediu pouco; disse apenas que, se Eu quisesse, podia torná-lo limpo. Movido de íntima compaixão, estendi a mão e toquei naquela pele ferida. A pureza que havia em mim era mais forte do que a doença do barro: quero, fica limpo. No mesmo instante a lepra desapareceu da sua carne.
 
-Em Jerusalém, ao passar pelo caminho, encontrei um homem cego de nascença. Os discípulos olhavam para ele buscando culpas antigas nos pais ou no próprio filho, mas Eu cuspi na terra, fiz lodo com a saliva e apliquei o barro nos olhos mortos daquele homem. Com as mesmas mãos que no princípio haviam moldado o pó da terra, agora refazia olhos que nunca tinham visto a luz do sol. Ele lavou o rosto no tanque de Siloé e voltou vendo.
+Em Jerusalém, ao passar pelo caminho, encontrei um homem cego de nascença. Os discípulos olhavam para ele buscando culpas antigas nos pais ou no próprio filho, mas Eu cuspi na terra, fiz lodo com a saliva e apliquei o barro nos olhos mortos daquele homem. Aquele mesmo que no princípio formara o homem do pó da terra agora usava mãos de carne para refazer olhos que nunca tinham visto a luz do sol. Ele lavou o rosto no tanque de Siloé e voltou vendo.
 
-No barco sacudido pelo vento furioso do mar da Galileia, Eu dormia sobre um travesseiro na popa, vencido pela exaustão do dia. Quando os discípulos me acordaram em pânico, levantei-me com o vento molhando o rosto e repreendi o mar: cala-te, aquieta-te. As ondas abaixaram-se como ovelha diante da voz do pastor, e fez-se grande bonança. E sobre a relva verde junto ao mar da Galileia, tomei cinco pães e dois peixinhos nas mãos, ergui os olhos ao céu para dar graças ao Pai e parti o pão até que cerca de cinco mil homens, além de mulheres e crianças, comessem até se fartar. O mesmo Deus que fizera cair o maná no deserto agora multiplicava pães entre os dedos de um carpinteiro.
+No barco sacudido pelo vento furioso do mar da Galileia, Eu dormia sobre um travesseiro na popa, vencido pela exaustão do dia. Quando os discípulos me acordaram em pânico, levantei-me com o vento molhando o rosto e repreendi o mar: cala-te, aquieta-te. As ondas abaixaram-se como ovelha diante da voz do pastor, e fez-se grande bonança.
+
+Sobre a relva verde junto ao mar da Galileia, tomei cinco pães e dois peixinhos nas mãos, ergui os olhos ao céu para dar graças ao Pai e parti o pão até que cerca de cinco mil homens, além de mulheres e crianças, comessem até se fartar. O mesmo Deus que fizera cair o maná no deserto agora multiplicava pães entre os dedos de um carpinteiro.
 
 Mas muitos buscavam apenas o pão que enche o estômago e recusavam o reino que Eu proclamava.
 
 Por isso, assentei-me na encosta do monte diante da multidão e abri a boca para virar os valores do mundo pelo avesso. Bem-aventurados os pobres de espírito, porque deles é o reino dos céus. Bem-aventurados os que choram, porque serão consolados. Bem-aventurados os mansos, porque herdarão a terra. Bem-aventurados os que têm fome e sede de justiça, porque serão fartos.
 
-Os mestres da Lei mediam a retidão pelas roupas largas, pelas orações em voz alta nas esquinas e pelo cumprimento exterior de tradições humanas. No Sermão do Monte, levei a Lei até a raiz escondida do coração. Ouvistes que foi dito aos antigos não matarás; Eu vos digo que quem se ira contra seu irmão já está sujeito a juízo. Ouvistes não adulterarás; Eu vos digo que quem olha com cobiça já pecou dentro do peito. Amai os vossos inimigos e orai pelos que vos perseguem, para que sejais filhos do vosso Pai que está nos céus. Vim cumprir cada traço da Lei e dos Profetas, e avisei com clareza cortante: se a vossa justiça não exceder em muito a dos escribas e fariseus, jamais entrareis no reino dos céus.
+Os mestres da Lei mediam a retidão pelas roupas largas, pelas orações em voz alta nas esquinas e pelo cumprimento exterior de tradições humanas. No Sermão do Monte, levei a Lei até a raiz escondida do coração. Ouvistes que foi dito aos antigos não matarás; Eu vos digo que quem se ira contra seu irmão já está sujeito a juízo. Ouvistes não adulterarás; Eu vos digo que quem olha com cobiça já pecou dentro do peito.
 
-As palavras abriram um abismo entre mim e os líderes de Israel. Eles examinavam as Escrituras com orgulho, convencidos de que tinham a vida eterna no simples manejo das letras dos rolos. Em Jerusalém, olhei nos olhos daqueles mestres e expus sua cegueira: vós examinais as Escrituras, porque julgais ter nelas a vida eterna, e são elas mesmas que testificam de mim; contudo, não quereis vir a mim para terdes vida. Eles viam os coxos saltando e me acusavam de quebrar o sábado. Ouviam o perdão dos pecados e pegavam pedras para me apedrejar, chamando a minha unidade com o Pai de blasfêmia. Quanto mais a luz brilhava nas praças e nos pórticos do templo, mais as trevas se organizavam para apagá-la.
+Amai os vossos inimigos e orai pelos que vos perseguem, para que sejais filhos do vosso Pai que está nos céus. Vim cumprir cada traço da Lei e dos Profetas, e avisei com clareza cortante: se a vossa justiça não exceder em muito a dos escribas e fariseus, jamais entrareis no reino dos céus.
+
+As palavras abriram um abismo entre mim e os líderes de Israel. Eles examinavam as Escrituras com orgulho, convencidos de que tinham a vida eterna no simples manejo das letras dos rolos. Em Jerusalém, olhei nos olhos daqueles mestres e expus sua cegueira: vós examinais as Escrituras, porque julgais ter nelas a vida eterna, e são elas mesmas que testificam de mim; contudo, não quereis vir a mim para terdes vida.
+
+Eles viam os coxos saltando e me acusavam de quebrar o sábado. Ouviam o perdão dos pecados e pegavam pedras para me apedrejar, chamando a minha unidade com o Pai de blasfêmia. Quanto mais a luz brilhava nas praças e nos pórticos do templo, mais as trevas se organizavam para apagá-la.
 
 Então chegou a Betânia o último e mais claro sinal antes da cruz.
 
@@ -537,13 +595,15 @@ Lázaro, a quem Eu amava, adoeceu gravemente e morreu. Quando cheguei às proxim
 
 Depois de ouvir a confissão de Marta diante da minha palavra, ela voltou depressa para casa e chamou em segredo a sua irmã Maria, dizendo que o Mestre a chamava. Maria levantou-se logo e saiu até o lugar onde Eu ainda esperava fora da aldeia. Quando chegou onde Eu estava e me viu, lançou-se aos meus pés repetindo a mesma dor: Senhor, se estivesses aqui, meu irmão não teria morrido.
 
-Quando vi Maria chorando e os judeus que a acompanhavam também em pranto, agitei-me profundamente no espírito e comovi-me. Eu sabia que o Pai me ouviria junto àquela pedra, mas o meu coração não assistia à morte como um espectador frio. A morte era uma intrusa cruel nascida da rebelião no jardim, quebrando amizades e rasgando famílias. Diante da sepultura fechada do meu amigo, Jesus chorou.
+Quando vi Maria chorando e os judeus que a acompanhavam também em pranto, agitei-me profundamente no espírito e comovi-me. Eu sabia que o Pai me ouviria junto àquela pedra, mas o meu coração não assistia à morte como um espectador frio. A morte era uma intrusa cruel nascida da rebelião no jardim, quebrando amizades e rasgando famílias. Diante da sepultura fechada do meu amigo, Eu chorei.
 
-As lágrimas escorreram quentes pelo meu rosto poeirento até o chão de Betânia. Alguns sussurraram que Eu o amava muito; outros perguntaram com ironia por que quem abrira os olhos ao cego não impedira a morte de Lázaro. Novamente comovido diante do poder da sepultura, cheguei até a gruta e mandei que tirassem a pedra. Marta temeu o cheiro de quatro dias de decomposição, mas Eu lhe lembrei a promessa que havia pronunciado junto ao caminho: Eu sou a ressurreição e a vida; quem crê em mim, ainda que morra, viverá.
+As lágrimas escorreram quentes pelo meu rosto poeirento até o chão de Betânia. Alguns sussurraram que Eu o amava muito; outros perguntaram com ironia por que quem abrira os olhos ao cego não impedira a morte de Lázaro.
+
+Novamente comovido diante do poder da sepultura, cheguei até a gruta e mandei que tirassem a pedra. Marta temeu o cheiro de quatro dias de decomposição, mas Eu lhe lembrei a promessa que havia pronunciado junto ao caminho: Eu sou a ressurreição e a vida; quem crê em mim, ainda que morra, viverá.
 
 Tiraram a pedra, e o ar frio da gruta abriu-se diante de todos. Ergui os olhos para cima e orei em voz alta ao Pai por causa da multidão parada ao redor, para que cressem que o Pai me enviara: Pai, graças te dou porque me ouviste; Eu bem sei que sempre me ouves. Então bradei com grande voz para dentro da escuridão da caverna: Lázaro, vem para fora!
 
-No silêncio do túmulo, a morte soltou a presa. O morto saiu com os pés e as mãos ligados com faixas e o rosto envolto num lenço — e um homem que cheirava à cova voltou a respirar diante das irmãs e das testemunhas que pranteavam.
+No silêncio do túmulo, a morte soltou a presa. O morto saiu com os pés e as mãos ligados com faixas e o rosto envolto num lenço; um homem que cheirava à cova voltou a respirar diante das irmãs e das testemunhas que pranteavam.
 
 Muitos dos judeus que vieram visitar Maria e viram o que Eu fizera creram em mim. Outros correram aos fariseus em Jerusalém para contar o que haviam presenciado. Daquele dia em diante, o conselho dos principais sacerdotes e fariseus reuniu-se e resolveu tirar-me a vida. Chamar Lázaro para fora da sepultura selou o meu próprio caminho para dentro dela.
 
@@ -562,13 +622,17 @@ A noite da Páscoa caiu sobre Jerusalém com cheiro de cordeiros assados e fuma�
 
 No cenáculo, no andar de cima de uma casa emprestada, reclinei-me à mesa com os doze. Eu havia desejado ardentemente comer aquela Páscoa com eles antes de padecer. Sabia que o Pai tudo entregara nas minhas mãos, e sabia também que o diabo já havia posto no coração de Judas Iscariotes a decisão de me trair pelo preço de trinta moedas de prata.
 
-Levantei-me da mesa, tirei a capa, tomei uma toalha de linho e cingi-me. Despejei água numa bacia e ajoelhei-me no chão diante de cada um dos discípulos. As mãos que haviam formado os mares lavaram a poeira da estrada dos pés de Simão Pedro, dos demais discípulos e também dos pés de Judas Iscariotes. Sequei cada pé com a toalha que trazia à cintura. Tendo amado os meus que estavam no mundo, amei-os até o fim.
+Levantei-me da mesa, tirei a capa, tomei uma toalha de linho e cingi-me. Despejei água numa bacia e ajoelhei-me no chão diante de cada um dos discípulos. Aquele que no princípio traçara os limites dos mares agora lavava com mãos humanas a poeira da estrada dos pés de Simão Pedro, dos demais discípulos e também dos pés de Judas Iscariotes. Sequei cada pé com a toalha que trazia à cintura. Tendo amado os meus que estavam no mundo, amei-os até o fim.
 
 Depois, Judas saiu para a noite escura. Enquanto comíamos, tomei um pão sem fermento, dei graças ao Pai, parti-o e o entreguei a eles: tomai, comei; isto é o meu corpo, que é dado por vós. Em seguida, tomei o cálice, dei graças novamente e o passei entre eles para que todos bebessem: este cálice é a nova aliança no meu sangue, derramado em favor de muitos para remissão dos pecados.
 
-Durante mil e quinhentos anos, Israel olhara para trás, para o sangue do cordeiro nos umbrais do Egito. Naquela mesa, Eu voltava a memória deles para o sacrifício que amanheceria fora dos muros. O pão partido nas mãos anunciava o meu próprio corpo prestes a ser pregado na madeira, e o vinho tinto no cálice anunciava o meu sangue prestes a ser vertido para abrir caminho ao lugar santíssimo. Prometi também que não os deixaria órfãos, pois rogaria ao Pai e Ele lhes daria outro Consolador, o Espírito da verdade, para habitar com eles para sempre.
+Durante mil e quinhentos anos, Israel olhara para trás, para o sangue do cordeiro nos umbrais do Egito. Naquela mesa, Eu voltava a memória deles para o sacrifício que amanheceria fora dos muros. O pão partido nas mãos anunciava o meu próprio corpo prestes a ser pregado na madeira, e o vinho tinto no cálice anunciava o meu sangue prestes a ser vertido para abrir caminho ao lugar santíssimo.
 
-Antes de deixar aquela sala, ergui os olhos ao céu e orei ao Pai diante dos onze. Pai, é chegada a hora; glorifica a teu Filho, para que o Filho te glorifique a ti. Manifestei o teu nome aos homens que do mundo me deste. Eles guardaram a tua palavra e creram que Tu me enviaste. Agora venho para ti; guarda-os em teu nome para que sejam um, assim como nós somos um. Pedi que não os tirasse do mundo, mas os guardasse do maligno e os santificasse na verdade da sua palavra. E roguei por todos os que haveriam de crer em mim por meio da palavra deles, para que estejam comigo onde Eu estiver e contemplem a glória que me deste porque me amaste antes da fundação do mundo.
+Prometi também que não os deixaria órfãos, pois rogaria ao Pai e Ele lhes daria outro Consolador, o Espírito da verdade, para habitar com eles para sempre.
+
+Antes de deixar aquela sala, ergui os olhos ao céu e orei ao Pai diante dos onze. Pai, é chegada a hora; glorifica a teu Filho, para que o Filho te glorifique a ti. Manifestei o teu nome aos homens que do mundo me deste. Eles guardaram a tua palavra e creram que Tu me enviaste. Agora venho para ti; guarda-os em teu nome para que sejam um, assim como nós somos um.
+
+Pedi ao Pai que não os tirasse do mundo, mas os guardasse do maligno e os santificasse na verdade da sua palavra. E roguei por todos os que haveriam de crer em mim por meio da palavra deles, para que estejam comigo onde Eu estiver e contemplem a glória que me deste porque me amaste antes da fundação do mundo.
 
 Cantamos um hino dos salmos e descemos as escadas para a escuridão da cidade. Cruzamos o ribeiro de Cedrom rumo ao Monte das Oliveiras, até um lugar chamado Getsêmani. O vento frio da madrugada soprava entre os troncos retorcidos das oliveiras antigas. Deixei oito discípulos perto da entrada e levei comigo Pedro, Tiago e João mais para dentro da sombra das árvores.
 
@@ -580,7 +644,9 @@ Afastei-me deles cerca de um tiro de pedra, caí de joelhos e depois com o rosto
 
 O terror que me esmagava no chão do Getsêmani ultrapassava em muito o medo das varas romanas, dos pregos de ferro ou da zombaria dos soldados. Outros homens enfrentariam torturas cruéis sem tremer tanto. O que estava diante dos meus olhos naquela noite era o cálice da ira justa do Pai contra todo o pecado do meu povo.
 
-Eu nunca havia tocado a culpa. Desde o ventre de Maria até aquela madrugada, nunca havia abrigado um único pensamento impuro, uma única mentira ou qualquer sombra de rebelião contra Deus. Toda a minha vida havia sido comunhão limpa com o Pai no Espírito Santo. Agora, o Pai santo estava prestes a colocar sobre os meus ombros inocentes a montanha inteira de blasfêmias, adultérios, homicídios, soberbas e idolatrias dos meus eleitos. O Cordeiro sem mancha estava prestes a ser tratado como se fosse o próprio pecado do mundo.
+Eu nunca havia tocado a culpa. Desde o ventre de Maria até aquela madrugada, nunca havia abrigado um único pensamento impuro, uma única mentira ou qualquer sombra de rebelião contra Deus. Toda a minha vida havia sido comunhão limpa com o Pai no Espírito Santo.
+
+Agora, o Pai santo estava prestes a colocar sobre os meus ombros inocentes a montanha inteira de blasfêmias, adultérios, homicídios, soberbas e idolatrias dos meus eleitos. O Cordeiro sem mancha estava prestes a ser tratado como se fosse o próprio pecado do mundo.
 
 Diante desse cálice terrível, todo o meu ser mortal tremeu, e minha alma recuou com clamor de homem aflito. Nos dias da minha carne, ofereci orações e súplicas com forte clamor e lágrimas àquele que podia livrar-me da morte. Um anjo do céu apareceu e me fortaleceu para que o corpo exausto não sucumbisse antes de alcançar o madeiro. Mesmo assim, posto em agonia extrema, orei mais intensamente; e o meu suor tornou-se como grandes gotas de sangue que caíam sobre o chão escuro.
 
@@ -592,7 +658,7 @@ Voltei e os encontrei dormindo outra vez, com os olhos pesados demais para perma
 
 Então o clarão de tochas e lanternas rompeu a escuridão por entre os troncos das oliveiras. O tilintar de espadas e o passo apressado de uma turba armada desciam a ladeira. À frente deles caminhava Judas, que se aproximou e me saudou com um beijo no rosto. Dei um passo à frente para encontrar os soldados no clarão das tochas e cobrir os onze com a minha própria palavra, pedindo que os deixassem ir em paz.
 
-Eu poderia rogar ao Pai naquele mesmo instante, e Ele enviaria mais de doze legiões de anjos para varrer aquela escolta do monte. Mas como se cumpririam as Escrituras que anunciavam o cordeiro mudo e as mãos traspassadas? Ninguém tirava a minha vida de mim por força superior à minha. Eu mesmo a entregava livremente, porque recebi este mandamento de meu Pai — e o cálice que o Pai me dera, haveria Eu de não bebê-lo?
+Eu poderia rogar ao Pai naquele mesmo instante, e Ele enviaria mais de doze legiões de anjos para varrer aquela escolta do monte. Mas como se cumpririam as Escrituras que anunciavam o cordeiro mudo e as mãos traspassadas? Ninguém tirava a minha vida de mim por força superior à minha. Eu mesmo a entregava livremente, porque recebi este mandamento de meu Pai; e o cálice que o Pai me dera, haveria Eu de não bebê-lo?
 
 #### Âncoras Bíblicas deste Capítulo
 
@@ -609,7 +675,9 @@ A madrugada arrancou o último fio de consolo humano.
 
 Diante de Anás, de Caifás e do Sinédrio, testemunhas falsas tropeçaram nas próprias palavras. Cuspiram no meu rosto, vendaram meus olhos e golpearam minha face com punhos fechados, perguntando quem havia batido. No pátio frio debaixo das janelas, Pedro jurou com maldições pela terceira vez que nunca me havia conhecido, e logo o galo cantou. Voltei o rosto ferido e olhei para ele através do pátio, e ele saiu chorando amargamente.
 
-Ao amanhecer, levaram-me amarrado ao Pretório de Pilatos. O governador romano não encontrou crime algum em mim, mas lavou as mãos em água enquanto me entregava aos açoites e à morte. As correias dos açoites rasgaram a pele das minhas costas até deixar sulcos abertos de sangue, cumprindo em carne viva o que os profetas haviam cantado muito antes. Depois, os soldados no pátio vestiram-me com um manto escarlate de zombaria, puseram uma cana na minha mão direita e trançaram uma coroa de espinhos secos, cravando-a na minha cabeça com golpes de vara.
+Ao amanhecer, levaram-me amarrado ao Pretório de Pilatos. O governador romano não encontrou crime algum em mim, mas lavou as mãos em água enquanto me entregava aos açoites e à morte. As correias rasgaram a pele das minhas costas até deixar sulcos abertos de sangue, cumprindo em carne viva o que os profetas haviam cantado muito antes.
+
+Depois, os soldados no pátio vestiram-me com um manto escarlate de zombaria, puseram uma cana na minha mão direita e trançaram uma coroa de espinhos secos, cravando-a na minha cabeça com golpes de vara.
 
 Ali estavam sobre a minha fronte os espinhos que haviam brotado da terra amaldiçoada no Éden, e o suor misturou-se ao sangue que escorria pelos olhos e pela barba arrancada. Como ovelha muda diante dos seus tosquiadores, não abri a boca para amaldiçoar nem ameacei os que me feriam.
 
@@ -619,7 +687,9 @@ Deram-me vinho misturado com fel; provei e não quis beber para permanecer lúci
 
 Ali fiquei suspenso entre o céu e a terra, sob a zombaria dos chefes dos sacerdotes e dos transeuntes que meneavam a cabeça: salvou os outros, salve-se a si mesmo. Abaixo dos meus pés ensanguentados, quatro soldados dividiram minhas vestes em quatro partes e lançaram sortes sobre a túnica inteiriça, sem perceber que repetiam cada linha do salmo de Davi. Ainda assim, os primeiros suspiros na cruz foram de intercessão pelos transgressores: Pai, perdoa-lhes, porque não sabem o que fazem.
 
-Ao meu lado pendiam dois malfeitores. Um deles blasfemou contra mim com a boca seca de agonia. O outro, porém, quebrantado pela graça na beira da morte, repreendeu o companheiro e pediu para ser lembrado quando Eu viesse no meu reino. Olhei para aquele homem perdido na última hora da vida e prometi com autoridade intacta: em verdade te digo que hoje estarás comigo no paraíso. Vi também minha mãe de pé junto à cruz, com o coração atravessado pela espada anunciada por Simeão nos dias do meu nascimento, e ao seu lado o discípulo a quem Eu amava. Dei a ela um filho para ampará-la e entreguei a ele minha mãe.
+Ao meu lado pendiam dois malfeitores. Um deles blasfemou contra mim com a boca seca de agonia. O outro, porém, quebrantado pela graça na beira da morte, repreendeu o companheiro e pediu para ser lembrado quando Eu viesse no meu reino. Olhei para aquele homem perdido na última hora da vida e prometi com autoridade intacta: em verdade te digo que hoje estarás comigo no paraíso.
+
+Vi também minha mãe de pé junto à cruz, com o coração atravessado pela espada anunciada por Simeão nos dias do meu nascimento, e ao seu lado o discípulo a quem Eu amava. Dei a ela um filho para ampará-la e entreguei a ele minha mãe.
 
 Então chegou a hora sexta, o meio-dia pleno sobre Jerusalém. De repente, o sol escondeu a luz, e trevas espessas caíram sobre toda a terra até a hora nona.
 
@@ -639,7 +709,9 @@ Provei o vinagre. A obra estava inteira. Nenhuma dívida restava sem pagamento e
 
 Está consumado!
 
-Em seguida, clamei ao Pai com confiança restaurada: Pai, nas tuas mãos entrego o meu espírito. Inclinei a cabeça e entreguei voluntariamente o fôlego humano. Naquele exato momento, o chão tremeu sob Jerusalém e as rochas se fenderam. Dentro do templo, onde nenhum olho comum ousava entrar além da cortina espessa bordada de querubins, a mão invisível de Deus agarrou o véu grosso do santuário e o rasgou em dois, de alto a baixo. O caminho para o Santo dos Santos, fechado desde o jardim do Éden, agora estava aberto em meu sangue.
+Em seguida, clamei ao Pai com confiança restaurada: Pai, nas tuas mãos entrego o meu espírito. Inclinei a cabeça e entreguei voluntariamente o fôlego humano.
+
+Naquele exato momento, o chão tremeu sob Jerusalém e as rochas se fenderam. Dentro do templo, onde nenhum olho comum ousava entrar além da cortina espessa bordada de querubins, a mão invisível de Deus agarrou o véu grosso do santuário e o rasgou em dois, de alto a baixo. O caminho para o Santo dos Santos, fechado desde o jardim do Éden, agora estava aberto em meu sangue.
 
 O centurião romano, de pé em frente à cruz, viu a escuridão, o tremor da terra e a maneira como Eu entreguei o espírito, e confessou com temor: verdadeiramente este homem era o Filho de Deus.
 
@@ -661,9 +733,13 @@ Assim como a rocha em Horebe jorrou água quando foi ferida pela vara, o meu lad
 
 O sábado descansou sobre o sepulcro fechado.
 
-Pela primeira vez desde a fundação do mundo, o corpo humano que Eu havia tomado jazia imóvel sobre a pedra fria, envolvido em faixas de linho com mirra e aloés. A guarda romana vigiava do lado de fora com o selo na pedra, enquanto lá dentro reinava o silêncio. A minha alma havia partido para o paraíso junto ao Pai, conforme prometera ao ladrão na cruz, e o corpo obedecia à lei da sepultura sem conhecer corrupção. Mas a morte não tinha direito algum sobre aquele que morrera sem pecado próprio e pagara até o último centavo da dívida alheia.
+Pela primeira vez desde a fundação do mundo, o corpo humano que Eu havia tomado jazia imóvel sobre a pedra fria, envolvido em faixas de linho com mirra e aloés. A guarda romana vigiava do lado de fora com o selo na pedra, enquanto lá dentro reinava o silêncio.
 
-Antes que o sol rompesse no primeiro dia da semana, quando ainda estava escuro, a glória do Pai rompeu a quietude do túmulo pelo Espírito de santidade. Aquele mesmo Espírito que me formara no ventre de Maria, descera sobre mim no Jordão e me sustentara até o Gólgota devolveu o fôlego glorificado aos meus pulmões. O corpo levantou-se da laje de pedra, revestido de incorruptibilidade e poder, em carne e ossos verdadeiros que jamais voltariam a sofrer cansaço, doença ou morte. Os lençóis ficaram dobrados no chão, o lenço que estivera sobre a minha cabeça enrolado à parte, e Eu saí. Um grande terremoto sacudiu a terra quando um anjo do Senhor desceu do céu e rolou a pedra da porta, assentando-se sobre ela, para que as testemunhas pudessem entrar e ver que o túmulo estava vazio.
+A minha alma havia partido para o paraíso junto ao Pai, conforme prometera ao ladrão na cruz, e o corpo obedecia à lei da sepultura sem conhecer corrupção. A morte não tinha direito algum sobre aquele que morrera sem pecado próprio e pagara até o último centavo da dívida alheia.
+
+Antes que o sol rompesse no primeiro dia da semana, quando ainda estava escuro, a glória do Pai rompeu a quietude do túmulo pelo Espírito de santidade. Aquele mesmo Espírito que me formara no ventre de Maria, descera sobre mim no Jordão e me sustentara até o Gólgota devolveu o fôlego glorificado aos meus pulmões.
+
+O corpo levantou-se da laje de pedra, revestido de incorruptibilidade e poder, em carne e ossos verdadeiros que jamais voltariam a sofrer cansaço, doença ou morte. Os lençóis ficaram dobrados no chão, o lenço que estivera sobre a minha cabeça enrolado à parte, e Eu saí. Um grande terremoto sacudiu a terra quando um anjo do Senhor desceu do céu e rolou a pedra da porta, assentando-se sobre ela, para que as testemunhas pudessem entrar e ver que o túmulo estava vazio.
 
 Tudo acontecia num jardim. O primeiro Adão pecara num jardim e trouxera os espinhos e a morte; agora, num jardim ao amanhecer, o segundo Adão pisava a terra fresca com a cabeça da serpente esmagada debaixo dos pés marcados pelos cravos.
 
@@ -677,19 +753,25 @@ Bastou uma única palavra na voz que ela conhecia para dissipar a escuridão do 
 
 Mais tarde, naquele mesmo dia, dois discípulos caminhavam tristes pela estrada poeirenta rumo a uma aldeia chamada Emaús, a cerca de sessenta estádios de Jerusalém. Aproximei-me e passei a andar ao lado deles, passo por passo, sob o sol da tarde, mantendo os olhos deles impedidos de me reconhecer. Eu queria que a fé daqueles dois homens descansasse primeiro em toda a Escritura antes de se firmar na surpresa dos olhos.
 
-Que palavras são essas que trocais entre vós enquanto caminhais e estais tristes? Cléopas parou espantado, como se um estrangeiro não soubesse do sangue derramado em Jerusalém nos últimos dias. Contaram-me sobre Jesus de Nazaré, profeta poderoso em obras e palavras diante de Deus e de todo o povo, entregue pelos principais sacerdotes à condenação e crucificado. E acrescentaram a frase mais amarga do desânimo humano: nós esperávamos que fosse ele quem havia de redimir a Israel. Já era o terceiro dia, e até o relato das mulheres sobre anjos e túmulo vazio não lhes bastara para dissipar a névoa.
+Que palavras são essas que trocais entre vós enquanto caminhais e estais tristes? Cléopas parou espantado, como se um estrangeiro não soubesse do sangue derramado em Jerusalém nos últimos dias.
+
+Contaram-me sobre Jesus de Nazaré, profeta poderoso em obras e palavras diante de Deus e de todo o povo, entregue pelos principais sacerdotes à condenação e crucificado. E acrescentaram a frase mais amarga do desânimo humano: nós esperávamos que fosse ele quem havia de redimir a Israel. Já era o terceiro dia, e até o relato das mulheres sobre anjos e túmulo vazio não lhes bastara para dissipar a névoa.
 
 Então os repreendi com firmeza que acende fogo no peito: ó néscios e tardos de coração para crer tudo o que os profetas disseram! Porventura não convinha que o Cristo padecesse essas coisas e entrasse na sua glória?
 
-Começando por Moisés e discorrendo por todos os profetas, abri diante deles as Escrituras enquanto nossos pés venciam as pedras da estrada. Mostrei-lhes a semente da mulher no jardim do Éden tendo o calcanhar ferido para esmagar a serpente, o filho amado subindo o Monte Moriá com a lenha nos ombros e o carneiro preso no arbusto. Mostrei-lhes o sangue do cordeiro nos umbrais do Egito, o maná caído no orvalho, a rocha ferida em Horebe e o véu espesso do santuário. Abri diante deles a harpa de Davi cantando as mãos traspassadas e o Santo que não veria corrupção, junto ao rosto desfigurado em Isaías, moído pelas iniquidades do povo e levado mudo ao matadouro. Cada sombra antiga ganhou contorno vivo na estrada de Emaús, e o coração dos dois homens ardia dentro do peito enquanto Eu lhes explicava as Escrituras.
+Começando por Moisés e discorrendo por todos os profetas, abri diante deles as Escrituras enquanto nossos pés venciam as pedras da estrada. Mostrei-lhes a semente da mulher no jardim do Éden tendo o calcanhar ferido para esmagar a serpente, o filho amado subindo o Monte Moriá com a lenha nos ombros e o carneiro preso no arbusto.
 
-Quando chegamos à aldeia e o dia já declinava, fiz menção de passar adiante, mas eles me constrangeram a ficar. Entrei na casa e reclinei-me à mesa com eles. Tomei o pão, pronunciei a bênção, parti-o e o dei a eles. No instante em que as mãos marcadas partiram o pão, os olhos deles se abriram — e eles me reconheceram.
+Mostrei-lhes o sangue do cordeiro nos umbrais do Egito, o maná caído no orvalho, a rocha ferida em Horebe e o véu espesso do santuário. Abri diante deles a harpa de Davi cantando as mãos traspassadas e o Santo que não veria corrupção, junto ao rosto desfigurado em Isaías, moído pelas iniquidades do povo e levado mudo ao matadouro. Cada sombra antiga ganhou contorno vivo na estrada de Emaús, e o coração dos dois homens ardia dentro do peito enquanto Eu lhes explicava as Escrituras.
+
+Quando chegamos à aldeia e o dia já declinava, fiz menção de passar adiante, mas eles me constrangeram a ficar. Entrei na casa e reclinei-me à mesa com eles. Tomei o pão, pronunciei a bênção, parti-o e o dei a eles. No instante em que as mãos marcadas partiram o pão, os olhos deles se abriram; e eles me reconheceram.
 
 Desapareci da vista deles no mesmo instante. Levantaram-se naquela mesma hora e correram de volta os sessenta estádios até Jerusalém para contar aos discípulos reunidos que o Senhor verdadeiramente havia ressuscitado e aparecera a Simão.
 
 Ainda estavam falando quando entrei no meio deles, naquela noite, dentro da sala com as portas trancadas por medo dos judeus: paz seja convosco! Eles ficaram espantados e cheios de temor, pensando ver um espírito sem carne. Estendi as mãos furadas pelos cravos e mostrei os pés feridos para vencer toda dúvida: vede as minhas mãos e os meus pés, que sou Eu mesmo; apalpai-me e verificai, porque um espírito não tem carne nem ossos, como vedes que Eu tenho.
 
-Para que nenhuma sombra de dúvida restasse, pedi algo para comer ali mesmo diante deles. Deram-me um pedaço de peixe assado, e Eu comi sob o olhar atento de todos. Depois abri-lhes o entendimento para que compreendessem as Escrituras, dizendo que assim estava escrito que o Cristo havia de padecer, ressuscitar dentre os mortos ao terceiro dia e que em seu nome se pregaria arrependimento para remissão de pecados a todas as nações, começando por Jerusalém. Soprando sobre eles, dei o sinal visível da promessa que em breve cairia do céu: recebei o Espírito Santo.
+Para que nenhuma sombra de dúvida restasse, pedi algo para comer ali mesmo diante deles. Deram-me um pedaço de peixe assado, e Eu comi sob o olhar atento de todos.
+
+Depois abri-lhes o entendimento para que compreendessem as Escrituras, dizendo que assim estava escrito que o Cristo havia de padecer, ressuscitar dentre os mortos ao terceiro dia e que em seu nome se pregaria arrependimento para remissão de pecados a todas as nações, começando por Jerusalém. Soprando sobre eles, dei o sinal visível da promessa que em breve cairia do céu: recebei o Espírito Santo.
 
 Oito dias depois, voltei àquela mesma casa fechada por causa de um único discípulo ausente na primeira noite. Tomé havia dito que só creria se visse o sinal dos pregos e pusesse a mão no meu lado aberto. Chamei-o para perto com a paciência do pastor que busca a ovelha ferida: põe aqui o teu dedo e vê as minhas mãos; chega a tua mão e põe-na no meu lado; não sejas incrédulo, mas crente.
 
@@ -708,29 +790,45 @@ Tomé caiu diante da verdade viva que vencera a morte: Senhor meu e Deus meu! O 
 
 Durante quarenta dias caminhei com os meus discípulos entre a Galileia e Jerusalém.
 
-Apareci a eles com muitas provas infalíveis, comi com eles à beira do mar, restaurei Pedro junto às brasas depois da sua negação, apresentei-me a mais de quinhentos irmãos de uma só vez e lhes falei das coisas concernentes ao reino de Deus. No monte da Galileia que Eu lhes havia designado, recebi a adoração deles e proclamei a medida do reino conquistado na cruz: toda a autoridade me foi dada no céu e na terra. Portanto, ide e fazei discípulos de todas as nações, batizando-os em nome do Pai, e do Filho, e do Espírito Santo; e eis que estou convosco todos os dias até a consumação dos séculos.
+Apareci a eles com muitas provas infalíveis, comi com eles à beira do mar, restaurei Pedro junto às brasas depois da sua negação, apresentei-me a mais de quinhentos irmãos de uma só vez e lhes falei das coisas concernentes ao reino de Deus.
 
-Depois, já de volta a Jerusalém e comendo com eles uma última vez, ordenei que não se ausentassem da cidade, mas esperassem a promessa do Pai. Em poucos dias seriam batizados com o Espírito Santo e receberiam poder para ser minhas testemunhas em Jerusalém, em toda a Judeia e Samaria, e até aos confins da terra. Então os levei para fora, até as proximidades de Betânia, no mesmo Monte das Oliveiras onde dias antes meu rosto havia suado sangue sobre a terra fria. Ergui as mãos marcadas pelos cravos e os abençoei.
+No monte da Galileia que Eu lhes havia designado, recebi a adoração deles e proclamei a medida do reino conquistado na cruz: toda a autoridade me foi dada no céu e na terra. Portanto, ide e fazei discípulos de todas as nações, batizando-os em nome do Pai, e do Filho, e do Espírito Santo; e eis que estou convosco todos os dias até a consumação dos séculos.
+
+Depois, já de volta a Jerusalém e comendo com eles uma última vez, ordenei que não se ausentassem da cidade, mas esperassem a promessa do Pai. Em poucos dias seriam batizados com o Espírito Santo e receberiam poder para ser minhas testemunhas em Jerusalém, em toda a Judeia e Samaria, e até aos confins da terra.
+
+Então os levei para fora, até as proximidades de Betânia, no mesmo Monte das Oliveiras onde dias antes meu rosto havia suado sangue sobre a terra fria. Ergui as mãos marcadas pelos cravos e os abençoei.
 
 Enquanto os abençoava, fui elevado às alturas diante dos olhos deles, e uma nuvem de glória me ocultou da sua vista. Os homens da Galileia ficaram olhando fixamente para o céu enquanto dois varões de vestes brancas lhes anunciavam a promessa firme: este mesmo Jesus que dentre vós foi assunto ao céu virá do mesmo modo como o vistes subir.
 
 Entrei no santuário celestial não feito por mãos humanas, levando comigo para a eternidade o corpo glorificado e as cicatrizes do Cordeiro morto. Quando o Pai me recebeu nas alturas, ali estava acabado para sempre o tempo das ofertas repetidas ano após ano como no Tabernáculo do deserto. Havendo oferecido para sempre um único sacrifício pelos pecados, assentei-me à direita da Majestade nas alturas.
 
-No meio do trono e dos seres viventes, o céu contempla o Cordeiro de pé, como tendo sido morto, vestido da mesma majestade que enchia o templo na visão de Isaías, com os olhos como chama de fogo, os pés semelhantes ao bronze polido e a voz como som de muitas águas. Ao redor do trono ecoa o cântico novo dos redimidos: digno és de tomar o livro e abrir os seus selos, porque foste morto e com o teu sangue compraste para Deus homens de toda tribo, língua, povo e nação. Estou vivo pelos séculos dos séculos e seguro nas mãos as chaves da morte e do inferno.
+No meio do trono e dos seres viventes, o céu contempla o Cordeiro de pé, como tendo sido morto, vestido da mesma majestade que enchia o templo na visão de Isaías, com os olhos como chama de fogo, os pés semelhantes ao bronze polido e a voz como som de muitas águas.
 
-Dez dias depois da minha subida, quando se cumpriu o dia de Pentecostes e os discípulos estavam reunidos no mesmo lugar, cumpri com o Pai a promessa jurada na última ceia. Exaltado à direita de Deus, tendo recebido do Pai a promessa do Espírito Santo, derramei sobre a terra o que os homens viram e ouviram. Um som como de vento impetuoso encheu toda a casa, e línguas repartidas como de fogo pousaram sobre cada um deles. Todos ficaram cheios do Espírito Santo. O mesmo Espírito que pairara sobre as águas da criação, que falara pela harpa de Davi e pelos rolos dos profetas, que formara meu corpo no ventre de Maria, descera sobre mim no Jordão e me sustentara até o madeiro, agora descia sobre a igreja para habitar dentro do meu povo para sempre.
+Ao redor do trono ecoa o cântico novo dos redimidos: digno és de tomar o livro e abrir os seus selos, porque foste morto e com o teu sangue compraste para Deus homens de toda tribo, língua, povo e nação. Estou vivo pelos séculos dos séculos e seguro nas mãos as chaves da morte e do inferno.
+
+Dez dias depois da minha subida, quando se cumpriu o dia de Pentecostes e os discípulos estavam reunidos no mesmo lugar, cumpri com o Pai a promessa jurada na última ceia. Exaltado à direita de Deus, tendo recebido do Pai a promessa do Espírito Santo, derramei sobre a terra o que os homens viram e ouviram. Um som como de vento impetuoso encheu toda a casa, e línguas repartidas como de fogo pousaram sobre cada um deles. Todos ficaram cheios do Espírito Santo.
+
+O mesmo Espírito que pairara sobre as águas da criação, que falara pela harpa de Davi e pelos rolos dos profetas, que formara meu corpo no ventre de Maria, descera sobre mim no Jordão e me sustentara até o madeiro, agora descia sobre a igreja para habitar dentro do meu povo para sempre.
 
 Eu os guardei conforme prometi, para que nunca ficassem órfãos sobre a terra. O Espírito dá testemunho de mim dentro de corações de pedra transformados em corações de carne. Ele convence o mundo do pecado, da justiça e do juízo, abre os olhos cegos para enxergarem a minha glória na Escritura, sela os que creem para o dia da redenção e reúne pelo sangue do Cordeiro uma multidão incontável de todas as nações.
 
-Enquanto os séculos avançam entre guerras, perseguições e lágrimas sobre a terra, vivo sempre nos céus para interceder por todos os que por mim se chegam a Deus. Como Sumo Sacerdote santo, inculpável e sem mácula, compadeço-me das fraquezas do meu povo porque fui tentado em tudo como eles, porém sem pecado. Conheço o gosto da fome, o peso da noite no Getsêmani, o pranto diante de um túmulo e o ardor da zombaria humana. Cada vez que uma ovelha fraca clama no vale escuro, o meu nome e as minhas mãos feridas falam diante do Pai como garantia eterna de que a justiça já foi satisfeita e nenhuma condenação resta para os que estão em mim.
+Enquanto os séculos avançam entre guerras, perseguições e lágrimas sobre a terra, vivo sempre nos céus como Sumo Sacerdote eterno, segundo a ordem de Melquisedeque, cujo juramento no salmo de Davi jamais se muda nem passa para outro.
+
+Como sacerdote santo, inculpável e sem mácula, posso salvar perfeitamente os que por mim se chegam a Deus e compadecer-me das fraquezas do meu povo, porque fui tentado em tudo como eles, porém sem pecado. Conheço o gosto da fome, o peso da noite no Getsêmani, o pranto diante de um túmulo e o ardor da zombaria humana.
+
+Cada vez que uma ovelha fraca clama no vale escuro, o meu nome e as minhas mãos feridas falam diante do Pai como garantia eterna de que nenhuma condenação resta para os que estão em mim.
 
 E o dia determinado pelo Pai se aproxima em firmeza silenciosa.
 
-O céu precisa reter-me até os tempos da restauração de todas as coisas, dos quais Deus falou pela boca dos seus santos profetas desde a antiguidade. Quando a última ovelha prometida pelo Pai entrar no aprisco e a medida da paciência se completar, voltarei nas nuvens do céu com poder e grande glória. Toda língua confessará e todo olho me verá, até mesmo os que me traspassaram. A trombeta soará, e os mortos ouvirão a voz do Filho de Deus e sairão das sepulturas, assim como Lázaro saiu da gruta de Betânia. O último inimigo a ser destruído será a própria morte.
+O céu precisa reter-me até os tempos da restauração de todas as coisas, dos quais Deus falou pela boca dos seus santos profetas desde a antiguidade. Quando a última ovelha prometida pelo Pai entrar no aprisco e a medida da paciência se completar, voltarei nas nuvens do céu com poder e grande glória.
+
+Toda língua confessará e todo olho me verá, até mesmo os que me traspassaram. A trombeta soará, e os mortos ouvirão a voz do Filho de Deus e sairão das sepulturas, assim como Lázaro saiu da gruta de Betânia. O último inimigo a ser destruído será a própria morte.
 
 Então o céu antigo e a terra marcada pela maldição passarão, dando lugar ao novo céu e à nova terra onde habita a justiça. Descerá do céu a cidade santa, a nova Jerusalém, ataviada como noiva adornada para o seu marido. E uma grande voz vinda do trono proclamará o cumprimento final de tudo o que começou no Éden: eis o tabernáculo de Deus com os homens. Deus habitará com eles. Eles serão o seu povo, e o próprio Deus estará com eles.
 
-Eu enxugarei dos olhos deles toda lágrima. Não haverá mais morte, nem pranto, nem clamor, nem dor, porque as primeiras coisas passaram. Os espinhos da queda jamais voltarão a brotar do solo. No meio da praça da cidade e nas margens do rio da água da vida, brilhante como cristal que sai do trono de Deus e do Cordeiro, voltará a florescer a árvore da vida sem querubins nem espada flamejante barrando a entrada. Já não haverá santuário de pedra naquela cidade, porque o Senhor Deus Todo-Poderoso e o Cordeiro são o seu santuário. Já não haverá noite nem necessidade de lâmpada ou de luz do sol, porque a glória de Deus a iluminará, e Eu, o Cordeiro, serei a sua lâmpada. O meu povo contemplará a face de Deus e do Cordeiro, trazendo na fronte o seu nome eterno, e reinará pelos séculos dos séculos.
+Eu enxugarei dos olhos deles toda lágrima. Não haverá mais morte, nem pranto, nem clamor, nem dor, porque as primeiras coisas passaram. Os espinhos da queda jamais voltarão a brotar do solo. No meio da praça da cidade e nas margens do rio da água da vida, brilhante como cristal que sai do trono de Deus e do Cordeiro, voltará a florescer a árvore da vida sem querubins nem espada flamejante barrando a entrada.
+
+Já não haverá santuário de pedra naquela cidade, porque o Senhor Deus Todo-Poderoso e o Cordeiro são o seu santuário. Já não haverá noite nem necessidade de lâmpada ou de luz do sol, porque a glória de Deus a iluminará, e Eu, o Cordeiro, serei a sua lâmpada. O meu povo contemplará a face de Deus e do Cordeiro, trazendo na fronte o seu nome eterno, e reinará pelos séculos dos séculos.
 
 Antes do primeiro dia da criação, Eu estava face a face com o Pai na luz do Espírito. Na plenitude dos tempos, desci ao pó, carreguei a madeira, bebi o cálice no jardim e rasguei o véu do santuário. Hoje estou assentado à direita do Pai com o meu povo gravado nas palmas das mãos, conduzindo todas as coisas para a casa paterna onde preparei lugar para cada um dos meus.
 
@@ -743,5 +841,5 @@ Eis que venho sem demora.
 * **As Aparições de Quarenta Dias, a Grande Comissão e a Ascensão:** Mateus 28:16-20; Lucas 24:49-53; João 21:1-19; Atos 1:3-11; 1 Coríntios 15:6.
 * **O Assento à Direita da Majestade e o Cordeiro no Trono:** Hebreus 1:3; Hebreus 10:12; Apocalipse 1:12-16; Apocalipse 1:17-18; Apocalipse 5:6-10.
 * **O Derramamento do Espírito no Pentecostes:** João 14:16-18; João 16:7-14; Atos 2:1-4, 32-33; Efésios 1:13-14.
-* **A Intercessão Contínua como Sumo Sacerdote:** Romanos 8:1, 34; Hebreus 4:15; Hebreus 7:25.
+* **A Intercessão Contínua segundo a Ordem de Melquisedeque:** Salmos 110:4; Romanos 8:1, 34; Hebreus 4:15; Hebreus 7:17, 24-26.
 * **Os Novos Céus, a Nova Terra e a Volta Prometida:** João 8:58; João 14:2-3; Atos 3:21; 1 Coríntios 15:26; Apocalipse 21:1-5, 22-23; Apocalipse 22:1-5, 12-13, 20.

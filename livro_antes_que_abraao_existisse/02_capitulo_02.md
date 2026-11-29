@@ -2,7 +2,9 @@
 
 O exílio fora do Éden multiplicou o pó e a violência sobre a terra.
 
-Os séculos correram entre altares erguidos em esperança e cidades levantadas em soberba. O dilúvio lavou a terra corrompida, enquanto a arca flutuava sobre o juízo das águas para preservar uma semente viva. Depois vieram os tijolos cozidos e o betume de Babel, onde os filhos dos homens tentaram erguer uma torre que tocasse os céus e fizesse famoso o próprio nome. O Pai, Eu e o Espírito descemos para confundir suas línguas e espalhá-los pela face da terra. A humanidade dispersa erguia deuses de madeira e pedra, mas não podia apagar a promessa que havíamos pronunciado no jardim.
+Os séculos correram entre altares erguidos em esperança e cidades levantadas em soberba. O dilúvio lavou a terra corrompida, enquanto a arca flutuava sobre o juízo das águas para preservar uma semente viva.
+
+Depois vieram os tijolos cozidos e o betume de Babel, onde os filhos dos homens tentaram erguer uma torre que tocasse os céus e fizesse famoso o próprio nome. O Pai, Eu e o Espírito descemos para confundir suas línguas e espalhá-los pela face da terra. A humanidade dispersa erguia deuses de madeira e pedra, mas não podia apagar a promessa que havíamos pronunciado no jardim.
 
 Em meio às nações idólatras, além do rio Eufrates, escolhemos um homem idoso cuja mulher era estéril.
 
@@ -10,7 +12,9 @@ Abrão não nos procurou. Nós o chamamos em Ur dos caldeus e em Harã, no conse
 
 Não havia merecimento naquele barro cansado. Havia somente a nossa fidelidade.
 
-Os anos passaram sobre as tendas de Canaã, e o ventre de Sarai continuou fechado como pedra seca. Quando Abrão temeu ficar sem herdeiro, levamo-lo para fora da tenda sob o céu escuro e mandamos que contasse as estrelas, se é que podia contá-las. Assim seria a sua descendência. Ele creu no Senhor, e isso lhe foi creditado como justiça. Naquela mesma aliança, quando as trevas caíram sobre os animais partidos ao meio, não exigimos que Abrão atravessasse o corredor de sangue para garantir a promessa com força própria. Nós mesmos passamos entre as metades como fogareiro fumegante e tocha de fogo. O juramento repousava sobre a nossa própria imutabilidade, e a bênção prometida às nações apontava para um único descendente, não para muitos, pois apontava para mim.
+Os anos passaram sobre as tendas de Canaã, e o ventre de Sarai continuou fechado como pedra seca. Quando Abrão temeu ficar sem herdeiro, levamo-lo para fora da tenda sob o céu escuro e mandamos que contasse as estrelas, se é que podia contá-las. Assim seria a sua descendência. Ele creu no Senhor, e isso lhe foi creditado como justiça.
+
+Naquela mesma aliança, quando as trevas caíram sobre os animais partidos ao meio, não exigimos que Abrão atravessasse o corredor de sangue para garantir a promessa com força própria. Nós mesmos passamos entre as metades como fogareiro fumegante e tocha de fogo. O juramento repousava sobre a nossa própria fidelidade imutável, e a bênção prometida às nações apontava para um único descendente, pois apontava para mim.
 
 Anos depois, no calor do dia, apareci a Abraão junto aos carvalhos de Manre.
 

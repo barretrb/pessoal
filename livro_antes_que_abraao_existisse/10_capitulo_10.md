@@ -4,7 +4,9 @@ A madrugada arrancou o último fio de consolo humano.
 
 Diante de Anás, de Caifás e do Sinédrio, testemunhas falsas tropeçaram nas próprias palavras. Cuspiram no meu rosto, vendaram meus olhos e golpearam minha face com punhos fechados, perguntando quem havia batido. No pátio frio debaixo das janelas, Pedro jurou com maldições pela terceira vez que nunca me havia conhecido, e logo o galo cantou. Voltei o rosto ferido e olhei para ele através do pátio, e ele saiu chorando amargamente.
 
-Ao amanhecer, levaram-me amarrado ao Pretório de Pilatos. O governador romano não encontrou crime algum em mim, mas lavou as mãos em água enquanto me entregava aos açoites e à morte. As correias dos açoites rasgaram a pele das minhas costas até deixar sulcos abertos de sangue, cumprindo em carne viva o que os profetas haviam cantado muito antes. Depois, os soldados no pátio vestiram-me com um manto escarlate de zombaria, puseram uma cana na minha mão direita e trançaram uma coroa de espinhos secos, cravando-a na minha cabeça com golpes de vara.
+Ao amanhecer, levaram-me amarrado ao Pretório de Pilatos. O governador romano não encontrou crime algum em mim, mas lavou as mãos em água enquanto me entregava aos açoites e à morte. As correias rasgaram a pele das minhas costas até deixar sulcos abertos de sangue, cumprindo em carne viva o que os profetas haviam cantado muito antes.
+
+Depois, os soldados no pátio vestiram-me com um manto escarlate de zombaria, puseram uma cana na minha mão direita e trançaram uma coroa de espinhos secos, cravando-a na minha cabeça com golpes de vara.
 
 Ali estavam sobre a minha fronte os espinhos que haviam brotado da terra amaldiçoada no Éden, e o suor misturou-se ao sangue que escorria pelos olhos e pela barba arrancada. Como ovelha muda diante dos seus tosquiadores, não abri a boca para amaldiçoar nem ameacei os que me feriam.
 
@@ -14,7 +16,9 @@ Deram-me vinho misturado com fel; provei e não quis beber para permanecer lúci
 
 Ali fiquei suspenso entre o céu e a terra, sob a zombaria dos chefes dos sacerdotes e dos transeuntes que meneavam a cabeça: salvou os outros, salve-se a si mesmo. Abaixo dos meus pés ensanguentados, quatro soldados dividiram minhas vestes em quatro partes e lançaram sortes sobre a túnica inteiriça, sem perceber que repetiam cada linha do salmo de Davi. Ainda assim, os primeiros suspiros na cruz foram de intercessão pelos transgressores: Pai, perdoa-lhes, porque não sabem o que fazem.
 
-Ao meu lado pendiam dois malfeitores. Um deles blasfemou contra mim com a boca seca de agonia. O outro, porém, quebrantado pela graça na beira da morte, repreendeu o companheiro e pediu para ser lembrado quando Eu viesse no meu reino. Olhei para aquele homem perdido na última hora da vida e prometi com autoridade intacta: em verdade te digo que hoje estarás comigo no paraíso. Vi também minha mãe de pé junto à cruz, com o coração atravessado pela espada anunciada por Simeão nos dias do meu nascimento, e ao seu lado o discípulo a quem Eu amava. Dei a ela um filho para ampará-la e entreguei a ele minha mãe.
+Ao meu lado pendiam dois malfeitores. Um deles blasfemou contra mim com a boca seca de agonia. O outro, porém, quebrantado pela graça na beira da morte, repreendeu o companheiro e pediu para ser lembrado quando Eu viesse no meu reino. Olhei para aquele homem perdido na última hora da vida e prometi com autoridade intacta: em verdade te digo que hoje estarás comigo no paraíso.
+
+Vi também minha mãe de pé junto à cruz, com o coração atravessado pela espada anunciada por Simeão nos dias do meu nascimento, e ao seu lado o discípulo a quem Eu amava. Dei a ela um filho para ampará-la e entreguei a ele minha mãe.
 
 Então chegou a hora sexta, o meio-dia pleno sobre Jerusalém. De repente, o sol escondeu a luz, e trevas espessas caíram sobre toda a terra até a hora nona.
 
@@ -34,7 +38,9 @@ Provei o vinagre. A obra estava inteira. Nenhuma dívida restava sem pagamento e
 
 Está consumado!
 
-Em seguida, clamei ao Pai com confiança restaurada: Pai, nas tuas mãos entrego o meu espírito. Inclinei a cabeça e entreguei voluntariamente o fôlego humano. Naquele exato momento, o chão tremeu sob Jerusalém e as rochas se fenderam. Dentro do templo, onde nenhum olho comum ousava entrar além da cortina espessa bordada de querubins, a mão invisível de Deus agarrou o véu grosso do santuário e o rasgou em dois, de alto a baixo. O caminho para o Santo dos Santos, fechado desde o jardim do Éden, agora estava aberto em meu sangue.
+Em seguida, clamei ao Pai com confiança restaurada: Pai, nas tuas mãos entrego o meu espírito. Inclinei a cabeça e entreguei voluntariamente o fôlego humano.
+
+Naquele exato momento, o chão tremeu sob Jerusalém e as rochas se fenderam. Dentro do templo, onde nenhum olho comum ousava entrar além da cortina espessa bordada de querubins, a mão invisível de Deus agarrou o véu grosso do santuário e o rasgou em dois, de alto a baixo. O caminho para o Santo dos Santos, fechado desde o jardim do Éden, agora estava aberto em meu sangue.
 
 O centurião romano, de pé em frente à cruz, viu a escuridão, o tremor da terra e a maneira como Eu entreguei o espírito, e confessou com temor: verdadeiramente este homem era o Filho de Deus.
 

@@ -4,15 +4,23 @@ O Pai falou. A Palavra saiu. O Espírito pairou sobre as águas escuras.
 
 Assim começou o tempo. Não houve luta contra monstros antigos nem caos que nos resistisse; o nada obedeceu à voz que o chamou à existência. A terra era sem forma e vazia, coberta pela face do abismo, e ali mesmo o Espírito se movia como quem prepara uma casa antes de acender a lâmpada. Quando o Pai ordenou que houvesse luz, fui Eu a voz que cortou as trevas. A luz brotou sem esforço. Tudo o que passou a existir veio por meio de mim, e sem mim nada do que foi feito se fez.
 
-Nos seis dias da obra, agimos em concórdia indivisível. O Pai planejou cada limite, Eu pronunciei cada ordem e sustentei cada peso, e o Espírito adornou os céus e encheu de fôlego tudo o que respira. Estendemos a abóbada acima das águas. Separamos o seco do mar profundo e marcamos na areia o limite que as ondas não poderiam cruzar. Chamamos a erva verde, as árvores frutíferas com semente segundo a sua espécie, o sol para governar o dia, a lua e a multidão incontável das estrelas para vigiar a noite. Nenhuma estrela sabe seu próprio nome, mas todas respondem quando são chamadas. Povoamos as águas com grandes monstros marinhos e cardumes rápidos; enchemos os céus de asas; fizemos surgir da terra os répteis, o gado e os animais selvagens.
+Nos seis dias da obra, agimos em concórdia indivisível. O Pai planejou cada limite, Eu pronunciei cada ordem e sustentei cada peso, e o Espírito adornou os céus e encheu de fôlego tudo o que respira.
+
+Estendemos a abóbada acima das águas. Separamos o seco do mar profundo e marcamos na areia o limite que as ondas não poderiam cruzar. Chamamos a erva verde, as árvores frutíferas com semente segundo a sua espécie, o sol para governar o dia, a lua e a multidão incontável das estrelas para vigiar a noite.
+
+Nenhuma estrela sabe seu próprio nome, mas todas respondem quando são chamadas. Povoamos as águas com grandes monstros marinhos e cardumes rápidos; enchemos os céus de asas; fizemos surgir da terra os répteis, o gado e os animais selvagens.
 
 Olhamos para cada obra da nossa mão. Tudo era bom.
 
 Mas faltava a coroa da casa. Faltava o rosto que refletisse a nossa glória sobre o barro.
 
-Então falamos no conselho da nossa própria unidade: façamos o homem à nossa imagem, conforme a nossa semelhança. Nós o formamos com proximidade e cuidado de oleiro. Inclinei-me sobre o chão úmido e moldei o pó da terra com precisão. O corpo jazia quieto sobre o solo, perfeito em cada junta e ainda mudo. Então sopramos em suas narinas o fôlego de vida, e o Espírito despertou aquele barro para que se tornasse alma vivente. Ele respirou e passou a viver diante de nós.
+Então falamos no conselho da nossa própria unidade: façamos o homem à nossa imagem, conforme a nossa semelhança. Não usamos mãos de carne, pois o Deus invisível ainda não havia tomado corpo humano; essas mãos só seriam formadas muitos séculos depois.
 
-Plantamos um jardim no Éden, para o oriente, e ali colocamos o homem que havíamos formado. Quatro rios regavam o pomar fértil. Árvores agradáveis à vista e boas para alimento cresciam sob luz mansa. No meio do jardim erguiam-se duas árvores singulares: a árvore da vida, sinal da comunhão que nunca se esgota, e a árvore do conhecimento do bem e do mal, marco da obediência livre diante do Criador. Demos ao homem o domínio sobre os peixes, as aves e toda a terra. Demos a ele a missão de cultivar e guardar o solo. E, porque não era bom que vivesse só, fizemos cair sobre ele um sono profundo, tomamos uma de suas costelas e edificamos a mulher, carne da sua carne e ossos dos seus ossos, para que ambos andassem em paz sob o mesmo jugo de amor e fidelidade.
+Pelo poder criador que sustenta o universo, formamos o homem do pó da terra. O corpo jazia quieto sobre o solo, perfeito em cada junta e ainda mudo. Então sopramos em suas narinas o fôlego de vida, e o Espírito despertou aquele barro para que se tornasse alma vivente. Ele respirou e passou a viver diante de nós.
+
+Plantamos um jardim no Éden, para o oriente, e ali colocamos o homem que havíamos formado. Quatro rios regavam o pomar fértil. Árvores agradáveis à vista e boas para alimento cresciam sob luz mansa. No meio do jardim erguiam-se duas árvores singulares: a árvore da vida, sinal da comunhão que nunca se esgota, e a árvore do conhecimento do bem e do mal, marco da obediência livre diante do Criador.
+
+Demos ao homem o domínio sobre os peixes, as aves e toda a terra, e a missão de cultivar e guardar o solo. E, porque não era bom que vivesse só, fizemos cair sobre ele um sono profundo, tomamos uma de suas costelas e edificamos a mulher, carne da sua carne e ossos dos seus ossos, para que ambos andassem em paz sob o mesmo jugo de amor e fidelidade.
 
 No sétimo dia, descansamos. Não por fadiga, pois o Deus eterno não se cansa nem perde forças; cessamos a obra da criação porque a casa estava pronta e cheia de glória. Tudo era muito bom. No frescor da viração do dia, Eu descia ao jardim para andar com eles, e nenhuma sombra se interpunha entre a nossa santidade e o coração humano.
 
@@ -40,7 +48,9 @@ Mas antes mesmo de fechar a porta do jardim, pronunciei a promessa diante da ser
 
 Porei inimizade entre ti e a mulher, e entre a tua descendência e o seu descendente. Este te ferirá a cabeça, e tu lhe ferirás o calcanhar.
 
-Ali, no chão ferido da rebelião, ergueu-se o primeiro anúncio da minha própria descida. A serpente não venceria pelo silêncio eterno nem a criação seria abandonada às trevas. A guerra teria um alvo e um desfecho. Haveria uma semente nascida de mulher, uma linhagem de carne e sangue, que entraria na luta contra o enganador. O calcanhar seria ferido. A ferida seria real, funda e sangrenta, pertencente ao corpo humano que Eu mesmo haveria de tomar no tempo determinado pelo Pai. Mas o golpe final não pertenceria ao veneno da serpente; pertenceria ao pé que lhe esmagaria a cabeça até o pó.
+Ali, no chão ferido da rebelião, ergueu-se o primeiro anúncio da minha própria descida. A serpente não venceria pelo silêncio eterno nem a criação seria abandonada às trevas. A guerra teria um alvo e um desfecho.
+
+Haveria uma semente nascida de mulher, uma linhagem de carne e sangue, que entraria na luta contra o enganador. O calcanhar seria ferido. A ferida seria real, funda e sangrenta, pertencente ao corpo humano que Eu mesmo haveria de tomar no tempo determinado pelo Pai. Mas o golpe final pertenceria ao pé que lhe esmagaria a cabeça até o pó.
 
 Eles ainda tentavam cobrir a vergonha com folhas secas que murcham ao sol. Eu lhes dei outro sinal antes de expulsá-los.
 

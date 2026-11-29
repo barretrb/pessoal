@@ -2,7 +2,9 @@
 
 Os filhos de Abraão desceram ao Egito em tempo de fome e ali multiplicaram-se como a areia do mar.
 
-Quatrocentos e trinta anos se completavam desde o início da habitação do povo em terra estranha, e sob um novo rei que não conhecia José o chicote de Faraó caiu sobre os ombros de Israel com tijolos, palha e dura servidão. O povo gemia debaixo da opressão, e o seu clamor subiu até nós. Não havíamos esquecido a aliança feita com Abraão, Isaque e Jacó. No deserto de Midiã, junto ao monte de Deus, manifestei-me a Moisés no meio de uma sarça que ardia em fogo sem jamais se consumir. Quando ele perguntou qual era o meu nome para responder aos filhos de Israel, ouviu a mesma voz que havia chamado os mundos à existência: Eu Sou o que Sou.
+Quatrocentos e trinta anos se completavam desde o início da habitação do povo em terra estranha, e sob um novo rei que não conhecia José o chicote de Faraó caiu sobre os ombros de Israel com tijolos, palha e dura servidão. O povo gemia debaixo da opressão, e o seu clamor subiu até nós.
+
+Não havíamos esquecido a aliança feita com Abraão, Isaque e Jacó. No deserto de Midiã, junto ao monte de Deus, manifestei-me a Moisés no meio de uma sarça que ardia em fogo sem jamais se consumir. Quando ele perguntou qual era o meu nome para responder aos filhos de Israel, ouviu a mesma voz que havia chamado os mundos à existência: Eu Sou o que Sou.
 
 Eu não precisava de combustível do Egito nem de força emprestada do pó. O fogo eterno ardia em si mesmo, e ainda assim descemos para livrar o nosso povo com braço estendido.
 
@@ -16,7 +18,9 @@ Eles o guardariam até o décimo quarto dia do primeiro mês e o imolariam ao ca
 
 Quando a meia-noite desceu sobre o Egito, o sangue falava onde as palavras humanas não podiam defender ninguém.
 
-O destruidor percorreu cada rua, dos palácios de Faraó às prisões mais escuras, ferindo todo primogênito da terra. Mas onde o sangue estava aspergido sobre a madeira da porta, Eu passei por cima da casa. Não entrei para destruir. O juízo santo não foi anulado nem esquecido; caiu sobre o cordeiro inocente que morrera antes da meia-noite. A porta marcada pelo sangue tornou-se o único abrigo entre a ira justa de Deus e o pecador merecedor da morte. Naquela noite escura, o sangue na madeira já anunciava a hora em que Eu mesmo, o Cordeiro de Deus, seria sacrificado como a verdadeira Páscoa do meu povo.
+O destruidor percorreu cada rua, dos palácios de Faraó às prisões mais escuras, ferindo todo primogênito da terra. Mas onde o sangue estava aspergido sobre a madeira da porta, Eu passei por cima da casa e não entrei para destruir. O juízo santo caiu sobre o cordeiro inocente que morrera antes da meia-noite.
+
+A porta marcada pelo sangue tornou-se o único abrigo entre a ira justa de Deus e o pecador merecedor da morte. Naquela noite escura, o sangue na madeira já anunciava a hora em que Eu mesmo, o Cordeiro de Deus, seria sacrificado como a verdadeira Páscoa do meu povo.
 
 Ao romper da manhã, Israel saiu carregando a massa sem fermento. Atrás deles ficaram os carros quebrados de Faraó nas águas do mar aberto, onde o Espírito soprou um vento forte durante toda a noite para dividir o abismo e depois devolveu as ondas sobre os perseguidores.
 
@@ -26,7 +30,9 @@ Quando o povo olhou para a terra árida e desejou voltar às panelas de carne do
 
 O povo perguntou o que era aquilo, e Moisés respondeu que era o pão que o Senhor lhes dava para comer.
 
-Dia após dia, durante quarenta anos, o maná caiu do céu sem ser semeado por lavradores nem colhido por foices. Quem muito colhia não tinha sobra, e quem pouco colhia não tinha falta. Era um alimento diário para ensinar que o homem não vive só de pão, mas de tudo o que procede da boca de Deus. Ainda assim, aquele pão do deserto apodrecia de um dia para o outro, e todos os que dele comeram morreram na areia. Eles ainda não sabiam que Eu era o verdadeiro pão que desce do céu para dar vida ao mundo, e que o Espírito guardaria para sempre todo aquele que viesse a mim sem nunca mais ter fome.
+Dia após dia, durante quarenta anos, o maná caiu do céu sem ser semeado por lavradores nem colhido por foices. Quem muito colhia não tinha sobra, e quem pouco colhia não tinha falta. Era um alimento diário para ensinar que o homem não vive só de pão, mas de tudo o que procede da boca de Deus.
+
+Ainda assim, aquele pão do deserto apodrecia de um dia para o outro, e todos os que dele comeram morreram na areia. Eles ainda não sabiam que Eu era o verdadeiro pão que desce do céu para dar vida ao mundo, e que o Espírito guardaria para sempre todo aquele que viesse a mim sem nunca mais ter fome.
 
 Mais adiante, em Refidim, faltou água para beber, e a sede incendiou a revolta do povo contra Moisés.
 
@@ -46,11 +52,15 @@ Mas separando o Lugar Santo do Lugar Santíssimo pendia um véu espesso de azul,
 
 Aquele véu proclamava em silêncio uma verdade temível: o caminho para o Lugar Santíssimo ainda não estava aberto.
 
-Apenas uma vez por ano, no Dia da Expiação, o sumo sacerdote despia suas vestes gloriosas, vestia linho simples, imolava um novilho por seus próprios pecados e dois bodes pelo povo. Com um incensário de brasas ardentes para cobrir a arca em fumaça e com sangue fresco na ponta dos dedos, ele cruzava a cortina espessa tremendo diante da glória que repousava sobre o propiciatório. Ele aspergia o sangue sete vezes sobre a tampa de ouro onde a Lei quebrada dormia dentro da arca. Depois, punha as duas mãos sobre a cabeça do outro bode vivo, confessava sobre ele todas as iniquidades e transgressões de Israel e o enviava para longe, para uma terra solitária no deserto, levando para fora do arraial a culpa da congregação.
+Apenas uma vez por ano, no Dia da Expiação, o sumo sacerdote despia suas vestes gloriosas, vestia linho simples, imolava um novilho por seus próprios pecados e dois bodes pelo povo. Com um incensário de brasas ardentes para cobrir a arca em fumaça e com sangue fresco na ponta dos dedos, ele cruzava a cortina espessa tremendo diante da glória que repousava sobre o propiciatório.
+
+Ele aspergia o sangue sete vezes sobre a tampa de ouro onde a Lei quebrada dormia dentro da arca. Depois, punha as duas mãos sobre a cabeça do outro bode vivo, confessava sobre ele todas as iniquidades e transgressões de Israel e o enviava para longe, para uma terra solitária no deserto, levando para fora do arraial a culpa da congregação.
 
 Ano após ano, o sangue voltava a correr. O sumo sacerdote entrava, saía e no ano seguinte precisava voltar a entrar. Os touros e bodes jamais podiam remover pecados; a Lei trazia apenas a sombra dos bens futuros, não a imagem exata das coisas.
 
-E, no entanto, em cada umbral marcado de vermelho, em cada manhã de maná sobre o orvalho, em cada fio de água nascendo da pedra ferida e em cada cortina do Tabernáculo erguida no deserto, o nosso propósito avançava em direção à carne. O sangue nos umbrais anunciava o Cordeiro; o pão no chão anunciava o corpo entregue; a rocha partida anunciava a ferida que abriria fontes de água viva; e o véu bordado de querubins aguardava a hora em que seria rasgado de alto a baixo, não por mãos de sacerdotes mortais, mas pelo braço do próprio Deus.
+E, no entanto, em cada umbral marcado de vermelho, em cada manhã de maná sobre o orvalho, em cada fio de água nascendo da pedra ferida e em cada cortina do Tabernáculo erguida no deserto, o nosso propósito avançava em direção à carne.
+
+O sangue nos umbrais anunciava o Cordeiro; o pão no chão anunciava o corpo entregue; a rocha partida anunciava a ferida que abriria fontes de água viva. E o véu bordado de querubins aguardava a hora em que seria rasgado de alto a baixo, não por mãos de sacerdotes mortais, mas pelo braço do próprio Deus.
 
 #### Âncoras Bíblicas deste Capítulo
 
