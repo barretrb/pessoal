@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
-  X, Check, Copy, BookOpen, Layers, 
+  X, Check, Copy, BookOpen, Layers, Loader2,
   ArrowLeft, Compass, Sparkles, Star, GitCommit, Heart, CheckCircle2, ChevronDown
 } from 'lucide-react';
 import { bibleArcEngine } from '../services/bibleArcEngine.js';
+import { fetchBookData, parseReading, normalizeBookId } from '../services/bibleService.js';
 
 export default function BibleArcModal({ 
   isOpen, 
@@ -11,12 +12,11 @@ export default function BibleArcModal({
   bookName, 
   chapter, 
   chapterVerses = [], 
+  dayReadings = [],
   initialPassage = '', 
   initialText = '' 
 }) {
-  if (!isOpen) return null;
-
-  // Resolve livro e capítulo
+  // Resolve livro e capítulo iniciais
   let resolvedBook = (bookName || '').trim();
   let resolvedChapter = String(chapter || '').trim();
 
@@ -29,14 +29,64 @@ export default function BibleArcModal({
   if (!resolvedBook) resolvedBook = 'Gênesis';
   if (!resolvedChapter) resolvedChapter = '1';
 
-  // Obtém o estudo do capítulo mapeado por temas
-  const chapterStudy = bibleArcEngine.getChapterThematicStudy(resolvedBook, resolvedChapter, chapterVerses);
-  const themes = chapterStudy.themes || [];
-
+  const [selectedReading, setSelectedReading] = useState({
+    book: resolvedBook,
+    chapter: resolvedChapter
+  });
+  const [loadedVerses, setLoadedVerses] = useState(chapterVerses);
+  const [isLoadingVerses, setIsLoadingVerses] = useState(false);
   const [activeThemeIdx, setActiveThemeIdx] = useState(0);
   const [activeTab, setActiveTab] = useState('diagram'); // 'diagram' | 'synthesis' | 'application'
   const [copiedSuccess, setCopiedSuccess] = useState(false);
   const [showHelper, setShowHelper] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    setSelectedReading({ book: resolvedBook, chapter: resolvedChapter });
+    setActiveThemeIdx(0);
+  }, [isOpen, resolvedBook, resolvedChapter]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const isInitialMatch =
+      chapterVerses.length > 0 &&
+      normalizeBookId(selectedReading.book) === normalizeBookId(resolvedBook) &&
+      String(selectedReading.chapter) === String(resolvedChapter);
+
+    if (isInitialMatch) {
+      setLoadedVerses(chapterVerses);
+      setIsLoadingVerses(false);
+      return;
+    }
+
+    let isMounted = true;
+    setIsLoadingVerses(true);
+    fetchBookData(selectedReading.book)
+      .then(data => {
+        if (!isMounted) return;
+        const chObj = data?.[String(selectedReading.chapter)] || data?.[Number(selectedReading.chapter)];
+        const verses = chObj?.sections ? chObj.sections.flatMap(s => s.verses || []) : [];
+        setLoadedVerses(verses);
+      })
+      .catch(() => {
+        if (isMounted) setLoadedVerses([]);
+      })
+      .finally(() => {
+        if (isMounted) setIsLoadingVerses(false);
+      });
+
+    return () => { isMounted = false; };
+  }, [isOpen, selectedReading.book, selectedReading.chapter, resolvedBook, resolvedChapter, chapterVerses]);
+
+  if (!isOpen) return null;
+
+  // Obtém o estudo do capítulo mapeado por temas
+  const chapterStudy = bibleArcEngine.getChapterThematicStudy(
+    selectedReading.book,
+    selectedReading.chapter,
+    loadedVerses
+  );
+  const themes = chapterStudy.themes || [];
 
   // Tema ativo selecionado
   const activeTheme = themes[activeThemeIdx] || themes[0];
@@ -145,6 +195,36 @@ export default function BibleArcModal({
 
         {/* Barra de Mapeamento por Temas & Contexto (Dropdown Selector) */}
         <div className="px-3 sm:px-6 py-2.5 bg-zinc-100/70 dark:bg-zinc-950/50 border-b border-zinc-200 dark:border-zinc-800/80 space-y-2">
+          {dayReadings.length > 1 && (
+            <div className="flex items-center flex-wrap gap-1.5 pb-1">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mr-1">
+                Leitura de hoje:
+              </span>
+              {dayReadings.map(r => {
+                const p = parseReading(r);
+                const isActive =
+                  normalizeBookId(p.book) === normalizeBookId(selectedReading.book) &&
+                  String(p.chapter) === String(selectedReading.chapter);
+                return (
+                  <button
+                    key={r}
+                    type="button"
+                    onClick={() => {
+                      setSelectedReading({ book: p.book, chapter: String(p.chapter) });
+                      setActiveThemeIdx(0);
+                    }}
+                    className={`px-2.5 py-1 rounded-lg text-xs transition-all cursor-pointer ${
+                      isActive
+                        ? 'bg-indigo-600 text-white font-semibold shadow-2xs'
+                        : 'bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700 hover:border-indigo-400'
+                    }`}
+                  >
+                    {r}
+                  </button>
+                );
+              })}
+            </div>
+          )}
           {/* Caixa de Seleção para Perícopes / Temas do Capítulo */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             {themes.length > 1 ? (
@@ -262,6 +342,13 @@ export default function BibleArcModal({
 
         {/* Conteúdo Dinâmico */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
+          {isLoadingVerses ? (
+            <div className="py-16 flex flex-col items-center justify-center space-y-2 text-zinc-400">
+              <Loader2 className="w-6 h-6 animate-spin text-indigo-500" />
+              <p className="text-xs font-medium">Carregando estrutura de {selectedReading.book} {selectedReading.chapter}...</p>
+            </div>
+          ) : (
+          <>
 
           {/* ============================================================== */}
           {/* ABA 1: DIAGRAMA, PROPOSIÇÕES COMPLETAS & CONEXÕES LÓGICAS      */}
@@ -518,6 +605,9 @@ export default function BibleArcModal({
                 </div>
               </div>
             </div>
+          )}
+
+          </>
           )}
 
         </div>

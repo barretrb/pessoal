@@ -7,7 +7,6 @@ import {
   ArrowDown, 
   Sliders, 
   RotateCcw,
-  Music,
   Flame,
   BookMarked,
   Video,
@@ -21,12 +20,6 @@ const SECTION_METADATA = {
     description: 'Cartão com as passagens bíblicas do dia e alerta de leitura pendente',
     icon: Flame,
     colorClass: 'text-amber-500 bg-amber-500/10 border border-amber-500/30'
-  },
-  music: {
-    title: 'Música Devocional do Dia (YouTube Music)',
-    description: 'Louvor selecionado do dia com player integrado de áudio e vídeo',
-    icon: Music,
-    colorClass: 'text-orange-500 bg-orange-500/10 border border-orange-500/30'
   },
   studyBanner: {
     title: 'Bíblia de Estudos & Navegação Completa',
@@ -57,7 +50,8 @@ export default function PersonalizarDashboardModal({
 }) {
   if (!isOpen) return null;
 
-  const order = layout?.order || ['todayPending', 'music', 'studyBanner', 'video', 'calendar'];
+  const rawOrder = layout?.order || ['todayPending', 'video', 'studyBanner', 'calendar'];
+  const order = rawOrder.filter(secId => Boolean(SECTION_METADATA[secId]));
   const hidden = layout?.hidden || {};
 
   const handleToggleVisibility = (secId) => {

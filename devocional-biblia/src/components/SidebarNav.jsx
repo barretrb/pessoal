@@ -33,6 +33,7 @@ export default function SidebarNav({
   onOpenProfiles,
   onScrollToCalendar,
   activeBookName = '1 Coríntios',
+  activeBooksLabel,
   activeProfile,
   favoritesCount = 0,
   pendingDayId,
@@ -186,7 +187,7 @@ export default function SidebarNav({
               onOpenStudyInfo && onOpenStudyInfo(activeBookName);
             }}
             className={navItemClass(false)}
-            title={collapsed ? `Estudo Bíblico (${activeBookName})` : undefined}
+            title={collapsed ? `Estudo Bíblico (${activeBooksLabel || activeBookName})` : undefined}
           >
             <span className={`flex items-center ${collapsed ? '' : 'space-x-2.5 truncate'}`}>
               <BookMarked className="w-4 h-4 shrink-0" />

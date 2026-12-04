@@ -38,7 +38,7 @@ export const DEFAULT_PROFILES = [
 ];
 
 export const DEFAULT_DASHBOARD_LAYOUT = {
-  order: ['todayPending', 'music', 'studyBanner', 'video', 'calendar'],
+  order: ['todayPending', 'video', 'studyBanner', 'calendar'],
   hidden: {},
   collapsed: {}
 };
@@ -529,8 +529,10 @@ export const storage = {
       const stored = localStorage.getItem(key);
       if (stored) {
         const parsed = JSON.parse(stored);
+        const rawOrder = Array.isArray(parsed.order) ? parsed.order : DEFAULT_DASHBOARD_LAYOUT.order;
+        const sanitizedOrder = rawOrder.filter(id => id !== 'music');
         return {
-          order: parsed.order || DEFAULT_DASHBOARD_LAYOUT.order,
+          order: sanitizedOrder.length > 0 ? sanitizedOrder : [...DEFAULT_DASHBOARD_LAYOUT.order],
           hidden: parsed.hidden || {},
           collapsed: parsed.collapsed || {}
         };

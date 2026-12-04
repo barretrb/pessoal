@@ -8,30 +8,21 @@ import {
   Star, 
   GitCommit, 
   Type, 
-  Music,
   Share2,
   Copy,
   Check,
   BookMarked,
   Loader2,
-  Headphones,
-  RefreshCw,
-  ExternalLink,
   MapPin,
   Sun,
   Moon,
-  Coffee,
-  Play,
-  X
+  Coffee
 } from 'lucide-react';
 import { HIGHLIGHT_COLORS, storage } from '../services/storage';
 import { cloudDbService } from '../services/cloudDbService';
-import { getMusicForChapter } from '../data/dailyMedia';
-import { speechService } from '../services/speechService';
 import { crossReferenceService } from '../services/crossReferenceService';
 import { fetchBookData, normalizeBookId } from '../services/bibleService';
 import { telemetryService } from '../services/telemetryService';
-import AudioPlayerBar from './AudioPlayerBar';
 import { findBiblicalPlacesInText } from '../data/biblicalPlaces';
 
 function parseReading(str) {
@@ -107,21 +98,6 @@ export default function LeitorBiblico({
   const [isFetchingBook, setIsFetchingBook] = useState(false);
 
   const activeChapterStr = `${activeBook} ${selectedChapter}`;
-  const activeChapterIndex = dayData?.readings ? dayData.readings.indexOf(activeChapterStr) : 0;
-  const [chapterMusicOverride, setChapterMusicOverride] = useState(null);
-  const [playingReaderAudio, setPlayingReaderAudio] = useState(null); // 'song' | 'inst' | null
-
-  useEffect(() => {
-    setChapterMusicOverride(null);
-    setPlayingReaderAudio(null);
-  }, [activeBook, selectedChapter]);
-
-  const activeChapterMusic = getMusicForChapter(
-    dayData?.id,
-    activeChapterStr,
-    activeChapterIndex >= 0 ? activeChapterIndex : 0,
-    chapterMusicOverride
-  );
 
   useEffect(() => {
     if (bookData) {
@@ -173,17 +149,6 @@ export default function LeitorBiblico({
   const [highlights, setHighlights] = useState(storage.getHighlights());
   const [favorites, setFavorites] = useState(storage.getFavorites());
 
-  const [audioStatus, setAudioStatus] = useState({ status: 'stopped', isPlaying: false, rate: 1.0 });
-  const [speakingVerseNumber, setSpeakingVerseNumber] = useState(null);
-
-  useEffect(() => {
-    return () => {
-      speechService.stop();
-      setSpeakingVerseNumber(null);
-      setAudioStatus({ status: 'stopped', isPlaying: false, rate: 1.0 });
-    };
-  }, [selectedChapter, activeBook]);
-
   const allChapterVerses = useMemo(() => {
     const list = [];
     if (activeChapterData?.sections) {
@@ -195,22 +160,6 @@ export default function LeitorBiblico({
     }
     return list;
   }, [activeChapterData]);
-
-  const handleToggleAudio = () => {
-    if (audioStatus.isPlaying) {
-      speechService.pause();
-    } else if (audioStatus.status === 'paused') {
-      speechService.resume();
-    } else {
-      if (allChapterVerses.length === 0) return;
-      speechService.startReading(
-        allChapterVerses,
-        0,
-        (verseNum) => setSpeakingVerseNumber(verseNum),
-        (status) => setAudioStatus(status)
-      );
-    }
-  };
 
   const currentChapterName = `${activeBook} ${selectedChapter}`;
   const isCurrentChapterCompleted = !!chapterProgress[currentChapterName]?.completed;
@@ -380,25 +329,8 @@ export default function LeitorBiblico({
             )}
           </div>
 
-          {/* Direita: Ouvir, Aparência (Aa), Comentário, BibleArc */}
+          {/* Direita: Notas, BibleArc, Aparência (Aa) */}
           <div className="flex items-center space-x-1 shrink-0 relative">
-            {/* Ouvir Capítulo */}
-            <button
-              onClick={() => {
-                telemetryService.track('audio_narration_play', { book: activeBook, chapter: selectedChapter });
-                handleToggleAudio();
-              }}
-              className={`p-2 sm:px-2.5 sm:py-1.5 rounded-xl text-xs font-medium inline-flex items-center space-x-1.5 transition-colors cursor-pointer ${
-                audioStatus.isPlaying
-                  ? 'bg-zinc-900 dark:bg-amber-500 text-white dark:text-zinc-950 font-semibold'
-                  : 'text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800'
-              }`}
-              title="Ouvir narração em áudio"
-            >
-              <Headphones className="w-4 h-4" />
-              <span className="hidden md:inline">{audioStatus.isPlaying ? 'Pausar' : 'Ouvir'}</span>
-            </button>
-
             {/* Comentários & Notas */}
             <button
               onClick={() => {
@@ -664,7 +596,6 @@ export default function LeitorBiblico({
                     const crossRefs = crossReferenceService.getReferences(activeBook, selectedChapter, v.number, v.crossReferences);
                     const hasCrossRefs = crossRefs.length > 0;
                     const isSelected = !!selectedVerses[verseKey];
-                    const isSpeaking = speakingVerseNumber === v.number;
                     const highlightClass = highlight && HIGHLIGHT_COLORS[highlight.color] ? HIGHLIGHT_COLORS[highlight.color].bg : '';
 
                     return (
@@ -672,9 +603,7 @@ export default function LeitorBiblico({
                         key={v.number}
                         className={`inline relative transition-colors rounded px-0.5 py-0.5 cursor-pointer ${
                           highlightClass ? highlightClass : 'hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60'
-                        } ${isSelected ? 'bg-amber-100/80 dark:bg-amber-900/40 underline decoration-amber-500 decoration-dotted underline-offset-4' : ''} ${
-                          isSpeaking ? 'bg-amber-200/70 dark:bg-amber-900/60' : ''
-                        }`}
+                        } ${isSelected ? 'bg-amber-100/80 dark:bg-amber-900/40 underline decoration-amber-500 decoration-dotted underline-offset-4' : ''}`}
                         onClick={() => handleVerseClick(v)}
                       >
                         <sup className="font-sans font-semibold text-[11px] text-zinc-400 dark:text-zinc-500 select-none mr-1 inline-block">
@@ -712,7 +641,7 @@ export default function LeitorBiblico({
         </article>
       )}
 
-      {/* 3. PAINEL COMPLEMENTAR PÓS-LEITURA (LOCAIS CITADOS, TRILHA E CONCLUSÃO) */}
+      {/* 3. PAINEL COMPLEMENTAR PÓS-LEITURA (LOCAIS CITADOS E CONCLUSÃO) */}
       <div className="space-y-3">
         {/* Locais Geográficos Citados */}
         {mentionedPlaces.length > 0 && (
@@ -731,110 +660,6 @@ export default function LeitorBiblico({
                 <span>{place.name}</span>
               </button>
             ))}
-          </div>
-        )}
-
-        {/* Curadoria Sonora Honesta & Fundo Instrumental sem Voz */}
-        {activeChapterMusic && (
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#141417] sepia:bg-[#FAF6F0] border border-zinc-200/80 dark:border-zinc-800/90 space-y-3 text-xs">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center space-x-3 min-w-0">
-                <button
-                  onClick={() => setPlayingReaderAudio(prev => prev === 'song' ? null : 'song')}
-                  className="relative w-11 h-11 rounded-xl overflow-hidden shrink-0 bg-zinc-900 cursor-pointer group"
-                  title="Ouvir canção temática aqui"
-                >
-                  <img
-                    src={`https://i.ytimg.com/vi/${activeChapterMusic.youtubeId}/mqdefault.jpg`}
-                    alt={activeChapterMusic.title}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-black/35 flex items-center justify-center">
-                    {playingReaderAudio === 'song' ? (
-                      <X className="w-4 h-4 text-white" />
-                    ) : (
-                      <Play className="w-4 h-4 text-white fill-current ml-0.5" />
-                    )}
-                  </div>
-                </button>
-                <div className="min-w-0">
-                  <div className="font-semibold text-zinc-900 dark:text-zinc-100 leading-snug">
-                    {activeChapterMusic.title} <span className="font-normal text-zinc-500">• {activeChapterMusic.artist}</span>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 mt-0.5 leading-snug">
-                    <span className="text-amber-700 dark:text-amber-400 font-medium">
-                      Base: {activeChapterMusic.scriptureBasis}
-                    </span>
-                    {activeChapterMusic.chapterTheme ? (
-                      <span className="text-zinc-500 dark:text-zinc-400 font-normal">
-                        • Tema: {activeChapterMusic.chapterTheme}
-                      </span>
-                    ) : null}
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-center space-x-1.5 shrink-0 flex-wrap gap-y-1">
-                <button
-                  onClick={() => setPlayingReaderAudio(prev => prev === 'inst' ? null : 'inst')}
-                  className={`inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-lg font-medium transition-colors cursor-pointer ${
-                    playingReaderAudio === 'inst'
-                      ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 font-semibold'
-                      : 'bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 text-zinc-700 dark:text-zinc-200'
-                  }`}
-                  title="Tocar piano instrumental sem voz para acompanhar a leitura"
-                >
-                  <Music className="w-3.5 h-3.5" />
-                  <span>{playingReaderAudio === 'inst' ? 'Fechar Piano' : 'Piano s/ Voz'}</span>
-                </button>
-
-                <button
-                  onClick={() => {
-                    telemetryService.track('music_cycle', { chapter: activeChapterStr });
-                    setPlayingReaderAudio(null);
-                    setChapterMusicOverride(prev => prev === null ? (activeChapterMusic.artistIndex ?? 0) + 1 : prev + 1);
-                  }}
-                  className="p-2 rounded-lg text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
-                  title="Outra canção neste eixo teológico"
-                >
-                  <RefreshCw className="w-3.5 h-3.5" />
-                </button>
-
-                <a
-                  href={activeChapterMusic.youtubeDiscoveryUrl || activeChapterMusic.youtubeMusicUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    telemetryService.track('music_youtube_dynamic_search', {
-                      chapter: activeChapterStr,
-                      query: activeChapterMusic.youtubeDiscoveryQuery
-                    })
-                  }
-                  className="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 text-zinc-700 dark:text-zinc-200 font-medium transition-colors"
-                  title={`Buscar louvores para ${activeChapterStr} no YouTube Music`}
-                >
-                  <span>YT Music</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </div>
-            </div>
-
-            {playingReaderAudio && (
-              <div className="rounded-xl overflow-hidden bg-black border border-zinc-800 h-28">
-                <iframe
-                  className="w-full h-full"
-                  src={`https://www.youtube.com/embed/${
-                    playingReaderAudio === 'inst'
-                      ? activeChapterMusic.instrumentalTrack?.youtubeId || 'FwBy5rVtUOg'
-                      : activeChapterMusic.youtubeId
-                  }?autoplay=1&rel=0`}
-                  title="Player Devocional"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              </div>
-            )}
           </div>
         )}
 
@@ -999,24 +824,6 @@ export default function LeitorBiblico({
           </div>
         );
       })()}
-
-      {/* Barra Flutuante de Áudio em Reprodução */}
-      <AudioPlayerBar
-        audioStatus={audioStatus}
-        activeBook={activeBook}
-        selectedChapter={selectedChapter}
-        speakingVerseNumber={speakingVerseNumber}
-        onPlayPause={handleToggleAudio}
-        onStop={() => {
-          speechService.stop();
-          setSpeakingVerseNumber(null);
-          setAudioStatus({ status: 'stopped', isPlaying: false, rate: 1.0 });
-        }}
-        onChangeRate={(newRate) => {
-          speechService.setRate(newRate);
-          setAudioStatus(prev => ({ ...prev, rate: newRate }));
-        }}
-      />
 
     </div>
   );

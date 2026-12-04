@@ -25,6 +25,7 @@ import { storage, DEFAULT_DASHBOARD_LAYOUT } from './services/storage';
 import { cloudDbService } from './services/cloudDbService';
 import { getTodayDay, getPendingDays, formatDateBR } from './services/dateUtils';
 import { fetchBookData, parseReading } from './services/bibleService';
+import { getDistinctBooksFromReadings } from './data/dailyMedia';
 import { telemetryService } from './services/telemetryService';
 import { supabaseSyncService } from './services/supabaseSyncService';
 import confetti from 'canvas-confetti';
@@ -85,6 +86,12 @@ export default function App() {
   const [loadingBook, setLoadingBook] = useState(false);
 
   const activeBookName = isFreeReading ? freeReadingBook : (currentDayReading.book || '1 Coríntios');
+  const todayReadings = todayDay?.readings || [];
+  const activeDayReadings = isFreeReading
+    ? [`${freeReadingBook} ${freeReadingChapter}`]
+    : (currentDayData?.readings || todayReadings);
+  const activeDayBooks = getDistinctBooksFromReadings(activeDayReadings).map(b => b.book);
+  const activeBooksLabel = activeDayBooks.length > 1 ? activeDayBooks.join(' & ') : (activeDayBooks[0] || activeBookName);
 
   useEffect(() => {
     if (isFreeReading) return;
@@ -430,6 +437,7 @@ export default function App() {
         onOpenProfiles={() => setProfileModalOpen(true)}
         onScrollToCalendar={handleScrollToCalendar}
         activeBookName={activeBookName}
+        activeBooksLabel={activeBooksLabel}
         activeProfile={activeProfile}
         favoritesCount={savedTotalCount}
         pendingDayId={pendingDayId}
@@ -452,6 +460,7 @@ export default function App() {
         onScrollToCalendar={handleScrollToCalendar}
         activeProfile={activeProfile}
         activeBookName={activeBookName}
+        activeBooksLabel={activeBooksLabel}
         favoritesCount={savedTotalCount}
         pendingDayId={pendingDayId}
         onOpenProfiles={() => setProfileModalOpen(true)}
@@ -626,6 +635,7 @@ export default function App() {
         isOpen={studyModalData.isOpen}
         onClose={() => setStudyModalData({ ...studyModalData, isOpen: false })}
         initialBookName={studyModalData.bookName}
+        dayBooks={activeDayBooks}
         onSelectChapterToRead={(bookName, ch) => {
           setStudyModalData({ isOpen: false, bookName });
           handleSelectFreeChapter(bookName, ch || 1);
@@ -639,6 +649,7 @@ export default function App() {
         bookName={bibleArcData.book}
         chapter={bibleArcData.chapter}
         chapterVerses={bibleArcData.verses}
+        dayReadings={activeDayReadings}
         initialPassage={bibleArcData.passage}
         initialText={bibleArcData.text}
       />

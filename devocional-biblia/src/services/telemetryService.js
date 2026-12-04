@@ -9,36 +9,9 @@ const TELEMETRY_STORAGE_PREFIX = 'devocional_telemetry_v1';
 const TELEMETRY_CLOUD_CACHE_KEY = 'devocional_telemetry_cloud_cache_v1';
 const TELEMETRY_RESET_CUTOFF_KEY = 'devocional_telemetry_reset_v1';
 
-const EVENT_ALIASES = {
-  music_cycle_reader: 'music_cycle',
-  music_play_youtube_music_reader: 'music_play_youtube_music'
-};
+const EVENT_ALIASES = {};
 
 export const FEATURE_METADATA = {
-  music_play_youtube_music: {
-    id: 'music_play_youtube_music',
-    name: 'Ouvir no YouTube Music',
-    category: 'Música & Louvor',
-    description: 'Abertura direta da música do capítulo no app/web do YouTube Music',
-    icon: 'Headphones',
-    defaultKeep: true
-  },
-  music_play_in_app: {
-    id: 'music_play_in_app',
-    name: 'Player de Áudio no App',
-    category: 'Música & Louvor',
-    description: 'Reprodução da faixa musical compacta sem sair da tela inicial',
-    icon: 'Play',
-    defaultKeep: true
-  },
-  music_cycle: {
-    id: 'music_cycle',
-    name: 'Trocar Música do Capítulo',
-    category: 'Música & Louvor',
-    description: 'Alternância individual entre canções e artistas do catálogo devocional',
-    icon: 'RefreshCw',
-    defaultKeep: true
-  },
   bible_arc_view: {
     id: 'bible_arc_view',
     name: 'Visualizar BibleArc (Arqueamento)',
@@ -85,14 +58,6 @@ export const FEATURE_METADATA = {
     category: 'Leitura Bíblica',
     description: 'Ativação ou desativação do destaque em carmim das palavras de Jesus',
     icon: 'Cross',
-    defaultKeep: true
-  },
-  audio_narration_play: {
-    id: 'audio_narration_play',
-    name: 'Narração da Bíblia em Áudio',
-    category: 'Leitura Bíblica',
-    description: 'Ouvir a leitura falada com destaque dinâmico dos versículos',
-    icon: 'Volume2',
     defaultKeep: true
   },
   free_bible_nav: {

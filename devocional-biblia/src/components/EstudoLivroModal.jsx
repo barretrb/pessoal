@@ -19,6 +19,7 @@ export default function EstudoLivroModal({
   isOpen, 
   onClose, 
   initialBookName = 'Lucas',
+  dayBooks = [],
   onSelectChapterToRead
 }) {
   const [selectedBook, setSelectedBook] = useState(null);
@@ -116,7 +117,35 @@ export default function EstudoLivroModal({
 
       {/* 2. BARRA DE SELEÇÃO COMPACTA DO LIVRO */}
       <div className="px-4 sm:px-8 py-2.5 bg-zinc-100/80 dark:bg-zinc-900/50 sepia:bg-[#eee0be]/40 border-b border-zinc-200 dark:border-zinc-800 sepia:border-[#e6d3a7] shrink-0">
-        <div className="max-w-4xl mx-auto w-full">
+        <div className="max-w-4xl mx-auto w-full space-y-2">
+          {dayBooks.length > 1 && (
+            <div className="flex items-center flex-wrap gap-1.5">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mr-1">
+                Leitura de hoje:
+              </span>
+              {dayBooks.map(bName => {
+                const isActive = currentBook.name === bName;
+                return (
+                  <button
+                    key={bName}
+                    type="button"
+                    onClick={() => {
+                      const info = getBookStudyInfo(bName);
+                      if (info) setSelectedBook(info);
+                      setShowBookPicker(false);
+                    }}
+                    className={`px-3 py-1 rounded-lg text-xs transition-all cursor-pointer ${
+                      isActive
+                        ? 'bg-zinc-900 dark:bg-amber-500 text-white dark:text-zinc-950 font-semibold shadow-2xs'
+                        : 'bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700 hover:border-amber-500'
+                    }`}
+                  >
+                    {bName}
+                  </button>
+                );
+              })}
+            </div>
+          )}
           <div className="flex items-center gap-2">
             <button
               onClick={() => setShowBookPicker(!showBookPicker)}

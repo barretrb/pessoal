@@ -146,24 +146,25 @@ test('QA Test 4: Personalização e Persistência do Layout do Dashboard', () =>
 
   const initialLayout = storage.getDashboardLayout('default');
   assert.deepEqual(initialLayout.order, DEFAULT_DASHBOARD_LAYOUT.order, 'Layout padrão deve vir pré-carregado');
+  assert.equal(DEFAULT_DASHBOARD_LAYOUT.order.includes('music'), false, 'Seção music não deve existir no layout padrão');
 
-  // Reordenar caixas (colocar Música no topo)
-  const newOrder = ['music', 'todayPending', 'calendar', 'studyBanner', 'video'];
+  // Reordenar caixas sem seção de música e validar migração automática de layouts legados
+  const newOrder = ['todayPending', 'calendar', 'studyBanner', 'video'];
   const newLayout = {
-    order: newOrder,
+    order: ['music', ...newOrder],
     hidden: { video: true }, // Ocultar vídeo do BibleProject
-    collapsed: { music: true } // Recolher música
+    collapsed: { video: true }
   };
 
   storage.saveDashboardLayout(newLayout, 'default');
 
-  // Recarregar layout do storage
+  // Recarregar layout do storage (deve filtrar 'music' legado automaticamente)
   const loaded = storage.getDashboardLayout('default');
-  assert.deepEqual(loaded.order, newOrder, 'A ordem reordenada deve ser preservada');
+  assert.deepEqual(loaded.order, newOrder, 'A ordem reordenada deve ser preservada sem o bloco legado music');
   assert.equal(loaded.hidden.video, true, 'Ocultação deve ser preservada');
-  assert.equal(loaded.collapsed.music, true, 'Estado de colapso deve ser preservado');
+  assert.equal(loaded.collapsed.video, true, 'Estado de colapso deve ser preservado');
 
-  console.log('✓ QA Test 4 Aprovado: Reordenação, colapso e ocultação de caixas persistidos com fidelidade.');
+  console.log('✓ QA Test 4 Aprovado: Reordenação, sanitização de blocos legados e ocultação persistidos com fidelidade.');
 });
 
 test('QA Test 5: Banco de Dados em Nuvem & Sincronização Multi-Aparelho', async () => {
@@ -306,92 +307,46 @@ test('QA Test 9: Validação Exegética de Teses Centrais no Arqueamento (Êxodo
   console.log('✓ QA Test 9 Aprovado: Teses centrais exegeticamente corretas e preâmbulos narrativos eliminados.');
 });
 
-test('QA Test 10: Mídia Devocional Diária (Músicas < 10 min, Sem Repetição de Ontem, Vídeos do Tema)', async () => {
-  const { getMediaForDay, getMediaForPassage, SHORT_DEVOTIONAL_TRACKS } = await import('../src/data/dailyMedia.js');
+test('QA Test 10: Mídia Devocional (Vídeos BibleProject Multi-Livro e Fallback Honesto)', async () => {
+  const { getMediaForDay, getMediaForPassage, getDistinctBooksFromReadings } = await import('../src/data/dailyMedia.js');
 
-  // 1. A música de hoje (Dia 300) NÃO pode ser igual à de ontem (Dia 299)
-  const mediaOntem = getMediaForDay(299, { readings: ['Lucas 16', 'Lucas 17', 'Lucas 18'] });
-  const mediaHoje = getMediaForDay(300, { readings: ['Lucas 19', 'Lucas 20', 'Lucas 21'] });
+  // 1. Dia multi-livro (Dia 338: Filipenses 3, Filipenses 4, Colossenses 1)
+  const day338 = defaultDays.find(d => d.id === 338);
+  assert.ok(day338, 'Dia 338 deve existir no plano');
+  const media338 = getMediaForDay(338, day338);
 
-  assert.notEqual(
-    mediaHoje.music.title,
-    mediaOntem.music.title,
-    'A música de hoje DEVE ser diferente da música de ontem'
+  assert.deepEqual(
+    media338.books.map(b => b.book),
+    ['Filipenses', 'Colossenses'],
+    'Dia 338 deve extrair Filipenses e Colossenses sem duplicatas'
   );
-  assert.notEqual(
-    mediaHoje.music.youtubeId,
-    mediaOntem.music.youtubeId,
-    'O vídeo da música de hoje DEVE ter ID diferente de ontem'
-  );
+  assert.equal(media338.videos.length, 2, 'Dia 338 deve disponibilizar 2 vídeos (Filipenses e Colossenses)');
+  assert.equal(media338.videos[0].youtubeId, 'oE9qqW1-BkU', 'Primeiro vídeo deve ser Filipenses');
+  assert.equal(media338.videos[1].youtubeId, 'pXTXlDxQsvc', 'Segundo vídeo deve ser Colossenses');
 
-  // 2. A música NÃO pode ser um set/live de 1 hora (limite estrito: até 10 minutos)
-  assert.ok(
-    mediaHoje.music.duration,
-    'A música deve indicar a duração'
-  );
-  // Verificar que todas as músicas do catálogo têm duração declarada de até 10 minutos
-  SHORT_DEVOTIONAL_TRACKS.forEach(track => {
-    assert.ok(track.duration, `Faixa ${track.title} deve ter duração especificada`);
-    const minutes = parseFloat(track.duration.replace(' min', '').replace(':', '.'));
-    assert.ok(minutes < 10, `Faixa ${track.title} (${track.duration}) deve ter menos de 10 minutos`);
-    assert.notEqual(track.youtubeId, 'JPXjpqstzng', 'Não pode conter o setlist de 1 hora (JPXjpqstzng)');
-  });
-
-  // 3. A música de hoje é inspirada no tema do dia (Lucas 19 - Zaqueu e a Entrada Triunfal)
-  assert.ok(
-    mediaHoje.music.title.includes('Zaqueu') || mediaHoje.music.theme.includes('Lucas 19'),
-    'Música de hoje deve ser contextualizada ao encontro de Zaqueu e Entrada Triunfal'
+  // 2. Dia com 3 livros e notação especial de Salmos 119 (Dia 250)
+  const books250 = getDistinctBooksFromReadings(['Joel 3', 'Amós 1', 'Salmos 119 (Pê) vv.129–136']);
+  assert.deepEqual(
+    books250.map(b => b.book),
+    ['Joel', 'Amós', 'Salmos'],
+    'Deve extrair corretamente os 3 livros distintos incluindo Salmos 119 com perícope'
   );
 
-  // 4. O vídeo de hoje deve ser do BibleProject relacionado diretamente ao tema de Lucas 19-21
-  assert.ok(
-    mediaHoje.video.title.includes('Lucas') || mediaHoje.video.youtubeId === 'UeUAAAs7hec',
-    'O vídeo de hoje deve ser a animação oficial do BibleProject sobre Lucas 10 a 24'
-  );
+  // 3. Livro sem vídeo embutido verificado NÃO pode reciclar ID falso de Gênesis
+  const mediaTiago = getMediaForPassage('Tiago', '1');
+  assert.equal(mediaTiago.video.youtubeId, null, 'Livro sem vídeo verificado não deve retornar youtubeId falso');
+  assert.equal(mediaTiago.video.hasVerifiedEmbed, false);
+  assert.ok(mediaTiago.video.searchUrl.includes('Tiago'), 'Deve oferecer link de busca no YouTube para Tiago');
 
-  // 5. Testar vídeo contextualizado para outros livros na leitura livre (ex: Êxodo)
+  // 4. Livro com vídeo verificado (Êxodo e Lucas 19-21)
   const mediaExodo = getMediaForPassage('Êxodo', '5');
-  assert.ok(
-    mediaExodo.video.title.includes('Êxodo'),
-    'O vídeo de estudo para Êxodo deve ser o vídeo do BibleProject de Êxodo'
-  );
+  assert.equal(mediaExodo.video.youtubeId, 'TF6whgRN6AM');
+  assert.equal(mediaExodo.video.hasVerifiedEmbed, true);
 
-  // 6. Testar rotação garantida para dias sequenciais quaisquer
-  for (let d = 1; d <= 10; d++) {
-    const m1 = getMediaForDay(d);
-    const m2 = getMediaForDay(d + 1);
-    assert.notEqual(
-      m1.music.title,
-      m2.music.title,
-      `Dia ${d} e Dia ${d + 1} não podem ter a mesma música devocional`
-    );
-  }
+  const mediaLucas20 = getMediaForDay(300, { readings: ['Lucas 19', 'Lucas 20', 'Lucas 21'] });
+  assert.equal(mediaLucas20.video.youtubeId, 'UeUAAAs7hec', 'Lucas 19-21 deve usar o vídeo de Lucas 10 a 24');
 
-  // 7. Testar conexão temática estrita de músicas para João 7, 8 e 9 (Dia 304)
-  const { getMusicForChapter } = await import('../src/data/dailyMedia.js');
-  const media304 = getMediaForDay(304);
-  assert.equal(media304.music.title, 'Luz do Mundo', 'Dia 304 deve sugerir Luz do Mundo de Marcos Almeida para João 8');
-  assert.equal(media304.music.artist, 'Marcos Almeida');
-  assert.ok(media304.music.youtubeMusicUrl.includes('music.youtube.com'), 'URL deve ser do YouTube Music');
-
-  const musicJoao7 = getMusicForChapter(304, 'João 7');
-  assert.equal(musicJoao7.title, 'Águas Vivas', 'João 7 deve sugerir Águas Vivas da Banda NOVA');
-  assert.equal(musicJoao7.artist, 'Banda NOVA (IPAlpha)');
-  assert.ok(musicJoao7.description.includes('João 7'), 'Descrição deve citar João 7 e rios de água viva');
-
-  const musicJoao8 = getMusicForChapter(304, 'João 8');
-  assert.equal(musicJoao8.title, 'Luz do Mundo', 'João 8 deve sugerir Luz do Mundo');
-  assert.ok(musicJoao8.description.includes('João 8:12'), 'Descrição deve citar João 8:12');
-
-  const musicJoao8Alt = getMusicForChapter(304, 'João 8', 1, 1);
-  assert.equal(musicJoao8Alt.title, 'Verdadeiramente Livres', 'Trocar em João 8 deve alternar para Verdadeiramente Livres');
-  assert.equal(musicJoao8Alt.artist, 'Paulo César Baruk');
-
-  const musicJoao9 = getMusicForChapter(304, 'João 9');
-  assert.ok(musicJoao9.title.includes('Eu Era Cego e Agora Vejo'), 'João 9 deve sugerir louvor conectado à cura do cego');
-  assert.equal(musicJoao9.artist, 'Novo Canto (IPAlpha)');
-
-  console.log('✓ QA Test 10 Aprovado: Músicas curtas (<10min), rotação diária sem repetição e vídeos conectados ao tema.');
+  console.log('✓ QA Test 10 Aprovado: Vídeos multi-livro, extração de livros distintos e fallback honesto validados.');
 });
 
 test('QA Test 11: Referências Cruzadas Bíblicas e Conexões Canônicas', async () => {
@@ -696,16 +651,20 @@ test('QA Test 16: Telemetria e Monitoramento de Uso por Funcionalidade (Opção 
   const { telemetryService, FEATURE_METADATA } = await import('../src/services/telemetryService.js');
   localStorage.clear();
 
-  // 1. Validar catálogo de features monitoradas
-  assert.ok(FEATURE_METADATA.music_play_youtube_music, 'Deve monitorar reprodução no YouTube Music');
-  assert.ok(FEATURE_METADATA.music_cycle, 'Deve monitorar troca de música por capítulo');
+  // 1. Validar catálogo de features monitoradas (sem música/áudio TTS)
+  assert.equal(FEATURE_METADATA.music_play_youtube_music, undefined, 'Música no YT Music deve estar removida da telemetria');
+  assert.equal(FEATURE_METADATA.music_play_in_app, undefined, 'Player de música deve estar removido da telemetria');
+  assert.equal(FEATURE_METADATA.music_cycle, undefined, 'Troca de música deve estar removida da telemetria');
+  assert.equal(FEATURE_METADATA.audio_narration_play, undefined, 'Narração em áudio deve estar removida da telemetria');
+
   assert.ok(FEATURE_METADATA.bible_arc_view, 'Deve monitorar visualização do BibleArc');
   assert.ok(FEATURE_METADATA.cross_references_click, 'Deve monitorar consultas de referências');
   assert.ok(FEATURE_METADATA.theological_commentary_view, 'Deve monitorar comentários teológicos');
+  assert.ok(FEATURE_METADATA.bible_project_video_play, 'Deve monitorar vídeos do BibleProject');
 
   // 2. Disparar eventos simulados
-  telemetryService.track('music_play_youtube_music', { song: 'Colossenses 1' });
-  telemetryService.track('music_play_youtube_music', { song: 'Esperança' });
+  telemetryService.track('bible_project_video_play', { book: 'Filipenses' });
+  telemetryService.track('bible_project_video_play', { book: 'Colossenses' });
   telemetryService.track('bible_arc_view', { book: 'João', chapter: '4' });
   telemetryService.track('cross_references_click', { verse: 'João 4:24' });
 
@@ -714,7 +673,7 @@ test('QA Test 16: Telemetria e Monitoramento de Uso por Funcionalidade (Opção 
   assert.equal(stats.totalInteractions, 4, 'Total de interações deve ser 4');
 
   const topFeature = stats.features[0];
-  assert.equal(topFeature.id, 'music_play_youtube_music', 'A feature mais usada deve ser Ouvir no YouTube Music');
+  assert.equal(topFeature.id, 'bible_project_video_play', 'A feature mais usada deve ser Vídeos do BibleProject');
   assert.equal(topFeature.count, 2);
 
   // 4. Testar reset de métricas

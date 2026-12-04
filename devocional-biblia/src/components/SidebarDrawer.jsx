@@ -27,6 +27,7 @@ export default function SidebarDrawer({
   onScrollToCalendar,
   activeProfile,
   activeBookName = '1 Coríntios',
+  activeBooksLabel,
   favoritesCount = 0,
   pendingDayId,
   onOpenProfiles,
@@ -177,7 +178,7 @@ export default function SidebarDrawer({
             >
               <span className="flex items-center space-x-2.5 truncate">
                 <BookMarked className="w-4 h-4 shrink-0" />
-                <span className="truncate">Estudo Bíblico ({activeBookName})</span>
+                <span className="truncate">Estudo Bíblico ({activeBooksLabel || activeBookName})</span>
               </span>
             </button>
 

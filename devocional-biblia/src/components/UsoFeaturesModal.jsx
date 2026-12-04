@@ -4,14 +4,11 @@ import {
   BarChart3, 
   TrendingUp, 
   Sparkles, 
-  Headphones, 
-  Play, 
   RefreshCw, 
   GitBranch, 
   Link2, 
   BookOpen, 
   Video, 
-  Volume2, 
   Compass, 
   Star, 
   Highlighter, 
@@ -28,15 +25,12 @@ import { telemetryService } from '../services/telemetryService';
 import { storage } from '../services/storage';
 
 const ICON_MAP = {
-  Headphones: Headphones,
-  Play: Play,
   RefreshCw: RefreshCw,
   GitBranch: GitBranch,
   Link2: Link2,
   BookOpen: BookOpen,
   Video: Video,
   Cross: Sparkles,
-  Volume2: Volume2,
   Compass: Compass,
   Star: Star,
   Highlighter: Highlighter,
@@ -85,7 +79,7 @@ export default function UsoFeaturesModal({ isOpen, onClose, activeProfile }) {
   if (!isOpen) return null;
 
   const currentProfile = profiles.find(p => p.id === selectedUserFilter);
-  const categories = ['all', 'Estudo Teológico', 'Música & Louvor', 'Leitura Bíblica', 'Plano Devocional', 'Engajamento Pessoal', 'Configurações'];
+  const categories = ['all', 'Estudo Teológico', 'Leitura Bíblica', 'Plano Devocional', 'Engajamento Pessoal', 'Configurações'];
 
   const filteredFeatures = (stats.features || []).filter(f => {
     if (selectedCategory === 'all') return true;
