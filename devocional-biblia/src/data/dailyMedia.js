@@ -179,13 +179,104 @@ export function resolveBibleProjectVideo(bookName, chapters = []) {
   };
 }
 
+export const VIDEO_CHANNELS = [
+  {
+    id: 'bibleproject',
+    shortLabel: 'BibleProject',
+    channel: 'BibleProject Português',
+    tagline: 'Animação e visão geral estrutural'
+  },
+  {
+    id: 'marcos_botelho',
+    shortLabel: 'Marcos Botelho',
+    channel: 'Marcos Botelho',
+    tagline: 'Exposição bíblica e teologia aplicada',
+    includeChapter: true,
+    buildQuery: (book, ch) => (ch ? `Marcos Botelho ${book} ${ch}` : `Marcos Botelho ${book}`)
+  },
+  {
+    id: 'paulo_won',
+    shortLabel: 'Paulo Won · De A a Z',
+    channel: 'Paulo Won — De A a Z',
+    tagline: 'Série Bíblia de A a Z • Panorama do livro',
+    includeChapter: false,
+    buildQuery: (book) => `Paulo Won De A a Z ${book}`
+  },
+  {
+    id: 'luiz_sayao',
+    shortLabel: 'Luiz Sayão',
+    channel: 'Luiz Sayão',
+    tagline: 'Rota 66 e estudo expositivo',
+    includeChapter: false,
+    buildQuery: (book) => `Luiz Sayao Rota 66 ${book}`
+  },
+  {
+    id: 'hernandes',
+    shortLabel: 'Hernandes Dias Lopes',
+    channel: 'Hernandes Dias Lopes',
+    tagline: 'Exposição bíblica verso a verso',
+    includeChapter: true,
+    buildQuery: (book, ch) => (ch ? `Hernandes Dias Lopes ${book} ${ch}` : `Hernandes Dias Lopes ${book}`)
+  },
+  {
+    id: 'bibotalk',
+    shortLabel: 'Bibotalk',
+    channel: 'Bibotalk',
+    tagline: 'Podcast e teologia bíblica',
+    includeChapter: false,
+    buildQuery: (book) => `Bibotalk ${book}`
+  },
+  {
+    id: 'efeito_prisma',
+    shortLabel: 'Efeito Prisma',
+    channel: 'Efeito Prisma',
+    tagline: 'Estudo visual e panorama bíblico',
+    includeChapter: false,
+    buildQuery: (book) => `Efeito Prisma ${book}`
+  }
+];
+
+export function getChannelOptionsForBook(bookName, chapters = []) {
+  const displayBook = bookName || 'Escrituras';
+  const firstCh = chapters?.[0] ? String(chapters[0]).replace(/\D/g, '') : '';
+  const bpResolved = resolveBibleProjectVideo(displayBook, chapters);
+
+  return VIDEO_CHANNELS.map(chMeta => {
+    if (chMeta.id === 'bibleproject') {
+      return {
+        ...bpResolved,
+        id: chMeta.id,
+        shortLabel: chMeta.shortLabel,
+        tagline: chMeta.tagline
+      };
+    }
+
+    const query = chMeta.buildQuery(displayBook, firstCh);
+    const refLabel = chMeta.includeChapter && firstCh ? `${displayBook} ${firstCh}` : displayBook;
+
+    return {
+      id: chMeta.id,
+      shortLabel: chMeta.shortLabel,
+      channel: chMeta.channel,
+      tagline: chMeta.tagline,
+      title: `${chMeta.channel} | ${refLabel}`,
+      bookName: displayBook,
+      youtubeId: null,
+      hasVerifiedEmbed: false,
+      searchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`,
+      description: `${chMeta.tagline} sobre ${refLabel}.`
+    };
+  });
+}
+
 export function getVideosForReadings(readings = []) {
   const books = getDistinctBooksFromReadings(readings);
   return books.map(item => ({
     ...resolveBibleProjectVideo(item.book, item.chapters),
     bookName: item.book,
     bookId: item.bookId,
-    chapters: item.chapters
+    chapters: item.chapters,
+    channelOptions: getChannelOptionsForBook(item.book, item.chapters)
   }));
 }
 

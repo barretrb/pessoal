@@ -105,10 +105,12 @@ export default function Dashboard({
   const [selectedMonth, setSelectedMonth] = useState(currentMonthStr);
   const [showVideoPlayer, setShowVideoPlayer] = useState(false);
   const [selectedVideoIdx, setSelectedVideoIdx] = useState(0);
+  const [selectedChannelId, setSelectedChannelId] = useState('bibleproject');
 
   useEffect(() => {
     setShowVideoPlayer(false);
     setSelectedVideoIdx(0);
+    setSelectedChannelId('bibleproject');
   }, [currentDayId]);
 
   const activeMedia = useMemo(
@@ -136,6 +138,9 @@ export default function Dashboard({
   const dayVideos = activeMedia?.videos || [];
   const safeVideoIdx = selectedVideoIdx < dayVideos.length ? selectedVideoIdx : 0;
   const activeVideo = dayVideos[safeVideoIdx] || dayVideos[0] || null;
+  const channelOptions = activeVideo?.channelOptions || [];
+  const displayedVideo =
+    channelOptions.find(c => c.id === selectedChannelId) || activeVideo;
 
   // Extrai um Versículo em Destaque real do capítulo de hoje para o Hero Card
   const featuredVerse = useMemo(() => {
@@ -453,13 +458,13 @@ export default function Dashboard({
               )}
 
               {/* Área 16:9: Embed Verificado OU Card Honesto de Busca YouTube */}
-              {activeVideo.youtubeId ? (
+              {displayedVideo.youtubeId ? (
                 showVideoPlayer ? (
                   <div className="aspect-video w-full bg-black relative shrink-0">
                     <iframe
                       className="w-full h-full"
-                      src={`https://www.youtube.com/embed/${activeVideo.youtubeId}?autoplay=1&rel=0`}
-                      title={activeVideo.title}
+                      src={`https://www.youtube.com/embed/${displayedVideo.youtubeId}?autoplay=1&rel=0`}
+                      title={displayedVideo.title}
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       allowFullScreen
                     />
@@ -474,23 +479,24 @@ export default function Dashboard({
                   <div
                     onClick={() => {
                       telemetryService.track('bible_project_video_play', {
-                        book: activeVideo.bookName || activeBookName,
-                        video: activeVideo.title
+                        book: displayedVideo.bookName || activeBookName,
+                        channel: displayedVideo.channel || 'BibleProject Português',
+                        video: displayedVideo.title
                       });
                       setShowVideoPlayer(true);
                     }}
                     className="relative aspect-video w-full bg-zinc-900 cursor-pointer group overflow-hidden shrink-0"
                   >
                     <img
-                      src={`https://i.ytimg.com/vi/${activeVideo.youtubeId}/hqdefault.jpg`}
-                      alt={activeVideo.title}
+                      src={`https://i.ytimg.com/vi/${displayedVideo.youtubeId}/hqdefault.jpg`}
+                      alt={displayedVideo.title}
                       className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"
                       loading="lazy"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
                     <div className="absolute top-3 left-3 inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-xs text-white text-[11px] font-medium">
                       <Video className="w-3 h-3 text-amber-400" />
-                      <span>BibleProject Português</span>
+                      <span>{displayedVideo.channel || 'BibleProject Português'}</span>
                     </div>
                     <div className="absolute inset-0 flex items-center justify-center">
                       <div className="w-12 h-12 rounded-full bg-white/95 text-zinc-950 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
@@ -503,21 +509,29 @@ export default function Dashboard({
                 <div className="aspect-video w-full bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-800 p-5 flex flex-col justify-between shrink-0 text-white">
                   <div className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md bg-white/10 text-white text-[11px] font-medium self-start">
                     <Video className="w-3 h-3 text-amber-400" />
-                    <span>BibleProject Português</span>
+                    <span>{displayedVideo.channel || 'BibleProject Português'}</span>
                   </div>
 
-                  <div className="space-y-3">
-                    <div className="text-base sm:text-lg font-bold leading-snug">
-                      {activeVideo.title}
+                  <div className="space-y-2.5">
+                    <div>
+                      <div className="text-base sm:text-lg font-bold leading-snug">
+                        {displayedVideo.title}
+                      </div>
+                      {displayedVideo.tagline && (
+                        <div className="text-xs text-zinc-300 mt-0.5">
+                          {displayedVideo.tagline}
+                        </div>
+                      )}
                     </div>
                     <a
-                      href={activeVideo.searchUrl}
+                      href={displayedVideo.searchUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() =>
                         telemetryService.track('bible_project_video_play', {
-                          book: activeVideo.bookName,
-                          video: activeVideo.title,
+                          book: displayedVideo.bookName,
+                          channel: displayedVideo.channel || 'YouTube',
+                          video: displayedVideo.title,
                           externalSearch: true
                         })
                       }
@@ -530,16 +544,16 @@ export default function Dashboard({
                 </div>
               )}
 
-              {/* Informações do Vídeo */}
+              {/* Informações do Vídeo e Seletor de Canais */}
               <div className="p-5 flex-1 flex flex-col justify-between gap-3">
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100 leading-snug">
-                      {activeVideo.title.replace('BibleProject Português | ', '').replace('BibleProject | ', '')}
+                    <h3 className="text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100 sepia:text-[#2C221E] leading-snug">
+                      {displayedVideo.title.replace('BibleProject Português | ', '').replace('BibleProject | ', '')}
                     </h3>
-                    {activeVideo.searchUrl && (
+                    {displayedVideo.searchUrl && (
                       <a
-                        href={activeVideo.searchUrl}
+                        href={displayedVideo.searchUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 shrink-0 mt-0.5"
@@ -549,17 +563,52 @@ export default function Dashboard({
                       </a>
                     )}
                   </div>
-                  {activeVideo.description && (
-                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1.5 line-clamp-3 leading-relaxed">
-                      {activeVideo.description}
+                  {displayedVideo.description && (
+                    <p className="text-xs text-zinc-600 dark:text-zinc-400 sepia:text-[#5C493E] mt-1.5 line-clamp-2 leading-relaxed">
+                      {displayedVideo.description}
                     </p>
                   )}
                 </div>
 
+                {channelOptions.length > 1 && (
+                  <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800/70 sepia:border-[#E6DBC8] space-y-1.5">
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 sepia:text-[#6E5A4F]">
+                      Canais para {activeVideo.bookName}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {channelOptions.map(opt => {
+                        const isChannelActive = (displayedVideo?.id || 'bibleproject') === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => {
+                              setSelectedChannelId(opt.id);
+                              setShowVideoPlayer(false);
+                              telemetryService.track('bible_project_video_play', {
+                                book: activeVideo.bookName,
+                                channel: opt.channel,
+                                action: 'switch_channel'
+                              });
+                            }}
+                            className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                              isChannelActive
+                                ? 'bg-zinc-900 text-white dark:bg-amber-500 dark:text-zinc-950 sepia:bg-[#2C221E] sepia:text-[#FAF6F0] font-semibold'
+                                : 'bg-zinc-100 dark:bg-zinc-800/80 sepia:bg-[#EFE7D8] text-zinc-700 dark:text-zinc-300 sepia:text-[#4A3B32] border border-zinc-200/70 dark:border-zinc-700/70 hover:border-zinc-300 dark:hover:border-zinc-600'
+                            }`}
+                          >
+                            {opt.shortLabel}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
                 {dayVideos.length > 1 && (
-                  <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800/70 flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400">
+                  <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800/70 sepia:border-[#E6DBC8] flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400">
                     <span>
-                      {safeVideoIdx + 1} de {dayVideos.length} vídeos dos livros de hoje
+                      {safeVideoIdx + 1} de {dayVideos.length} livros de hoje
                     </span>
                     <span className="font-medium text-amber-700 dark:text-amber-400">
                       {activeVideo.bookName}
