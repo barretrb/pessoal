@@ -92,6 +92,7 @@ export const cloudDbService = {
         role: p.role,
         pin: p.pin || '',
         requiresPin: !!p.requiresPin,
+        ...(p.pinUpdatedAt ? { pinUpdatedAt: p.pinUpdatedAt } : {}),
         ...(p.planOptIn !== undefined && p.planOptIn !== null ? { planOptIn: p.planOptIn } : {}),
         ...(p.startDayId ? { startDayId: p.startDayId } : {})
       })),
@@ -110,7 +111,23 @@ export const cloudDbService = {
 
     try {
       if (Array.isArray(payload.profiles)) {
-        storage.saveProfiles(payload.profiles);
+        const localProfiles = storage.getProfiles();
+        const mergedProfiles = payload.profiles.map(remoteP => {
+          const localP = localProfiles.find(lp => lp.id === remoteP.id);
+          if (!localP) return remoteP;
+          const localTs = localP.pinUpdatedAt ? new Date(localP.pinUpdatedAt).getTime() : 0;
+          const remoteTs = remoteP.pinUpdatedAt ? new Date(remoteP.pinUpdatedAt).getTime() : 0;
+          if (localTs > 0 && (remoteTs === 0 || localTs > remoteTs)) {
+            return {
+              ...remoteP,
+              pin: localP.pin,
+              requiresPin: localP.requiresPin,
+              pinUpdatedAt: localP.pinUpdatedAt
+            };
+          }
+          return remoteP;
+        });
+        storage.saveProfiles(mergedProfiles);
       }
 
       // 1. Garantir que os dias concluídos do Rafael (até o lastCompletedDay) estejam marcados

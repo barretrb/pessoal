@@ -96,24 +96,24 @@ export default function UsoFeaturesModal({ isOpen, onClose, activeProfile }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div className="bg-white dark:bg-[#141417] sepia:bg-[#FAF6F0] border border-zinc-200 dark:border-zinc-800 sepia:border-[#E6DBC8] rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
         
         {/* Cabeçalho Responsivo */}
-        <div className="p-3.5 sm:p-5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between bg-zinc-50/70 dark:bg-zinc-900/70">
+        <div className="p-3.5 sm:p-5 border-b border-zinc-200 dark:border-zinc-800 sepia:border-[#E6DBC8] flex items-center justify-between bg-zinc-50/70 dark:bg-zinc-900/70 sepia:bg-[#F5EFE6]">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-500 text-white flex items-center justify-center shadow-md shrink-0">
-              <BarChart3 className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/25 flex items-center justify-center shrink-0">
+              <BarChart3 className="w-4 h-4" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
+                <h2 className="text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-100 sepia:text-[#2C221E] flex items-center gap-1.5">
                   <span>Métricas de Uso</span>
                 </h2>
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500 text-white shadow-2xs">
-                  Painel ADM
+                <span className="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-zinc-900 dark:bg-zinc-800 text-white dark:text-amber-300">
+                  Admin
                 </span>
               </div>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="text-xs text-zinc-600 dark:text-zinc-400 sepia:text-[#5C493E]">
                 Acompanhamento nativo e nuvem (Laptop, Celular & Tablet)
               </p>
             </div>
@@ -149,13 +149,13 @@ export default function UsoFeaturesModal({ isOpen, onClose, activeProfile }) {
           <div className="flex items-center gap-1.5 flex-wrap">
             <button
               onClick={() => setSelectedUserFilter('ALL')}
-              className={`px-3 py-1 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 cursor-pointer ${
+              className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all flex items-center space-x-1.5 cursor-pointer ${
                 selectedUserFilter === 'ALL'
-                  ? 'bg-amber-600 text-white shadow-xs'
-                  : 'bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100'
+                  ? 'bg-zinc-900 dark:bg-amber-500 text-white dark:text-zinc-950 shadow-xs'
+                  : 'bg-white dark:bg-zinc-800 sepia:bg-[#FAF6F0] text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700 sepia:border-[#DDD0BA] hover:bg-zinc-100'
               }`}
             >
-              <span>👥</span>
+              <Users className="w-3.5 h-3.5" />
               <span>Todos os Usuários</span>
             </button>
 
@@ -188,30 +188,30 @@ export default function UsoFeaturesModal({ isOpen, onClose, activeProfile }) {
         </div>
 
         {/* Resumo no Topo (Design Mobile-Friendly com 3 Cards Claros) */}
-        <div className="p-3 sm:p-5 bg-zinc-100/60 dark:bg-zinc-800/40 border-b border-zinc-200 dark:border-zinc-800 grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
-          <div className="p-3 rounded-2xl bg-white dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700/60 shadow-xs">
-            <div className="text-[10px] sm:text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider truncate">
+        <div className="p-3 sm:p-5 bg-zinc-100/60 dark:bg-zinc-800/40 sepia:bg-[#F5EFE6] border-b border-zinc-200 dark:border-zinc-800 sepia:border-[#E6DBC8] grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
+          <div className="p-3 rounded-2xl bg-white dark:bg-zinc-800/80 sepia:bg-[#FAF6F0] border border-zinc-200/80 dark:border-zinc-700/60 sepia:border-[#E6DBC8] shadow-xs">
+            <div className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 sepia:text-[#5C493E] uppercase tracking-wider truncate">
               {selectedUserFilter === 'ALL' ? 'Total Consolidado' : `Ações de ${currentProfile?.name || 'Leitor'}`}
             </div>
-            <div className="text-xl sm:text-2xl font-black text-amber-600 dark:text-amber-400 mt-0.5">
+            <div className="text-xl sm:text-2xl font-bold text-amber-600 dark:text-amber-400 mt-0.5">
               {stats.totalInteractions}
             </div>
           </div>
 
-          <div className="p-3 rounded-2xl bg-white dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700/60 shadow-xs">
-            <div className="text-[10px] sm:text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider truncate">
+          <div className="p-3 rounded-2xl bg-white dark:bg-zinc-800/80 sepia:bg-[#FAF6F0] border border-zinc-200/80 dark:border-zinc-700/60 sepia:border-[#E6DBC8] shadow-xs">
+            <div className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 sepia:text-[#5C493E] uppercase tracking-wider truncate">
               Feature #1 Mais Usada
             </div>
-            <div className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100 truncate mt-1">
+            <div className="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100 sepia:text-[#2C221E] truncate mt-1">
               {stats.features?.[0]?.count > 0 ? stats.features[0].name : 'Nenhuma ainda'}
             </div>
           </div>
 
-          <div className="col-span-2 sm:col-span-1 p-3 rounded-2xl bg-white dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700/60 shadow-xs">
-            <div className="text-[10px] sm:text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider truncate">
+          <div className="col-span-2 sm:col-span-1 p-3 rounded-2xl bg-white dark:bg-zinc-800/80 sepia:bg-[#FAF6F0] border border-zinc-200/80 dark:border-zinc-700/60 sepia:border-[#E6DBC8] shadow-xs">
+            <div className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 sepia:text-[#5C493E] uppercase tracking-wider truncate">
               {selectedUserFilter === 'ALL' ? 'Leitores Cadastrados' : 'Features Utilizadas'}
             </div>
-            <div className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-zinc-100 mt-0.5">
+            <div className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-100 sepia:text-[#2C221E] mt-0.5">
               {selectedUserFilter === 'ALL' 
                 ? (stats.userBreakdown?.length || profiles.length) 
                 : (stats.features?.filter(f => f.count > 0).length || 0)}
@@ -284,10 +284,10 @@ export default function UsoFeaturesModal({ isOpen, onClose, activeProfile }) {
 
                   {/* Estatísticas e Badge */}
                   <div className="flex items-center sm:flex-col sm:items-end justify-between sm:justify-center shrink-0 pl-10 sm:pl-0 pt-1 sm:pt-0">
-                    <span className="text-sm sm:text-base font-extrabold text-zinc-900 dark:text-zinc-100">
-                      {f.count} <span className="text-[10px] font-normal text-zinc-400">usos</span>
+                    <span className="text-sm sm:text-base font-bold text-zinc-900 dark:text-zinc-100 sepia:text-[#2C221E]">
+                      {f.count} <span className="text-[11px] font-normal text-zinc-500 dark:text-zinc-400">usos</span>
                     </span>
-                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${f.statusBadge?.color || 'bg-zinc-100 text-zinc-700'}`}>
+                    <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${f.statusBadge?.color || 'bg-zinc-100 text-zinc-700'}`}>
                       {f.statusBadge?.label || 'Em Uso'}
                     </span>
                   </div>

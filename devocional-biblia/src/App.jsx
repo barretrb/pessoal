@@ -175,8 +175,12 @@ export default function App() {
   };
 
   const handleUpdateAdminPin = (newPin) => {
-    storage.updateAdminPin(newPin);
+    const ok = storage.updateAdminPin(newPin);
     setProfiles([...storage.getProfiles()]);
+    if (ok) {
+      cloudDbService.pushToCloud();
+    }
+    return ok;
   };
 
   const handleCreateProfile = (name, avatar, color, role = 'member', pin = '') => {

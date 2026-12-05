@@ -40,6 +40,7 @@ export default function PerfilModal({
   const [isEditingPin, setIsEditingPin] = useState(false);
   const [newPinValue, setNewPinValue] = useState('');
   const [pinSuccessMsg, setPinSuccessMsg] = useState(false);
+  const [pinErrorMsg, setPinErrorMsg] = useState('');
 
   if (!isOpen) return null;
 
@@ -56,15 +57,23 @@ export default function PerfilModal({
 
   const handleSavePin = (e) => {
     e.preventDefault();
-    if (newPinValue.length >= 4) {
-      onUpdateAdminPin(newPinValue);
-      setPinSuccessMsg(true);
-      setTimeout(() => {
-        setPinSuccessMsg(false);
-        setIsEditingPin(false);
-        setNewPinValue('');
-      }, 1500);
+    const cleanPin = newPinValue.trim();
+    if (cleanPin.length < 4 || cleanPin.length > 6) {
+      setPinErrorMsg('O PIN deve ter entre 4 e 6 caracteres.');
+      return;
     }
+    setPinErrorMsg('');
+    const ok = onUpdateAdminPin ? onUpdateAdminPin(cleanPin) : false;
+    if (ok === false) {
+      setPinErrorMsg('Não foi possível atualizar o PIN.');
+      return;
+    }
+    setPinSuccessMsg(true);
+    setTimeout(() => {
+      setPinSuccessMsg(false);
+      setIsEditingPin(false);
+      setNewPinValue('');
+    }, 1500);
   };
 
   return (
@@ -257,15 +266,24 @@ export default function PerfilModal({
                     type="password"
                     maxLength={6}
                     value={newPinValue}
-                    onChange={(e) => setNewPinValue(e.target.value)}
+                    onChange={(e) => {
+                      setNewPinValue(e.target.value);
+                      if (pinErrorMsg) setPinErrorMsg('');
+                    }}
                     placeholder="Novo PIN (4 a 6 dígitos)"
                     className="w-full text-center tracking-widest text-base font-mono py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                     required
                   />
 
+                  {pinErrorMsg && (
+                    <p className="text-xs text-rose-600 dark:text-rose-400 font-semibold text-center">
+                      {pinErrorMsg}
+                    </p>
+                  )}
+
                   {pinSuccessMsg && (
                     <p className="text-xs text-emerald-600 dark:text-emerald-400 font-bold text-center">
-                      ✓ PIN atualizado com sucesso!
+                      PIN atualizado e sincronizado com sucesso.
                     </p>
                   )}
 

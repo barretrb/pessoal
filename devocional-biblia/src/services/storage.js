@@ -66,6 +66,7 @@ export const storage = {
                 role: 'admin',
                 pin: p.pin || '1234',
                 requiresPin: p.requiresPin ?? true,
+                pinUpdatedAt: p.pinUpdatedAt || null,
                 planOptIn: true,
                 planStartDate: '2026-01-01',
                 startDayId: 1
@@ -149,11 +150,14 @@ export const storage = {
   },
 
   updateAdminPin(newPin) {
+    const clean = String(newPin || '').trim();
+    if (clean.length < 4) return false;
     const profiles = this.getProfiles();
     const idx = profiles.findIndex(p => p.id === 'default' || p.role === 'admin' || p.name?.toLowerCase() === 'rafael');
     if (idx >= 0) {
-      profiles[idx].pin = String(newPin).trim();
+      profiles[idx].pin = clean;
       profiles[idx].requiresPin = true;
+      profiles[idx].pinUpdatedAt = new Date().toISOString();
       this.saveProfiles(profiles);
       return true;
     }
