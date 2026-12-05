@@ -9,6 +9,14 @@ const TELEMETRY_STORAGE_PREFIX = 'devocional_telemetry_v1';
 const TELEMETRY_CLOUD_CACHE_KEY = 'devocional_telemetry_cloud_cache_v1';
 const TELEMETRY_RESET_CUTOFF_KEY = 'devocional_telemetry_reset_v1';
 
+function isBrowserRuntime() {
+  return (
+    typeof window !== 'undefined' &&
+    typeof document !== 'undefined' &&
+    !(typeof process !== 'undefined' && (process.env?.NODE_ENV === 'test' || process.env?.VITEST))
+  );
+}
+
 const EVENT_ALIASES = {};
 
 export const FEATURE_METADATA = {
@@ -234,22 +242,37 @@ class TelemetryService {
   // Busca na nuvem do Supabase todos os registros históricos (cross-device: laptop e celular)
   async fetchCloudTelemetry() {
     try {
-      const { data, error } = await supabase
-        .from('feature_telemetry')
-        .select('*')
-        .order('created_at', { ascending: false });
+      const PAGE_SIZE = 1000;
+      const MAX_PAGES = 20;
+      const data = [];
 
-      if (error || !data) return null;
+      for (let page = 0; page < MAX_PAGES; page++) {
+        const from = page * PAGE_SIZE;
+        const to = from + PAGE_SIZE - 1;
+        const { data: batch, error } = await supabase
+          .from('feature_telemetry')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .range(from, to);
+
+        if (error || !batch) {
+          if (page === 0) return null;
+          break;
+        }
+        data.push(...batch);
+        if (batch.length < PAGE_SIZE) break;
+      }
 
       const cloudEvents = {};
       const profilesMap = {};
-      const cutoffs = { ...this._getResetCutoffs() };
+      const cutoffs = {};
 
       data.forEach(row => {
         if (row.feature_name === '__reset__') {
+          if (row.metadata?.source === 'test') return;
           const targetId = row.metadata?.profileId || 'ALL';
-          const ts = row.metadata?.resetAt || row.created_at;
-          if (!cutoffs[targetId] || new Date(ts) > new Date(cutoffs[targetId])) {
+          const ts = row.created_at || row.metadata?.resetAt;
+          if (ts && (!cutoffs[targetId] || new Date(ts) > new Date(cutoffs[targetId]))) {
             cutoffs[targetId] = ts;
           }
         }
@@ -573,12 +596,14 @@ class TelemetryService {
         localStorage.setItem(TELEMETRY_CLOUD_CACHE_KEY, JSON.stringify(cloudCache));
       }
 
-      try {
-        supabase.from('feature_telemetry').insert([{
-          feature_name: '__reset__',
-          metadata: { profileId: targetId, resetAt: nowIso }
-        }]).then(() => {}, () => {});
-      } catch (e) {}
+      if (isBrowserRuntime()) {
+        try {
+          supabase.from('feature_telemetry').insert([{
+            feature_name: '__reset__',
+            metadata: { profileId: targetId, resetAt: nowIso }
+          }]).then(() => {}, () => {});
+        } catch (e) {}
+      }
 
       return true;
     } catch (e) {

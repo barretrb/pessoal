@@ -55,7 +55,10 @@ export default function LeitorBiblico({
   onOpenMaps
 }) {
   const readings = dayData?.readings || [`${currentBookName} ${currentChapter}`];
-  const firstParsed = parseReading(readings[0]);
+  const initialReading = isFreeReading
+    ? `${currentBookName} ${currentChapter}`
+    : (readings.find(r => !chapterProgress[r]?.completed) || readings[0]);
+  const firstParsed = parseReading(initialReading);
   const initialChapter = isFreeReading ? String(currentChapter) : firstParsed.chapter;
   const initialBook = isFreeReading ? currentBookName : firstParsed.book;
 
@@ -82,7 +85,8 @@ export default function LeitorBiblico({
       setSelectedChapter(String(currentChapter));
       setSelectedBook(currentBookName);
     } else if (readings.length > 0) {
-      const p = parseReading(readings[0]);
+      const firstPending = readings.find(r => !chapterProgress[r]?.completed) || readings[0];
+      const p = parseReading(firstPending);
       setSelectedChapter(p.chapter);
       setSelectedBook(p.book);
     }

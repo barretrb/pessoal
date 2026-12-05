@@ -2,6 +2,14 @@
 import { supabase } from './supabaseClient.js';
 import { storage } from './storage.js';
 
+function isBrowserRuntime() {
+  return (
+    typeof window !== 'undefined' &&
+    typeof document !== 'undefined' &&
+    !(typeof process !== 'undefined' && (process.env?.NODE_ENV === 'test' || process.env?.VITEST))
+  );
+}
+
 class SupabaseSyncService {
   constructor() {
     this.currentUser = null;
@@ -212,6 +220,7 @@ class SupabaseSyncService {
 
   // Registra telemetria de uso na nuvem de forma assíncrona (fire-and-forget)
   async trackTelemetry(featureName, metadata = {}) {
+    if (!isBrowserRuntime()) return;
     try {
       const user = await this.getCurrentUser();
       const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
