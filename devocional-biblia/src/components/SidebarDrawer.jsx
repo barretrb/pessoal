@@ -132,7 +132,7 @@ export default function SidebarDrawer({
             >
               <span className="flex items-center space-x-2.5">
                 <BookOpen className="w-4 h-4" />
-                <span>Ler a Bíblia</span>
+                <span>Leitura de Hoje</span>
               </span>
             </button>
 
@@ -147,17 +147,7 @@ export default function SidebarDrawer({
             >
               <span className="flex items-center space-x-2.5">
                 <Library className="w-4 h-4" />
-                <span>66 Livros</span>
-              </span>
-            </button>
-
-            <button
-              onClick={() => handleAction(onScrollToCalendar)}
-              className={navItemClass(false)}
-            >
-              <span className="flex items-center space-x-2.5">
-                <Calendar className="w-4 h-4" />
-                <span>Plano Anual ({completedDaysCount}/365)</span>
+                <span>Bíblia (66 Livros)</span>
               </span>
             </button>
           </div>

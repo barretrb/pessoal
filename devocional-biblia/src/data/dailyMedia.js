@@ -174,6 +174,7 @@ export function resolveBibleProjectVideo(bookName, chapters = []) {
     bookName: displayBook,
     youtubeId: null,
     hasVerifiedEmbed: false,
+    searchQuery: `BibleProject Portugues ${displayBook}`,
     searchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(`BibleProject Portugues ${displayBook}`)}`,
     description: `Animação expositiva da estrutura literária, contexto histórico e temas teológicos do livro de ${displayBook}.`
   };
@@ -263,6 +264,7 @@ export function getChannelOptionsForBook(bookName, chapters = []) {
       bookName: displayBook,
       youtubeId: null,
       hasVerifiedEmbed: false,
+      searchQuery: query,
       searchUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`,
       description: `${chMeta.tagline} sobre ${refLabel}.`
     };

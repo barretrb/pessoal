@@ -138,11 +138,11 @@ export default function SidebarNav({
           <button
             onClick={onOpenReaderToday}
             className={navItemClass(currentView === 'reader')}
-            title={collapsed ? 'Ler a Bíblia' : undefined}
+            title={collapsed ? 'Leitura de Hoje' : undefined}
           >
             <span className={`flex items-center ${collapsed ? '' : 'space-x-2.5'}`}>
               <BookOpen className="w-4 h-4 shrink-0" />
-              {!collapsed && <span>Ler a Bíblia</span>}
+              {!collapsed && <span>Leitura de Hoje</span>}
             </span>
           </button>
 
@@ -152,22 +152,11 @@ export default function SidebarNav({
               onOpenBibleNav && onOpenBibleNav();
             }}
             className={navItemClass(false)}
-            title={collapsed ? '66 Livros' : undefined}
+            title={collapsed ? 'Bíblia (66 Livros)' : undefined}
           >
             <span className={`flex items-center ${collapsed ? '' : 'space-x-2.5'}`}>
               <Library className="w-4 h-4 shrink-0" />
-              {!collapsed && <span>66 Livros</span>}
-            </span>
-          </button>
-
-          <button
-            onClick={onScrollToCalendar}
-            className={navItemClass(false)}
-            title={collapsed ? 'Plano Anual' : undefined}
-          >
-            <span className={`flex items-center ${collapsed ? '' : 'space-x-2.5'}`}>
-              <Calendar className="w-4 h-4 shrink-0" />
-              {!collapsed && <span>Plano Anual</span>}
+              {!collapsed && <span>Bíblia (66 Livros)</span>}
             </span>
           </button>
         </div>

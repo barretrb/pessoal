@@ -19,6 +19,8 @@ import { parseReading } from '../services/bibleService';
 import { formatDateBR } from '../services/dateUtils';
 import { telemetryService } from '../services/telemetryService';
 
+const resolvedVideoCache = new Map();
+
 const MONTH_PILLS = [
   { id: '01', label: 'Jan' },
   { id: '02', label: 'Fev' },
@@ -106,6 +108,8 @@ export default function Dashboard({
   const [showVideoPlayer, setShowVideoPlayer] = useState(false);
   const [selectedVideoIdx, setSelectedVideoIdx] = useState(0);
   const [selectedChannelId, setSelectedChannelId] = useState('bibleproject');
+  const [resolvedVideo, setResolvedVideo] = useState(null);
+  const [isResolvingVideo, setIsResolvingVideo] = useState(false);
 
   useEffect(() => {
     setShowVideoPlayer(false);
@@ -141,6 +145,57 @@ export default function Dashboard({
   const channelOptions = activeVideo?.channelOptions || [];
   const displayedVideo =
     channelOptions.find(c => c.id === selectedChannelId) || activeVideo;
+
+  useEffect(() => {
+    if (!displayedVideo || displayedVideo.youtubeId || !displayedVideo.searchQuery) {
+      setResolvedVideo(null);
+      setIsResolvingVideo(false);
+      return;
+    }
+
+    const cacheKey = `${displayedVideo.id || 'bp'}|${displayedVideo.bookName}|${displayedVideo.searchQuery}`;
+    if (resolvedVideoCache.has(cacheKey)) {
+      setResolvedVideo(resolvedVideoCache.get(cacheKey));
+      setIsResolvingVideo(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    setResolvedVideo(null);
+    setIsResolvingVideo(true);
+
+    const params = new URLSearchParams({
+      q: displayedVideo.searchQuery,
+      book: displayedVideo.bookName || '',
+      channel: displayedVideo.channel || ''
+    });
+
+    fetch(`/api/youtube_search.php?${params.toString()}`, { signal: controller.signal })
+      .then(res => (res.ok ? res.json() : null))
+      .then(data => {
+        if (controller.signal.aborted) return;
+        const resolved = data?.found && data?.videoId ? data : null;
+        resolvedVideoCache.set(cacheKey, resolved);
+        setResolvedVideo(resolved);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setResolvedVideo(null);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setIsResolvingVideo(false);
+      });
+
+    return () => controller.abort();
+  }, [displayedVideo?.id, displayedVideo?.bookName, displayedVideo?.youtubeId, displayedVideo?.searchQuery, displayedVideo?.channel]);
+
+  const effectiveVideo = resolvedVideo
+    ? {
+        ...displayedVideo,
+        youtubeId: resolvedVideo.videoId,
+        title: resolvedVideo.title || displayedVideo.title,
+        channel: resolvedVideo.channel || displayedVideo.channel
+      }
+    : displayedVideo;
 
   // Extrai um Versículo em Destaque real do capítulo de hoje para o Hero Card
   const featuredVerse = useMemo(() => {
@@ -458,13 +513,13 @@ export default function Dashboard({
               )}
 
               {/* Área 16:9: Embed Verificado OU Card Honesto de Busca YouTube */}
-              {displayedVideo.youtubeId ? (
+              {effectiveVideo.youtubeId ? (
                 showVideoPlayer ? (
                   <div className="aspect-video w-full bg-black relative shrink-0">
                     <iframe
                       className="w-full h-full"
-                      src={`https://www.youtube.com/embed/${displayedVideo.youtubeId}?autoplay=1&rel=0`}
-                      title={displayedVideo.title}
+                      src={`https://www.youtube.com/embed/${effectiveVideo.youtubeId}?autoplay=1&rel=0`}
+                      title={effectiveVideo.title}
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       allowFullScreen
                     />
@@ -479,24 +534,24 @@ export default function Dashboard({
                   <div
                     onClick={() => {
                       telemetryService.track('bible_project_video_play', {
-                        book: displayedVideo.bookName || activeBookName,
-                        channel: displayedVideo.channel || 'BibleProject Português',
-                        video: displayedVideo.title
+                        book: effectiveVideo.bookName || activeBookName,
+                        channel: effectiveVideo.channel || 'BibleProject Português',
+                        video: effectiveVideo.title
                       });
                       setShowVideoPlayer(true);
                     }}
                     className="relative aspect-video w-full bg-zinc-900 cursor-pointer group overflow-hidden shrink-0"
                   >
                     <img
-                      src={`https://i.ytimg.com/vi/${displayedVideo.youtubeId}/hqdefault.jpg`}
-                      alt={displayedVideo.title}
+                      src={`https://i.ytimg.com/vi/${effectiveVideo.youtubeId}/hqdefault.jpg`}
+                      alt={effectiveVideo.title}
                       className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"
                       loading="lazy"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
                     <div className="absolute top-3 left-3 inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-xs text-white text-[11px] font-medium">
                       <Video className="w-3 h-3 text-amber-400" />
-                      <span>{displayedVideo.channel || 'BibleProject Português'}</span>
+                      <span>{effectiveVideo.channel || 'BibleProject Português'}</span>
                     </div>
                     <div className="absolute inset-0 flex items-center justify-center">
                       <div className="w-12 h-12 rounded-full bg-white/95 text-zinc-950 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
@@ -509,29 +564,33 @@ export default function Dashboard({
                 <div className="aspect-video w-full bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-800 p-5 flex flex-col justify-between shrink-0 text-white">
                   <div className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md bg-white/10 text-white text-[11px] font-medium self-start">
                     <Video className="w-3 h-3 text-amber-400" />
-                    <span>{displayedVideo.channel || 'BibleProject Português'}</span>
+                    <span>{effectiveVideo.channel || 'BibleProject Português'}</span>
                   </div>
 
                   <div className="space-y-2.5">
                     <div>
                       <div className="text-base sm:text-lg font-bold leading-snug">
-                        {displayedVideo.title}
+                        {effectiveVideo.title}
                       </div>
-                      {displayedVideo.tagline && (
-                        <div className="text-xs text-zinc-300 mt-0.5">
-                          {displayedVideo.tagline}
+                      {isResolvingVideo ? (
+                        <div className="text-xs text-amber-300 mt-0.5">
+                          Buscando vídeo de {effectiveVideo.channel}...
                         </div>
-                      )}
+                      ) : effectiveVideo.tagline ? (
+                        <div className="text-xs text-zinc-300 mt-0.5">
+                          {effectiveVideo.tagline}
+                        </div>
+                      ) : null}
                     </div>
                     <a
-                      href={displayedVideo.searchUrl}
+                      href={effectiveVideo.searchUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() =>
                         telemetryService.track('bible_project_video_play', {
-                          book: displayedVideo.bookName,
-                          channel: displayedVideo.channel || 'YouTube',
-                          video: displayedVideo.title,
+                          book: effectiveVideo.bookName,
+                          channel: effectiveVideo.channel || 'YouTube',
+                          video: effectiveVideo.title,
                           externalSearch: true
                         })
                       }
@@ -549,11 +608,11 @@ export default function Dashboard({
                 <div>
                   <div className="flex items-start justify-between gap-2">
                     <h3 className="text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100 sepia:text-[#2C221E] leading-snug">
-                      {displayedVideo.title.replace('BibleProject Português | ', '').replace('BibleProject | ', '')}
+                      {effectiveVideo.title.replace('BibleProject Português | ', '').replace('BibleProject | ', '')}
                     </h3>
-                    {displayedVideo.searchUrl && (
+                    {effectiveVideo.searchUrl && (
                       <a
-                        href={displayedVideo.searchUrl}
+                        href={effectiveVideo.searchUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 shrink-0 mt-0.5"
@@ -563,9 +622,9 @@ export default function Dashboard({
                       </a>
                     )}
                   </div>
-                  {displayedVideo.description && (
+                  {effectiveVideo.description && (
                     <p className="text-xs text-zinc-600 dark:text-zinc-400 sepia:text-[#5C493E] mt-1.5 line-clamp-2 leading-relaxed">
-                      {displayedVideo.description}
+                      {effectiveVideo.description}
                     </p>
                   )}
                 </div>
