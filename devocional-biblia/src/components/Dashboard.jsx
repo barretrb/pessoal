@@ -101,7 +101,7 @@ export default function Dashboard({
   const currentDayData = days.find(d => d.id === currentDayId);
   const currentMonthStr = currentDayData?.date ? currentDayData.date.split('-')[1] : '11';
 
-  const [filter, setFilter] = useState('all'); // all, pending, completed
+  const [filter, setFilter] = useState('pending'); // all, pending, completed
   const [selectedMonth, setSelectedMonth] = useState(currentMonthStr);
   const [showVideoPlayer, setShowVideoPlayer] = useState(false);
   const [selectedVideoIdx, setSelectedVideoIdx] = useState(0);
@@ -846,7 +846,9 @@ export default function Dashboard({
 
           {filteredDays.length === 0 ? (
             <div className="py-8 text-center text-xs text-zinc-400">
-              Nenhuma leitura encontrada neste filtro.
+              {filter === 'pending'
+                ? 'Tudo em dia. Nenhuma leitura em aberto.'
+                : 'Nenhuma leitura encontrada neste filtro.'}
             </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-2.5 max-h-96 overflow-y-auto pr-1">
