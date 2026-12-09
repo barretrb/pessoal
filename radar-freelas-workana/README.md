@@ -1,23 +1,16 @@
-# Radar de Freelas — Workana (Gmail → Groq → Telegram)
+# Radar de Freelas — Workana (Gmail → Groq → Telegram → Antigravity)
 
-Automação em Google Apps Script que monitora alertas de projetos do Workana no Gmail, filtra apenas demandas assíncronas compatíveis com Python, SQL, Google Apps Script, APIs, Excel/Dados e LLMs/RAG, e envia um resumo + proposta pronta no Telegram.
+Automação em Google Apps Script + ponte local (`sync_queue.py`) que:
+1. Monitora e-mails do Workana no Gmail a cada 10 minutos (`Freelas-Radar`).
+2. Prioriza **`🚨 RETORNO DE CLIENTE`** (mensagens, convites, aceites, escrow) e coloca direto na fila do PC.
+3. Filtra novas vagas (apenas **Português ou Inglês**, 100% assíncronas, `>= R$ 250`) e envia no Telegram com botão **`🖥️ Preparar no PC`** (usando URL inline, sem afetar o webhook do FinControl).
+4. Permite que a **Ronda Autônoma do Antigravity** puxe a fila via `sync_queue.py pull`, audite no Red Team e deixe tudo pré-preenchido no navegador.
 
-## Como configurar (3 passos)
+## Comandos da Ponte Local (`sync_queue.py`)
 
-### 1. Filtro no Gmail
-1. Crie o marcador **`Freelas-Radar`**.
-2. Crie um filtro para e-mails de alerta do Workana (ex.: `from:workana.com` + termos como `"novo projeto"` ou `"projetos para você"`).
-3. Marque **Aplicar o marcador: `Freelas-Radar`** (e opcionalmente *Ignorar a caixa de entrada*).
-
-### 2. Google Apps Script
-1. Acesse [script.google.com](https://script.google.com) e crie um novo projeto.
-2. Cole o conteúdo de `Code.gs`.
-3. Vá em **Configurações do Projeto** → **Propriedades do script** e adicione:
-   - `GROQ_API_KEY`
-   - `TELEGRAM_TOKEN`
-   - `CHAT_ID`
-
-### 3. Acionador Automático
-1. No menu lateral, vá em **Acionadores** (ícone de relógio) → **Adicionar acionador**.
-2. Escolha a função **`processarRadarFreelas`**.
-3. Origem do evento: **Baseado no tempo** → **Contador de minutos** → **A cada 10 minutos** (ou 15 minutos).
+```bash
+python sync_queue.py ping
+python sync_queue.py pull
+python sync_queue.py ack <id>
+python sync_queue.py notify "Mensagem de teste"
+```
