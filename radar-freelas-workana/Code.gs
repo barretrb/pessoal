@@ -107,12 +107,14 @@ function analisarVagasComGroq_(assunto, corpo, apiKey) {
 Analise o e-mail abaixo, que pode conter UMA ou VÁRIAS vagas.
 
 CRITÉRIOS DE APROVAÇÃO (apenas vagas que atendam a TODOS):
+- Idioma da vaga: estritamente Português ou Inglês.
 - 100% assíncrona, escopo fechado e resolvíveis com Python, SQL, Google Apps Script, APIs/Webhooks, Excel/Tratamento de Dados ou LLMs/RAG.
 - Baixo esforço operacional (entrega rápida e previsível).
 - Orçamento >= R$ 250 ou >= $50 (ou não informado, desde que o escopo seja compatível).
 
 REGRA DE NEGATIVA:
 - Se o cliente escrever "sem reunião", "não precisa de call" ou "tudo por texto", é POSITIVO.
+- Exclua imediatamente qualquer vaga escrita em Espanhol.
 - Exclua se exigir reuniões frequentes, web scraping pesado em sites protegidos, sistema web/app completo, manutenção mensal contínua, tráfego pago, design ou edição de vídeo.
 
 RETORNE ESTRITAMENTE UM JSON VÁLIDO neste formato:
