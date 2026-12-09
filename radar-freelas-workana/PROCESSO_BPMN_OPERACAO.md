@@ -1,5 +1,7 @@
 # Arquitetura & Processo BPMN — Operação Autônoma Workana
 
+![Diagrama BPMN 2.0 — Operação Autônoma Workana](./diagrama_bpmn_operacao.svg)
+
 Documento de referência da operação fim a fim (Seleção → Contato → Proposta → Aceite → Execução → Ajustes → Deploy), definindo raias (personas), gateways de decisão (XOR) e a divisão real de esforço entre **Agentes** e **Rafael (Humano)**.
 
 ---
