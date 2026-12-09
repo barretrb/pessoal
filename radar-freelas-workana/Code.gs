@@ -123,7 +123,7 @@ RETORNE ESTRITAMENTE UM JSON VÁLIDO neste formato:
       "link": "URL do projeto se houver no texto, senão ''",
       "score": 8,
       "como_resolver": "Resumo técnico em 1 linha",
-      "proposta": "Proposta curta e direta para copiar e colar, focada em entrega rápida assíncrona + 2 perguntas técnicas sobre os dados/entrada."
+      "proposta": "Proposta em prosa direta (130-180 palavras, parágrafos de no máximo 3 linhas, zero travessões, zero listas com títulos em negrito e zero clichês de IA): comece atacando a causa técnica do problema do cliente, explique em 2 parágrafos curtos como entrega testado, faça exatamente 2 perguntas numeradas curtas (Sim/Não ou escolha simples) e feche com CTA ativo para alinhar por texto sem reunião."
     }
   ]
 }

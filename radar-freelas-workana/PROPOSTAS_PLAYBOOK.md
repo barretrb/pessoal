@@ -1,7 +1,11 @@
 # Playbook de Propostas e Mensagens — Workana
 
-Use estes modelos para responder rápido (em menos de 2 minutos) assim que chegar um alerta no Telegram.  
-**Regra de ouro:** nunca comece com *"Olá, meu nome é Rafael..."* — o cliente vê apenas as **2 primeiras linhas** na lista de propostas. Abra sempre com a solução.
+Use este padrão para responder em menos de 2 minutos. Todas as mensagens seguem os critérios do **Red Team Critic** e **Red Team Proposal Critic**:
+- **Prosa direta e natural** (zero listas com `Título em Negrito:`, zero travessões `—`, zero jargão de IA).
+- **Parágrafos de no máximo 3 linhas** (legível no celular/chat do Workana).
+- **Abertura na dor/diagnóstico** (nunca comece com *"Olá, meu nome é..."*).
+- **2 perguntas curtas e binárias/de escolha simples** (respondíveis em 15 segundos).
+- **CTA ativo e assíncrono** (sem call desnecessária).
 
 ---
 
@@ -11,18 +15,15 @@ Use estes modelos para responder rápido (em menos de 2 minutos) assim que chega
 > **Quando usar:** integrações entre planilhas, Typeform, CRMs, WhatsApp, Gmail, Drive ou automação de rotinas.
 
 ```text
-Consigo automatizar esse fluxo de ponta a ponta entre [ORIGEM: ex. Typeform/Sheets] e [DESTINO: ex. WhatsApp/CRM] com [Python / Google Apps Script] e webhooks, com tratamento de erros e logs para você acompanhar cada execução.
+Quando uma integração entre [ORIGEM: ex. Typeform/Sheets] e [DESTINO: ex. WhatsApp/CRM] falha ou gera retrabalho, quase sempre é por falta de tratamento no formato dos dados na entrada ou ausência de trava contra envios duplicados.
 
-Como entrego:
-• Mapeamento do gatilho e regras de disparo (sem duplicidades)
-• Implementação da integração via API oficial/REST com validação de dados
-• Código documentado + teste ponta a ponta com amostra real
+Consigo automatizar esse fluxo em [Python / Google Apps Script] com registro de status de cada execução, para você acompanhar na própria planilha ou painel se tudo saiu certo.
 
-Para já fechar o escopo e prazo exato por aqui:
-1. Qual API ou provedor de [WhatsApp / CRM / sistema] vocês já utilizam hoje?
-2. O volume estimado é de quantos disparos/registros por dia?
+Para eu calcular [as horas / o prazo] exatos dessa entrega hoje mesmo:
+1. Qual API ou provedor de [WhatsApp / CRM / sistema] vocês já usam hoje?
+2. O volume estimado é de até quantos registros por dia?
 
-Trabalho 100% por texto aqui no chat (sem precisar de reuniões longas) para agilizar a entrega — assim que você confirmar esses 2 pontos, já te passo o cronograma fechado.
+Me respondendo esses dois pontos aqui no chat, já te passo a estimativa fechada e começamos sem precisar de reunião.
 ```
 
 ---
@@ -31,18 +32,17 @@ Trabalho 100% por texto aqui no chat (sem precisar de reuniões longas) para agi
 > **Quando usar:** chatbots com IA, redução de alucinações, extração de dados com LLM, bases de conhecimento (RAG) ou avaliação de agentes.
 
 ```text
-Atuo diariamente com estruturação, avaliação e estabilização de agentes de IA e automações com LLMs — consigo [resolver o problema específico: ex. auditar as alucinações / estruturar sua base RAG] com métricas objetivas de qualidade e entrega documentada.
+Quando agentes de IA começam a alucinar em produção, a raiz costuma estar em três pontos: contexto mal recortado na base, falta de trava antes de responder ou conflito de fila nos webhooks.
 
-O que você recebe:
-• Diagnóstico/arquitetura focada em previsibilidade (redução de alucinação e fallback seguro)
-• Pipeline estruturado em Python/API com prompts versionados e validação automática de saída
-• Relatório técnico objetivo + instruções claras de uso/manutenção
+Para o diagnóstico inicial (remoto e sob NDA), reviso os fluxos atuais e monto uma bateria automatizada de testes (evals) em cima de falhas reais.
 
-Duas perguntas rápidas para estimar com precisão:
-1. Onde os dados/documentos de origem estão hoje (PDFs, Notion, banco SQL, planilhas) e qual o volume aproximado?
-2. Vocês já têm chave de API/provedor definido (OpenAI, Gemini, Groq) ou precisam da recomendação de menor custo?
+Com esses números na mão, entrego o relatório escrito de correções e o plano de rollout em ondas (time interno, grupo controlado e base total).
 
-Alinhamos tudo de forma direta por texto aqui no Workana — me respondendo esses dois pontos, já sigo com a proposta fechada.
+Para eu calcular as horas exatas dessa auditoria hoje mesmo:
+1. Os agentes dividem a mesma base de dados ou rodam com regras isoladas?
+2. Vocês já têm logs salvos das conversas em que ocorreram as falhas?
+
+Me respondendo esses dois pontos aqui no chat, já te passo a estimativa de horas e iniciamos sem precisar de reunião.
 ```
 
 ---
@@ -51,18 +51,15 @@ Alinhamos tudo de forma direta por texto aqui no Workana — me respondendo esse
 > **Quando usar:** limpeza/cruzamento de planilhas grandes, extração de PDFs/notas para Excel/CSV/SQL, automação de relatórios.
 
 ```text
-Transformo esses arquivos [PDFs / planilhas / bases desestruturadas] em uma base limpa e padronizada em [Excel / CSV / SQL], com script automatizado para você reaplicar sempre que chegarem novos arquivos.
+Arquivos [PDFs / planilhas] despadronizados costumam travar a operação porque cada nova rodada exige limpeza manual antes de ir para o relatório final.
 
-Como resolvo:
-• Padronização, deduplicação e validação de tipos/colunas (Python / SQL)
-• Pipeline reprodutível (sem trabalho manual repetitivo nas próximas rodadas)
-• Entrega da base tratada + script comentado e guia rápido de execução
+Consigo criar um script automatizado em [Python / SQL] que limpa, padroniza e gera a base final em [Excel / CSV / SQL] pronta para uso, reutilizável sempre que chegarem novos arquivos.
 
-Para validar antes de começar:
-1. Você consegue enviar uma amostra pequena (5 a 10 linhas ou 1 arquivo exemplo com dados fictícios) aqui pelo chat?
-2. Qual o formato exato de saída esperado (colunas específicas, Excel ou tabela SQL)?
+Para eu estimar o prazo exato hoje mesmo:
+1. O layout dos arquivos de entrada segue sempre o mesmo padrão ou muda por fornecedor?
+2. O arquivo final precisa sair em Excel/CSV ou gravado direto em banco SQL?
 
-Trabalho de forma 100% assíncrona por texto para entregar rápido — com a amostra em mãos, já confirmo o prazo (muitas vezes em até 24h).
+Me respondendo esses dois pontos aqui no chat, já confirmo o prazo (muitas vezes em até 24h) e seguimos sem precisar de reunião.
 ```
 
 ---
@@ -71,42 +68,38 @@ Trabalho de forma 100% assíncrona por texto para entregar rápido — com a amo
 > **Quando usar:** projetos pequenos e claros para fechar rápido e conquistar avaliações 5 estrelas.
 
 ```text
-Esse ajuste é bem direto — consigo resolver e entregar testado [em até 24h / no mesmo dia] após o acesso/amostra.
+Esse ajuste é bem direto e consigo entregar testado [em até 24h / no mesmo dia] assim que tiver acesso ao ambiente ou arquivo atual.
 
-O que está incluso:
-• Correção/implementação pontual focada exatamente no escopo descrito
-• Testes de validação com casos reais para garantir que não quebre o fluxo atual
-• Resumo claro do que foi alterado
+Faço a correção pontual focada exatamente no fluxo que está falhando, valido com casos reais para não quebrar o restante e te devolvo um resumo claro do que foi ajustado.
 
-Só me confirme 2 pontos aqui no chat para eu iniciar imediatamente:
-1. O código/planilha atual já está acessível para análise (GitHub, Drive ou arquivo anexo)?
-2. Há algum prazo limite específico para essa entrega estar rodando?
+Para eu começar imediatamente:
+1. O código ou planilha atual já está acessível (GitHub, Drive ou anexo)?
+2. Há algum prazo limite específico para essa correção estar no ar?
+
+Me confirmando aqui no chat, já alinho tudo por texto e inicio na sequência.
 ```
 
 ---
 
 ## 2. Mensagens Prontas para o Chat (Após o Cliente Responder)
 
-### E. Cliente respondeu às perguntas técnicas → Pedir amostra/acesso e fechar
+### E. Cliente respondeu às perguntas → Pedir amostra/acesso e fechar
 ```text
-Perfeito, ficou bem claro! Com esse cenário, consigo estruturar tudo de forma enxuta e entregar testado em [X dias / 24h].
+Perfeito, ficou bem claro. Com esse cenário consigo estruturar tudo de forma enxuta e entregar testado em [X dias / 24h].
 
-Para eu validar a viabilidade 100% antes de fecharmos na plataforma: você consegue me mandar [uma amostra de 5 linhas / o link da doc da API / print da estrutura atual] aqui pelo chat? Assim já confirmo tudo e iniciamos.
+Você consegue me mandar uma amostra pequena (5 linhas ou 1 arquivo de exemplo com dados fictícios) aqui pelo chat? Assim valido 100% antes de fecharmos na plataforma.
 ```
 
 ### F. Cliente pediu call/reunião → Filtrar mantendo cordialidade
 ```text
-Para agilizar e manter tudo registrado (o que evita ruído de escopo), eu trabalho de forma 100% assíncrona por texto/áudio curto aqui no chat do Workana — assim consigo focar o tempo direto na implementação e te entregar mais rápido.
+Para agilizar e manter tudo registrado sem ruído de escopo, trabalho de forma 100% assíncrona por texto ou áudio curto aqui no chat do Workana.
 
-Se puder me mandar os requisitos ou uma amostra por aqui mesmo, já analiso na sequência e te devolvo o plano exato!
+Se puder me mandar os requisitos ou uma amostra por aqui mesmo, já analiso na sequência e te devolvo a estimativa exata.
 ```
 
 ### G. Entrega Final → Pedir validação e avaliação 5 estrelas
 ```text
-Entrega concluída e testada! Segue [o arquivo / repositório / instruções de uso] conforme combinamos:
+Entrega concluída e testada conforme combinamos. Segue [o arquivo / repositório / instruções de uso] com o resumo do que foi feito e o passo rápido para você validar.
 
-• O que foi feito: [resumo em 2 bullets]
-• Como validar: [passo rápido de teste]
-
-Fico à disposição por aqui se precisar de qualquer ajuste dentro do escopo. Se estiver tudo certo nos seus testes, agradeço muito se puder finalizar o projeto e deixar sua avaliação no Workana!
+Fico por aqui se precisar de qualquer ajuste dentro do escopo. Se estiver tudo certo nos seus testes, agradeço muito se puder finalizar o projeto e deixar sua avaliação no Workana.
 ```
