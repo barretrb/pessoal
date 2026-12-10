@@ -13,4 +13,10 @@ python sync_queue.py ping
 python sync_queue.py pull
 python sync_queue.py ack <id>
 python sync_queue.py notify "Mensagem de teste"
+python sync_queue.py bid-status
+python sync_queue.py pause-jobs 7 "limite semanal atingido"
+python sync_queue.py resume-jobs
 ```
+
+## Economia de Tokens (Limite Semanal de Contatos)
+Quando a conta atinge o limite semanal de propostas no Workana, `pause-jobs` grava o estado local em `bid_limit.local.json` (ignorado pelo Git). Enquanto `bid-status` retornar `jobs_paused: true`, a ronda autônoma pula a busca de novas vagas em `/jobs` e mantém ativo apenas o monitoramento de mensagens e retornos de clientes. Use `resume-jobs` para retomar imediatamente após fazer upgrade de plano.

@@ -4,7 +4,10 @@ import json
 import sys
 import urllib.parse
 import urllib.request
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+BID_LIMIT_FILE = Path(__file__).resolve().parent / "bid_limit.local.json"
 
 
 def load_env() -> dict:
@@ -50,12 +53,77 @@ def send_telegram(env: dict, message: str) -> dict:
         return json.loads(resp.read().decode("utf-8"))
 
 
+def get_bid_status() -> dict:
+    if not BID_LIMIT_FILE.exists():
+        return {"jobs_paused": False, "paused_until": None, "reason": None}
+    try:
+        data = json.loads(BID_LIMIT_FILE.read_text(encoding="utf-8"))
+        paused_until_raw = data.get("paused_until")
+        if not paused_until_raw:
+            return {"jobs_paused": False, "paused_until": None, "reason": None}
+        paused_until = datetime.fromisoformat(paused_until_raw)
+        if paused_until.tzinfo is None:
+            paused_until = paused_until.replace(tzinfo=timezone.utc)
+        if paused_until <= datetime.now(timezone.utc):
+            return {"jobs_paused": False, "paused_until": None, "reason": None}
+        return {
+            "jobs_paused": True,
+            "paused_until": paused_until.isoformat(),
+            "reason": data.get("reason"),
+        }
+    except Exception:
+        return {"jobs_paused": False, "paused_until": None, "reason": None}
+
+
+def pause_jobs(days_or_date: str | None = None, reason: str | None = None) -> dict:
+    now = datetime.now(timezone.utc)
+    if not days_or_date:
+        paused_until = now + timedelta(days=7)
+    else:
+        try:
+            days = int(days_or_date)
+            paused_until = now + timedelta(days=days)
+        except ValueError:
+            parsed = datetime.fromisoformat(days_or_date)
+            if parsed.tzinfo is None:
+                parsed = parsed.replace(tzinfo=timezone.utc)
+            paused_until = parsed
+    payload = {
+        "jobs_paused": True,
+        "paused_until": paused_until.isoformat(),
+        "reason": reason or "limite semanal de contatos atingido",
+    }
+    BID_LIMIT_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    return payload
+
+
+def resume_jobs() -> dict:
+    if BID_LIMIT_FILE.exists():
+        BID_LIMIT_FILE.unlink()
+    return {"jobs_paused": False, "paused_until": None, "reason": None}
+
+
 def main() -> None:
     if len(sys.argv) < 2:
-        raise SystemExit("Uso: sync_queue.py <ping|pull|ack|enqueue|notify> [args]")
+        raise SystemExit(
+            "Uso: sync_queue.py <ping|pull|ack|enqueue|notify|bid-status|pause-jobs|resume-jobs> [args]"
+        )
+
+    cmd = sys.argv[1].lower()
+
+    if cmd == "bid-status":
+        print(json.dumps(get_bid_status(), ensure_ascii=False, indent=2))
+        return
+    if cmd == "pause-jobs":
+        arg_until = sys.argv[2] if len(sys.argv) > 2 else None
+        arg_reason = sys.argv[3] if len(sys.argv) > 3 else None
+        print(json.dumps(pause_jobs(arg_until, arg_reason), ensure_ascii=False, indent=2))
+        return
+    if cmd == "resume-jobs":
+        print(json.dumps(resume_jobs(), ensure_ascii=False, indent=2))
+        return
 
     env = load_env()
-    cmd = sys.argv[1].lower()
 
     if cmd == "ping":
         print(json.dumps(call_webapp(env, {"action": "ping"}), ensure_ascii=False, indent=2))

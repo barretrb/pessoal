@@ -9,6 +9,7 @@ Use este padrão para responder em menos de 2 minutos. Todas as mensagens seguem
 
 ### Regra Obrigatória de Pré-preenchimento no Workana
 - **Destaque suas habilidades (1 a 3 obrigatórias):** o formulário do Workana exige pelo menos 1 habilidade (até 3) selecionada dentre as cadastradas no perfil (`Python`, `Inteligência artificial`, `SQL`). Nunca deixe o campo vazio: marque `SQL` para dados/BI/planilhas, `Python` para automações/APIs/scripts e `Inteligência artificial` para chatbots/LLMs/RAG.
+- **Preflight de limite semanal (economia de tokens):** antes de buscar novas vagas, rode `python sync_queue.py bid-status`. Se `jobs_paused` for `true`, não abra `/jobs`; monitore apenas retornos/mensagens de clientes. Ao bater o limite semanal no Workana, rode `python sync_queue.py pause-jobs 7 "limite semanal atingido"` (e `resume-jobs` se liberar antes).
 
 ---
 
