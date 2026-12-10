@@ -7,6 +7,9 @@ Use este padrão para responder em menos de 2 minutos. Todas as mensagens seguem
 - **2 perguntas curtas e binárias/de escolha simples** (respondíveis em 15 segundos).
 - **CTA ativo e assíncrono** (sem call desnecessária).
 
+### Regra Obrigatória de Pré-preenchimento no Workana
+- **Destaque suas habilidades (1 a 3 obrigatórias):** o formulário do Workana exige pelo menos 1 habilidade (até 3) selecionada dentre as cadastradas no perfil (`Python`, `Inteligência artificial`, `SQL`). Nunca deixe o campo vazio: marque `SQL` para dados/BI/planilhas, `Python` para automações/APIs/scripts e `Inteligência artificial` para chatbots/LLMs/RAG.
+
 ---
 
 ## 1. Propostas por Tipo de Projeto
