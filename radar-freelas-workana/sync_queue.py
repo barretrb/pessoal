@@ -8,6 +8,16 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 BID_LIMIT_FILE = Path(__file__).resolve().parent / "bid_limit.local.json"
+BRT = timezone(timedelta(hours=-3))
+
+
+def next_monday_brt(ref: datetime | None = None) -> datetime:
+    now_brt = (ref or datetime.now(BRT)).astimezone(BRT)
+    days_until_monday = (7 - now_brt.weekday()) % 7
+    if days_until_monday == 0:
+        days_until_monday = 7
+    target_date = (now_brt + timedelta(days=days_until_monday)).date()
+    return datetime(target_date.year, target_date.month, target_date.day, 0, 5, 0, tzinfo=BRT)
 
 
 def load_env() -> dict:
@@ -77,8 +87,8 @@ def get_bid_status() -> dict:
 
 def pause_jobs(days_or_date: str | None = None, reason: str | None = None) -> dict:
     now = datetime.now(timezone.utc)
-    if not days_or_date:
-        paused_until = now + timedelta(days=7)
+    if not days_or_date or days_or_date.lower() == "next-monday":
+        paused_until = next_monday_brt(now)
     else:
         try:
             days = int(days_or_date)
