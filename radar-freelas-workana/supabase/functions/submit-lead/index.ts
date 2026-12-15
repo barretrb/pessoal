@@ -2,9 +2,11 @@
 // gravar no Supabase (freela_leads + freela_lead_events) e notificar o Telegram.
 
 const ALLOWED_SERVICES = new Set([
-  "automacao-express",
-  "auditoria-agente-ia",
-  "painel-sql-dados",
+  "raio-x-assincrono",
+  "automacao-rotina",
+  "relatorio-automatico",
+  "relatorio-mais-painel",
+  "agente-ia-fluxo",
 ]);
 
 function buildCorsHeaders(origin: string | null): Record<string, string> {

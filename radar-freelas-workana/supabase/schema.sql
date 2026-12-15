@@ -17,7 +17,7 @@ $$;
 create table if not exists public.freela_services (
   slug text primary key,
   titulo text not null,
-  categoria text not null check (categoria in ('automacao', 'ia_rag', 'dados_sql')),
+  categoria text not null check (categoria in ('diagnostico', 'automacao', 'dados_relatorio', 'ia_fluxo')),
   subtitulo text not null,
   preco_min_brl numeric(12,2) not null check (preco_min_brl >= 0),
   preco_max_brl numeric(12,2) not null check (preco_max_brl >= preco_min_brl),
@@ -30,7 +30,7 @@ create table if not exists public.freela_services (
   updated_at timestamptz not null default now()
 );
 
--- Seed inicial alinhado ao benchmark de precificação BR
+-- Seed inicial alinhado ao modelo produtizado (preço fixo, zero jargão técnico)
 insert into public.freela_services (
   slug,
   titulo,
@@ -46,45 +46,81 @@ insert into public.freela_services (
 )
 values
   (
-    'automacao-express',
-    'Automação & Integração Express',
-    'automacao',
-    'Conexão assíncrona entre planilhas, APIs, webhooks, CRMs e rotinas Python/Apps Script.',
-    790.00,
-    1490.00,
-    3,
-    '["1 fluxo principal (origem -> tratamento -> destino)", "Tratamento de formato e trava contra duplicidade", "Log simples de execução em planilha ou webhook", "Entrega testada e documentada em até 3 dias úteis"]'::jsonb,
-    '["Desenvolvimento de interface web ou painel completo", "Múltiplos fluxos paralelos no mesmo pacote", "Custos de APIs pagas ou servidores externos do cliente"]'::jsonb,
+    'raio-x-assincrono',
+    'Raio-X Assíncrono (Diagnóstico)',
+    'diagnostico',
+    'Auditoria rápida de rotina manual, planilha travando ou bot com erro, com plano escrito de correção.',
+    350.00,
+    350.00,
+    2,
+    '["Análise assíncrona de 1 rotina, planilha ou fluxo de bot", "Plano escrito passo a passo do que corrigir ou automatizar", "Entrega em até 2 dias úteis", "100% abatido se fechar qualquer pacote em até 7 dias"]'::jsonb,
+    '["Implementação de código ou ajustes em produção", "Reuniões de alinhamento por vídeo"]'::jsonb,
     true,
     1
   ),
   (
-    'auditoria-agente-ia',
-    'Diagnóstico & Blindagem de Agente IA / RAG',
-    'ia_rag',
-    'Redução de alucinações, ajuste de contexto RAG, evals automatizados e correção de webhooks.',
-    1490.00,
-    2490.00,
-    5,
-    '["Auditoria assíncrona dos prompts, fluxos e base RAG", "Bateria de testes automatizados (evals) em falhas reais", "Ajustes de recorte de contexto e travas de resposta", "Relatório escrito com plano de rollout em ondas"]'::jsonb,
-    '["Criação de produto SaaS completo do zero", "Suporte contínuo mensal após entrega (contratado à parte)", "Custos de tokens LLM ou API oficial do WhatsApp"]'::jsonb,
+    'automacao-rotina',
+    'Automação de 1 Rotina',
+    'automacao',
+    'Seus dados trafegam sozinhos entre planilha, CRM, formulário, e-mail ou WhatsApp sem copiar e colar.',
+    890.00,
+    890.00,
+    3,
+    '["1 origem conectada a 1 destino (até 5 regras ou campos)", "Trava contra envios duplicados e validação básica de dados", "Registro simples de execução para acompanhar se rodou", "Vídeo demonstrando funcionando antes da parcela final"]'::jsonb,
+    '["Criação de telas ou sistema web completo", "Múltiplas integrações paralelas no mesmo pacote", "Custos de APIs pagas ou servidores externos do cliente"]'::jsonb,
     true,
     2
   ),
   (
-    'painel-sql-dados',
-    'Painel de Dados & SQL Sob Medida',
-    'dados_sql',
-    'Consolidação de fontes, modelagem limpa, queries SQL otimizadas e dashboard pronto.',
-    990.00,
-    1890.00,
-    4,
-    '["Conexão de até 2 fontes de dados (SQL, Sheets ou CSV)", "Limpeza, modelagem e queries SQL otimizadas", "1 painel executivo limpo com métricas principais", "Entrega do arquivo/queries editáveis ao cliente"]'::jsonb,
-    '["Integrações complexas com ERPs legados sem API/acesso", "Governança corporativa multi-área ou RLS avançado", "Manutenção mensal contínua de dados"]'::jsonb,
+    'relatorio-automatico',
+    'Relatório Automático no WhatsApp ou E-mail',
+    'dados_relatorio',
+    'Receba o fechamento diário ou semanal de vendas e financeiro pronto no celular, sem montar planilha.',
+    890.00,
+    890.00,
+    3,
+    '["Extração automática de 1 fonte (Sheets, ERP, CRM ou banco SQL)", "Disparo diário ou semanal formatado no WhatsApp ou e-mail", "Até 6 indicadores principais de negócio", "Vídeo demonstrando o disparo real antes da parcela final"]'::jsonb,
+    '["Painel visual interativo (disponível no combo + Painel)", "Limpeza pesada de planilhas desorganizadas (taxa fixa de R$ 490 se necessário)", "Custos de API oficial do WhatsApp ou ferramentas pagas"]'::jsonb,
     true,
     3
+  ),
+  (
+    'relatorio-mais-painel',
+    'Relatório Automático + Painel de Indicadores',
+    'dados_relatorio',
+    'Combo com resumo automático no WhatsApp/e-mail mais painel visual limpo para acompanhar os números.',
+    1390.00,
+    1390.00,
+    4,
+    '["Tudo do pacote Relatório Automático", "1 painel visual limpo com até 6 indicadores em base estruturada", "Entrega do arquivo/acesso editável ao cliente", "1 rodada de ajustes assíncronos após a entrega"]'::jsonb,
+    '["Integrações com ERPs legados sem API ou sem acesso de leitura", "Limpeza pesada de base desorganizada (taxa fixa à parte de R$ 490)", "Manutenção mensal contínua"]'::jsonb,
+    true,
+    4
+  ),
+  (
+    'agente-ia-fluxo',
+    'Fluxo ou Correção de Agente IA / Chatbot',
+    'ia_fluxo',
+    'Seu atendimento ou extração com IA respondendo certo, sem inventar preço ou informação errada.',
+    1890.00,
+    1890.00,
+    5,
+    '["1 fluxo de atendimento ou extração com IA (ou correção de bot existente)", "Base de conhecimento com até 20 documentos", "Bateria de testes em casos reais antes da entrega", "Vídeo demonstrando o agente respondendo antes da parcela final"]'::jsonb,
+    '["Produto SaaS completo ou múltiplos agentes paralelos", "Custos de consumo de LLM ou API oficial do WhatsApp", "Suporte contínuo mensal após entrega (opcional à parte)"]'::jsonb,
+    true,
+    5
   )
-on conflict (slug) do nothing;
+on conflict (slug) do update set
+  titulo = excluded.titulo,
+  categoria = excluded.categoria,
+  subtitulo = excluded.subtitulo,
+  preco_min_brl = excluded.preco_min_brl,
+  preco_max_brl = excluded.preco_max_brl,
+  prazo_dias_uteis = excluded.prazo_dias_uteis,
+  escopo_incluso = excluded.escopo_incluso,
+  escopo_excluso = excluded.escopo_excluso,
+  ativo = excluded.ativo,
+  ordem = excluded.ordem;
 
 -- 2. Funil Unificado de Leads e Vagas (Workana, 99Freelas, Landing Page, etc.)
 create table if not exists public.freela_leads (
