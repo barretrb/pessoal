@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rafael Barreto · Automações, Relatórios e Agentes de IA</title>
+  <meta
+    name="description"
+    content="Automações de rotinas, relatórios no WhatsApp e agentes de IA com preço fechado, entrega em até 5 dias úteis e zero reuniões intermináveis."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Rafael Barreto · Automações &amp; IA</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#pacotes">Pacotes</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#briefing">Enviar briefing</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="kicker">Entrega assíncrona · Sem reuniões intermináveis</span>
+        <h1>Pare de copiar dados na mão. Receba sua automação pronta em até 5 dias.</h1>
+        <p class="hero-sub">
+          Pacotes de escopo fechado e preço fixo para conectar planilhas, enviar relatórios automáticos no WhatsApp ou corrigir seu agente de IA. Você aprova pelo vídeo antes de pagar a parcela final.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pacotes">Ver pacotes de preço fixo</a>
+          <button class="btn btn-secondary" type="button" data-select-service="raio-x-assincrono">
+            Começar pelo Raio-X · R$ 350
+          </button>
+        </div>
+
+        <div class="trust-bar" aria-label="Garantias do serviço">
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">01</span>
+            <span>30% na entrada + 70% após vídeo funcionando</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">02</span>
+            <span>Entrega fechada em 2 a 5 dias úteis</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">03</span>
+            <span>100% assíncrono via WhatsApp ou e-mail</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pacotes">
+      <div class="container">
+        <div class="section-header">
+          <h2>Pacotes com preço e prazo fechados</h2>
+          <p>Sem orçamento elástico nem surpresa no meio do caminho. Escolha o que resolve seu gargalo hoje.</p>
+        </div>
+
+        <div class="tripwire-card">
+          <div>
+            <div class="tripwire-badge">Porta de entrada · Risco zero</div>
+            <h3>Raio-X Assíncrono (Diagnóstico)</h3>
+            <p>
+              Ainda não sabe o que automatizar primeiro? Analiso sua rotina, planilha ou bot em até 48h úteis e entrego o plano escrito. <strong>100% abatido</strong> se fechar qualquer pacote em até 7 dias.
+            </p>
+          </div>
+          <div class="tripwire-cta">
+            <div class="price-tag">
+              R$ 350
+              <span class="price-meta">2 dias úteis</span>
+            </div>
+            <button class="btn btn-secondary" type="button" data-select-service="raio-x-assincrono">
+              Escolher Raio-X
+            </button>
+          </div>
+        </div>
+
+        <div class="packages-grid">
+          <!-- Pacote 1 -->
+          <article class="pkg-card">
+            <div class="pkg-top">
+              <span class="pkg-pill">Rotinas &amp; APIs</span>
+            </div>
+            <h3>Automação de 1 Rotina</h3>
+            <p class="pkg-desc">
+              Seus dados trafegam sozinhos entre planilha, CRM, formulário, e-mail ou WhatsApp sem copiar e colar.
+            </p>
+            <div class="pkg-price-row">
+              <span class="pkg-price">R$ 890</span>
+              <span class="pkg-deadline">3 dias úteis</span>
+            </div>
+
+            <p class="scope-label">O que entra</p>
+            <ul class="scope-list is-included">
+              <li>1 origem conectada a 1 destino (até 5 regras ou campos)</li>
+              <li>Trava contra envios duplicados e validação básica</li>
+              <li>Registro simples de execução para acompanhar se rodou</li>
+              <li>Vídeo rodando com dados reais antes da parcela final</li>
+            </ul>
+
+            <p class="scope-label">O que não entra</p>
+            <ul class="scope-list is-excluded">
+              <li>Criação de telas ou sistema web completo</li>
+              <li>Múltiplas integrações paralelas no mesmo pacote</li>
+            </ul>
+
+            <div class="pkg-footer">
+              <button class="btn btn-secondary btn-full" type="button" data-select-service="automacao-rotina">
+                Solicitar Automação
+              </button>
+            </div>
+          </article>
+
+          <!-- Pacote 2 (Relatório + Toggle Combo Painel) -->
+          <article class="pkg-card is-featured" id="card-relatorio">
+            <div class="pkg-top">
+              <span class="pkg-pill">Mais pedido</span>
+            </div>
+            <h3 id="relatorio-title">Relatório Automático no WhatsApp ou E-mail</h3>
+            <p class="pkg-desc" id="relatorio-desc">
+              Receba o fechamento diário ou semanal de vendas e financeiro pronto no celular, sem montar planilha.
+            </p>
+
+            <div class="mode-toggle" role="group" aria-label="Escolher versão do pacote de relatório">
+              <button class="mode-btn is-active" type="button" data-relatorio-mode="base">
+                Só Relatório (R$ 890)
+              </button>
+              <button class="mode-btn" type="button" data-relatorio-mode="combo">
+                Combo + Painel (R$ 1.390)
+              </button>
+            </div>
+
+            <div class="pkg-price-row">
+              <span class="pkg-price" id="relatorio-price">R$ 890</span>
+              <span class="pkg-deadline" id="relatorio-deadline">3 dias úteis</span>
+            </div>
+
+            <p class="scope-label">O que entra</p>
+            <ul class="scope-list is-included" id="relatorio-included">
+              <li>Extração automática de 1 fonte (Sheets, ERP, CRM ou banco)</li>
+              <li>Disparo diário ou semanal pronto no WhatsApp ou e-mail</li>
+              <li>Até 6 indicadores principais de negócio</li>
+              <li>Vídeo demonstrando o disparo real antes da parcela final</li>
+            </ul>
+
+            <p class="scope-label">O que não entra</p>
+            <ul class="scope-list is-excluded">
+              <li>Limpeza pesada de base bagunçada (+R$ 490 se necessário)</li>
+              <li>Custos de API oficial do WhatsApp ou ferramentas pagas</li>
+            </ul>
+
+            <div class="pkg-footer">
+              <button
+                class="btn btn-primary btn-full"
+                type="button"
+                id="relatorio-cta"
+                data-select-service="relatorio-automatico"
+              >
+                Solicitar Relatório
+              </button>
+            </div>
+          </article>
+
+          <!-- Pacote 3 -->
+          <article class="pkg-card">
+            <div class="pkg-top">
+              <span class="pkg-pill">Atendimento &amp; IA</span>
+            </div>
+            <h3>Fluxo ou Correção de Agente IA</h3>
+            <p class="pkg-desc">
+              Seu atendimento ou extração com IA respondendo certo, sem inventar preço ou informação errada.
+            </p>
+            <div class="pkg-price-row">
+              <span class="pkg-price">R$ 1.890</span>
+              <span class="pkg-deadline">5 dias úteis</span>
+            </div>
+
+            <p class="scope-label">O que entra</p>
+            <ul class="scope-list is-included">
+              <li>1 fluxo novo ou correção de bot/agente existente</li>
+              <li>Base de conhecimento com até 20 documentos</li>
+              <li>Bateria de testes em casos reais antes da entrega</li>
+              <li>Vídeo do agente respondendo certo antes da parcela final</li>
+            </ul>
+
+            <p class="scope-label">O que não entra</p>
+            <ul class="scope-list is-excluded">
+              <li>Produto SaaS completo ou múltiplos agentes paralelos</li>
+              <li>Consumo mensal de tokens/APIs do cliente</li>
+            </ul>
+
+            <div class="pkg-footer">
+              <button class="btn btn-secondary btn-full" type="button" data-select-service="agente-ia-fluxo">
+                Solicitar Agente IA
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <div class="section-header">
+          <h2>Como funciona sem perder tempo em call</h2>
+          <p>Processo enxuto para você continuar tocando sua operação enquanto eu entrego o fluxo pronto.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">PASSO 01</div>
+            <h3>Briefing de 2 minutos</h3>
+            <p>Você escolhe o pacote e conta quais ferramentas usa hoje. Eu confirmo ainda no mesmo dia se entra no preço fixo.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">PASSO 02</div>
+            <h3>Confirmação + sinal de 30%</h3>
+            <p>Escopo fechado no WhatsApp ou e-mail. Você paga 30% de entrada via Pix ou cartão e envia os acessos necessários.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">PASSO 03</div>
+            <h3>Vídeo rodando + entrega</h3>
+            <p>Gravo um vídeo da automação funcionando com seus dados reais. Só depois você quita os 70% e recebe o acesso final.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="briefing">
+      <div class="container">
+        <div class="briefing-wrap">
+          <div class="briefing-aside">
+            <h2>Solicitar entrega fechada</h2>
+            <p>
+              Preencha os 4 campos ao lado. Eu reviso o escopo e respondo direto no seu WhatsApp ou e-mail com a confirmação do prazo.
+            </p>
+            <div class="guarantee-box">
+              <strong>Trava de segurança 30/70</strong>
+              Você só paga os 70% restantes depois de assistir ao vídeo da automação ou relatório funcionando na prática.
+            </div>
+            <p class="preview-badge" id="mode-indicator"></p>
+          </div>
+
+          <form class="form-grid" id="briefing-form" novalidate>
+            <div class="hp-field" aria-hidden="true">
+              <label for="website">Site</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="field">
+              <label for="service_slug">Qual pacote resolve seu caso?</label>
+              <select id="service_slug" name="service_slug" required>
+                <option value="automacao-rotina">Automação de 1 Rotina (R$ 890)</option>
+                <option value="relatorio-automatico">Relatório Automático no WhatsApp/E-mail (R$ 890)</option>
+                <option value="relatorio-mais-painel">Combo: Relatório + Painel Visual (R$ 1.390)</option>
+                <option value="agente-ia-fluxo">Fluxo ou Correção de Agente IA (R$ 1.890)</option>
+                <option value="raio-x-assincrono">Raio-X Assíncrono / Diagnóstico (R$ 350)</option>
+              </select>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="cliente_nome">Seu nome</label>
+                <input
+                  type="text"
+                  id="cliente_nome"
+                  name="cliente_nome"
+                  placeholder="Ex.: Mariana Silva"
+                  required
+                  minlength="2"
+                  maxlength="120"
+                />
+              </div>
+              <div class="field">
+                <label for="cliente_contato">WhatsApp ou E-mail</label>
+                <input
+                  type="text"
+                  id="cliente_contato"
+                  name="cliente_contato"
+                  placeholder="Ex.: (11) 99999-9999"
+                  required
+                  minlength="5"
+                  maxlength="120"
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="ferramentas_atuais">Quais ferramentas você já usa hoje? (opcional)</label>
+              <input
+                type="text"
+                id="ferramentas_atuais"
+                name="ferramentas_atuais"
+                placeholder="Ex.: Google Sheets, RD Station, WhatsApp, Bling, Postgres..."
+                maxlength="300"
+              />
+            </div>
+
+            <div class="field">
+              <label for="descricao">O que precisa sair do manual hoje?</label>
+              <textarea
+                id="descricao"
+                name="descricao"
+                placeholder="Ex.: Toda segunda preciso cruzar duas planilhas e mandar o resumo de vendas no WhatsApp da diretoria."
+                required
+                minlength="15"
+                maxlength="2000"
+              ></textarea>
+            </div>
+
+            <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
+
+            <button class="btn btn-primary btn-full" type="submit" id="submit-btn">
+              Enviar briefing para análise
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="duvidas">
+      <div class="container">
+        <div class="section-header">
+          <h2>Dúvidas rápidas</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Precisamos fazer reunião por vídeo antes de começar?</summary>
+            <p>Não. Todo o alinhamento é feito por mensagem no WhatsApp ou e-mail para ganhar velocidade e manter o preço fechado. Se algo for complexo demais para pacote fechado, eu aviso antes de você pagar qualquer valor.</p>
+          </details>
+          <details class="faq-item">
+            <summary>E se minha planilha ou base de dados estiver muito bagunçada?</summary>
+            <p>Se os dados exigirem limpeza e padronização pesada antes de gerar o relatório ou painel, eu aviso na análise do briefing. Nesses casos, entra uma taxa fixa única de higienização de R$ 490, combinada antes de iniciar.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Como funciona a garantia dos 30% + 70%?</summary>
+            <p>Você paga 30% para reservar a entrega. Quando o fluxo estiver pronto, gravo um vídeo mostrando tudo funcionando com seus dados reais. Só após aprovar o vídeo você quita os 70% finais e recebe o código e os acessos.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Os custos de APIs de IA ou WhatsApp estão inclusos?</summary>
+            <p>Não. As contas de API (como OpenAI, Gemini ou provedor de WhatsApp) ficam no seu nome e cartão para você ter controle total após a entrega.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Rafael Barreto · Automações, Relatórios e Agentes de IA</span>
+      <span>Atendimento 100% assíncrono · Brasil</span>
+    </div>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
