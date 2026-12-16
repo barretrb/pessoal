@@ -1,8 +1,10 @@
-# Radar de Freelas — Workana (Gmail → Groq → Telegram → Antigravity)
+# Radar de Freelas — Workana & 99Freelas (Gmail → Groq → Telegram → Antigravity)
 
 Automação em Google Apps Script + ponte local (`sync_queue.py`) que:
-1. Monitora e-mails do Workana no Gmail a cada 10 minutos (`Freelas-Radar`).
-2. Prioriza **`🚨 RETORNO DE CLIENTE`** (mensagens, convites, aceites, escrow) e coloca direto na fila do PC.
+1. Monitora e-mails do **Workana** e do **99Freelas** no Gmail a cada 10 minutos (`Freelas-Radar`).
+   * Filtro recomendado no Gmail para rotear as duas plataformas automaticamente para a label `Freelas-Radar`:
+     `from:(*@workana.com OR *@99freelas.com.br)`
+2. Identifica a origem (`Workana` ou `99Freelas`), prioriza **`🚨 RETORNO DE CLIENTE`** (mensagens, convites, aceites, escrow) e coloca direto na fila do PC.
 3. Filtra novas vagas (apenas **Português ou Inglês**, 100% assíncronas, `>= R$ 250`) e envia no Telegram com botão **`🖥️ Preparar no PC`** (usando URL inline, sem afetar o webhook do FinControl).
 4. Permite que a **Ronda Autônoma do Antigravity** puxe a fila via `sync_queue.py pull`, audite no Red Team e deixe tudo pré-preenchido no navegador.
 

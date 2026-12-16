@@ -49,6 +49,7 @@ function processarRadarFreelas() {
     const mensagens = thread.getMessages();
     const ultimaMensagem = mensagens[mensagens.length - 1];
     const assunto = ultimaMensagem.getSubject() || '';
+    const remetente = ultimaMensagem.getFrom() || '';
     const conteudo = extrairTextoComLinks_(ultimaMensagem).substring(0, CONFIG.MAX_CHARS_EMAIL);
 
     if (!conteudo.trim()) {
@@ -57,7 +58,8 @@ function processarRadarFreelas() {
       return;
     }
 
-    const analise = analisarEmailWorkanaComGroq_(assunto, conteudo, secrets.groqKey);
+    const origem = detectarOrigem_(remetente, assunto, conteudo);
+    const analise = analisarEmailFreelaComGroq_(assunto, conteudo, origem, secrets.groqKey);
 
     // Se a API falhar, mantém na fila para tentar novamente no próximo ciclo
     if (!analise) {
@@ -73,6 +75,7 @@ function processarRadarFreelas() {
       if (!cache.get(chaveDedup)) {
         const item = salvarItemFila_({
           id: chaveDedup.substring(0, 12),
+          origem: origem.key,
           tipo: 'interacao_cliente',
           titulo: info.projeto || assunto,
           link: info.link || '',
@@ -80,7 +83,7 @@ function processarRadarFreelas() {
           proposta: info.sugestao_resposta || '',
           status: 'fila_pc'
         });
-        const msg = formatarMensagemInteracao_(info);
+        const msg = formatarMensagemInteracao_(info, origem);
         const enviou = enviarTelegram_(msg, secrets.tgToken, secrets.chatId, montarBotaoFila_(item, secrets));
         if (enviou) {
           cache.put(chaveDedup, '1', 21600);
@@ -95,6 +98,7 @@ function processarRadarFreelas() {
 
         const item = salvarItemFila_({
           id: chaveDedup.substring(0, 12),
+          origem: origem.key,
           tipo: 'vaga',
           titulo: vaga.titulo || 'Vaga sem título',
           link: vaga.link || '',
@@ -104,7 +108,7 @@ function processarRadarFreelas() {
           status: 'aguardando_clique'
         });
 
-        const msg = formatarMensagemTelegram_(vaga);
+        const msg = formatarMensagemTelegram_(vaga, origem);
         const enviou = enviarTelegram_(msg, secrets.tgToken, secrets.chatId, montarBotaoFila_(item, secrets));
         if (enviou) {
           cache.put(chaveDedup, '1', 21600);
@@ -318,11 +322,28 @@ function extrairTextoComLinks_(mensagem) {
     .trim();
 }
 
+function detectarOrigem_(remetente, assunto, conteudo) {
+  const texto = `${remetente || ''} ${assunto || ''} ${conteudo || ''}`.toLowerCase();
+  if (texto.includes('99freelas')) {
+    return { key: '99freelas', label: '99Freelas' };
+  }
+  if (texto.includes('workana')) {
+    return { key: 'workana', label: 'Workana' };
+  }
+  return { key: 'outro', label: 'Freela' };
+}
+
 function analisarEmailWorkanaComGroq_(assunto, corpo, apiKey) {
-  const systemPrompt = `Você é um Engenheiro de Triagem de Demandas Freelancer (foco Workana).
+  return analisarEmailFreelaComGroq_(assunto, corpo, { key: 'workana', label: 'Workana' }, apiKey);
+}
+
+function analisarEmailFreelaComGroq_(assunto, corpo, origem, apiKey) {
+  const nomeOrigem = (origem && origem.label) ? origem.label : 'Workana / 99Freelas';
+  const systemPrompt = `Você é um Engenheiro de Triagem de Demandas Freelancer (plataformas Workana e 99Freelas).
+Este e-mail veio da plataforma: ${nomeOrigem}.
 Analise o e-mail abaixo e classifique em UMA destas categorias:
 
-1. "interacao_cliente": SEMPRE priorize esta categoria quando o e-mail for uma resposta/mensagem de cliente sobre proposta enviada, convite direto para projeto, proposta aceita, pedido de alteração ou depósito de garantia (escrow) no Workana. NUNCA descarte por idioma ou orçamento.
+1. "interacao_cliente": SEMPRE priorize esta categoria quando o e-mail for uma resposta/mensagem de cliente sobre proposta enviada, convite direto para projeto, proposta aceita, pedido de alteração ou depósito de garantia/pagamento (escrow) no Workana ou no 99Freelas. NUNCA descarte por idioma ou orçamento.
 2. "vagas": Quando o e-mail contiver UMA ou VÁRIAS oportunidades de novos projetos.
    CRITÉRIOS DE APROVAÇÃO para "vagas" (apenas vagas que atendam a TODOS):
    - Idioma da vaga: estritamente Português ou Inglês.
@@ -343,7 +364,7 @@ RETORNE ESTRITAMENTE UM JSON VÁLIDO neste formato:
     "projeto": "Nome do projeto",
     "link": "URL direta do chat/projeto se houver, senão ''",
     "resumo": "O que o cliente escreveu ou pediu em até 2 linhas",
-    "sugestao_resposta": "Resposta curta e direta em prosa sem travessões para o chat do Workana"
+    "sugestao_resposta": "Resposta curta e direta em prosa sem travessões para o chat da plataforma"
   },
   "vagas": [
     {
@@ -389,9 +410,10 @@ RETORNE ESTRITAMENTE UM JSON VÁLIDO neste formato:
   }
 }
 
-function formatarMensagemInteracao_(info) {
+function formatarMensagemInteracao_(info, origem) {
+  const nomeOrigem = (origem && origem.label) ? origem.label.toUpperCase() : 'PLATAFORMA';
   const texto = [
-    `🚨 *RETORNO DE CLIENTE NO WORKANA*`,
+    `🚨 *RETORNO DE CLIENTE (${nomeOrigem})*`,
     `📌 *Projeto:* ${info.projeto || 'Sem título'}`,
     info.tipo ? `🏷️ Tipo: ${info.tipo}` : null,
     info.link ? `🔗 ${info.link}` : null,
@@ -407,9 +429,10 @@ function formatarMensagemInteracao_(info) {
   return texto.substring(0, 4000);
 }
 
-function formatarMensagemTelegram_(vaga) {
+function formatarMensagemTelegram_(vaga, origem) {
+  const tagOrigem = (origem && origem.label) ? `[${origem.label}] ` : '';
   const texto = [
-    `🎯 *${vaga.titulo || 'Vaga sem título'}*`,
+    `🎯 *${tagOrigem}${vaga.titulo || 'Vaga sem título'}*`,
     `📊 Score: ${vaga.score ?? '-'}/10`,
     vaga.link ? `🔗 ${vaga.link}` : null,
     ``,
