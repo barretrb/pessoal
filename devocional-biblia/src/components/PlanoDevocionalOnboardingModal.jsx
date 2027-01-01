@@ -4,7 +4,7 @@ import { BookOpen, Calendar, CheckCircle2, BookMarked, Sparkles, Compass, X } fr
 export default function PlanoDevocionalOnboardingModal({
   isOpen,
   profileName,
-  todayDayId = 306,
+  todayDayId = 1,
   todayDateFormatted = 'hoje',
   onAcceptPlan,
   onDeclinePlan

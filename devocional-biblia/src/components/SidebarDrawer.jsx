@@ -14,7 +14,8 @@ import {
   Bookmark,
   Calendar,
   PanelLeftClose,
-  Smartphone
+  Smartphone,
+  Trophy
 } from 'lucide-react';
 import { telemetryService } from '../services/telemetryService';
 
@@ -26,6 +27,7 @@ export default function SidebarDrawer({
   onOpenReaderToday,
   onScrollToCalendar,
   activeProfile,
+  completedYears = [],
   activeBookName = '1 Coríntios',
   activeBooksLabel,
   favoritesCount = 0,
@@ -34,6 +36,7 @@ export default function SidebarDrawer({
   onOpenMaps,
   onOpenBibleNav,
   onOpenStudyInfo,
+  onOpenAchievements,
   onOpenMetrics,
   onOpenCustomize,
   onOpenFavorites,
@@ -201,6 +204,23 @@ export default function SidebarDrawer({
                 </span>
               )}
             </button>
+
+            {onOpenAchievements && (
+              <button
+                onClick={() => handleAction(onOpenAchievements)}
+                className={navItemClass(false)}
+              >
+                <span className="flex items-center space-x-2.5">
+                  <Trophy className={`w-4 h-4 ${completedYears.length > 0 ? 'text-amber-500' : ''}`} />
+                  <span>Selos Anuais</span>
+                </span>
+                {completedYears.length > 0 && (
+                  <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-md bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300">
+                    {completedYears.map(b => b.year).join(', ')}
+                  </span>
+                )}
+              </button>
+            )}
 
             <button
               onClick={() => handleAction(onOpenCustomize)}

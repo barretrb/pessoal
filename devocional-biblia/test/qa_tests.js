@@ -41,40 +41,32 @@ const { bibleCommentaryService } = await import('../src/services/bibleCommentary
 const { crossReferenceService } = await import('../src/services/crossReferenceService.js');
 const { bibleArcEngine } = await import('../src/services/bibleArcEngine.js');
 const { parseReading, sanitizeBookData, normalizeBookId } = await import('../src/services/bibleService.js');
-const { getPendingDays } = await import('../src/services/dateUtils.js');
+const { getPendingDays, getTodayDay, projectDaysForYear } = await import('../src/services/dateUtils.js');
 
-test('QA Test 1: Restauração Integral do Histórico de Dias Concluídos do Rafael', () => {
+test('QA Test 1: Restauração de Ciclo Anual do Rafael (2026 Concluído + Novo Ano 2027 Zerado)', () => {
   localStorage.clear();
 
-  // Testar leitura de progresso para o Rafael ('default')
-  const rafaelDays = storage.getProgress(defaultDays, 'default');
-  
-  // Deve ter exatamente 365 dias
-  assert.equal(rafaelDays.length, 365, 'O plano deve ter 365 dias');
+  // 1. Ciclo atual (2027): deve iniciar limpo com 365 dias projetados para 2027
+  const rafaelDays2027 = storage.getProgress(defaultDays, 'default', 2027);
+  assert.equal(rafaelDays2027.length, 365, 'O plano deve ter 365 dias');
+  assert.equal(rafaelDays2027.filter(d => d.completed).length, 0, 'Novo ciclo 2027 deve começar em 0/365 dias');
+  assert.equal(rafaelDays2027[0].date, '2027-01-01', 'Dia 1 deve ser projetado para 2027-01-01');
+  assert.equal(rafaelDays2027[0].dayOfWeek, 'sexta', '01/01/2027 deve ser sexta-feira');
 
-  // Rafael confirmou: "eu estou com o plano em dia, eu só não fiz a leitura de hoje"
-  // Hoje é Dia 306 (02/11/2026). Dias 1 até 305 devem estar CONCLUÍDOS (completed: true)
-  const completedCount = rafaelDays.filter(d => d.completed).length;
-  assert.ok(completedCount >= 305, `Rafael deve ter 305 dias concluídos. Encontrado: ${completedCount}`);
+  // 2. Selo de Leitura Anual Concluída de 2026 deve estar salvo para o Rafael
+  const badges = storage.getCompletedYears('default');
+  assert.ok(badges.some(b => b.year === 2026), 'Rafael deve possuir o selo de leitura anual concluída de 2026');
 
-  // Dia 306 (hoje) deve estar pendente (completed: false)
-  const day306 = rafaelDays.find(d => d.id === 306);
-  assert.equal(day306.completed, false, 'Dia 306 (hoje) deve ser pendente');
+  // 3. Compatibilidade histórica com o ciclo legado 2026 preservada
+  const rafaelDays2026 = storage.getProgress(defaultDays, 'default', 2026);
+  const completed2026 = rafaelDays2026.filter(d => d.completed).length;
+  assert.ok(completed2026 >= 305, `Histórico legado 2026 deve preservar dias concluídos. Encontrado: ${completed2026}`);
 
-  // Dias 300, 301, 302, 303, 304 e 305 devem estar concluídos
-  for (let i = 300; i <= 305; i++) {
-    assert.equal(rafaelDays.find(d => d.id === i).completed, true, `Dia ${i} deve estar concluído`);
-  }
+  // 4. Sem pendências acumuladas no Dia 1 de 2027
+  const pendingDays = getPendingDays(rafaelDays2027, 1, {}, 1);
+  assert.equal(pendingDays.length, 0, 'Rafael não deve ter atrasos no Dia 1 do novo ano');
 
-  // Dia 1 deve estar concluído
-  const day1 = rafaelDays.find(d => d.id === 1);
-  assert.equal(day1.completed, true, 'Dia 1 deve estar concluído');
-
-  // Nenhuma pendência anterior acumulada para o Rafael (plano em dia!)
-  const pendingDays = getPendingDays(rafaelDays, 306, {}, 1);
-  assert.equal(pendingDays.length, 0, 'Rafael não deve ter nenhum dia anterior pendente (está em dia)');
-
-  console.log(`✓ QA Test 1 Aprovado: Histórico restaurado com ${completedCount}/365 dias concluídos (em dia até ontem).`);
+  console.log(`✓ QA Test 1 Aprovado: Ciclo 2027 limpo (0/365), selo 2026 ativo e histórico 2026 preservado.`);
 });
 
 test('QA Test 2: Segurança & Gerenciamento de Contas (Rafael Admin com Proteção por PIN)', () => {
@@ -534,19 +526,21 @@ test('QA Test 12: Carregamento do Livro do Dia (João 1) e Separação Exegétic
 });
 
 test('QA Test 13: Sincronização em Nuvem do Dia 306 e 307 (Multi-Aparelho Celular e Laptop)', async () => {
-  // 1. Simular estado de um laptop que só tinha até o dia 305 concluído
+  // 1. Simular estado de um laptop limpo no ano atual (2027)
   localStorage.clear();
-  const laptopInitialDays = storage.getProgress(defaultDays, 'default');
+  const laptopInitialDays = storage.getProgress(defaultDays, 'default', 2027);
   assert.equal(laptopInitialDays.find(d => d.id === 306).completed, false);
   assert.equal(laptopInitialDays.find(d => d.id === 307).completed, false);
 
-  // 2. Simular payload da nuvem vindo com dia 306 e 307 concluídos no celular
+  // 2. Simular payload da nuvem do mesmo ano (2027) vindo com dia 306 e 307 concluídos no celular
   const cloudPayloadFromPhone = {
-    version: 3,
+    version: 5,
+    planYear: 2027,
     familyCode: 'DEVOCIONAL-SYNC-RAFAEL',
     lastCompletedDay: 307,
     pendingDays: [],
     completedChapters: ['João 13', 'João 14', 'João 15', 'João 16', 'João 17', 'João 18'],
+    completedYearsByProfile: { default: [{ y: 2026, at: '2026-12-31' }] },
     updatedAt: new Date().toISOString(),
     profiles: DEFAULT_PROFILES,
     activeProfileId: 'default'
@@ -557,7 +551,7 @@ test('QA Test 13: Sincronização em Nuvem do Dia 306 e 307 (Multi-Aparelho Celu
   assert.equal(applied, true, 'O payload da nuvem deve ser aplicado com sucesso');
 
   // 4. Verificar que no laptop os dias 306 e 307 agora estão 100% concluídos!
-  const laptopUpdatedDays = storage.getProgress(defaultDays, 'default');
+  const laptopUpdatedDays = storage.getProgress(defaultDays, 'default', 2027);
   assert.equal(laptopUpdatedDays.find(d => d.id === 306).completed, true, 'Dia 306 deve estar concluído no laptop após sync');
   assert.equal(laptopUpdatedDays.find(d => d.id === 307).completed, true, 'Dia 307 deve estar concluído no laptop após sync');
 
@@ -958,4 +952,85 @@ test('QA Test 23: Integridade dos Subtítulos e Numeração de Versículos em To
   }
 
   console.log('✓ QA Test 23 Aprovado: Subtítulos e numeração de versículos validados em todos os 66 livros.');
+});
+
+test('QA Test 24: Selos de Leitura Anual Concluída, Virada Automática de Ano, Reset Manual e Proteção Cloud Sync', () => {
+  localStorage.clear();
+
+  // 1. Virada automática de 2026 -> 2027 para o Rafael
+  const rollover2027 = storage.ensureYearRollover(defaultDays, 'default', new Date(2027, 0, 1, 8, 0, 0));
+  assert.equal(rollover2027.rolledOver, true, 'Deve detectar virada de 2026 para 2027');
+  assert.equal(rollover2027.fromYear, 2026);
+  assert.equal(rollover2027.toYear, 2027);
+  assert.equal(rollover2027.awardedYear, 2026, 'Deve conceder automaticamente o selo de 2026');
+
+  const badgesAfter2027 = storage.getCompletedYears('default');
+  assert.deepEqual(badgesAfter2027.map(b => b.year), [2026], 'Rafael deve possuir selo de 2026');
+
+  // Progresso de 2027 começa zerado e com datas/dias da semana corretos de 2027
+  const days2027 = storage.getProgress(defaultDays, 'default', 2027);
+  assert.equal(days2027.filter(d => d.completed).length, 0, 'Ciclo 2027 inicia em 0/365');
+  assert.equal(days2027[0].date, '2027-01-01');
+  assert.equal(days2027[0].dayOfWeek, 'sexta');
+
+  // 2. Proteção Cloud Sync: payload legado de 2026 (365 dias) NÃO pode sobrescrever o ciclo limpo de 2027!
+  const stale2026CloudPayload = {
+    version: 4,
+    familyCode: 'DEVOCIONAL-SYNC-RAFAEL',
+    lastCompletedDay: 365,
+    pendingDays: [],
+    completedChapters: ['Apocalipse 20', 'Apocalipse 21', 'Apocalipse 22'],
+    updatedAt: '2026-12-31T23:59:59.000Z',
+    profiles: DEFAULT_PROFILES,
+    favoritesByProfile: { default: [{ key: 'Salmos 1:1', text: 'Como é feliz...' }] },
+    highlightsByProfile: { default: { 'Salmos 1:1': { color: 'yellow' } } }
+  };
+  const appliedStale = cloudDbService.applyCloudPayload(stale2026CloudPayload);
+  assert.equal(appliedStale, true);
+  assert.equal(storage.getProgress(defaultDays, 'default', 2027).filter(d => d.completed).length, 0, 'Payload antigo de 2026 não pode sujar o progresso de 2027');
+  assert.equal(storage.getFavorites('default').length, 1, 'Favoritos de 2026 devem ser preservados na virada');
+  assert.ok(storage.getHighlights('default')['Salmos 1:1'], 'Destaques de 2026 devem ser preservados na virada');
+
+  // 3. Concluir todos os 365 dias de 2027 e simular virada automática para 2028 (ano bissexto!)
+  for (let d = 1; d <= 365; d++) {
+    storage.saveDayProgress(d, true, 'default', 2027);
+  }
+  const rollover2028 = storage.ensureYearRollover(defaultDays, 'default', new Date(2028, 0, 1, 0, 5, 0));
+  assert.equal(rollover2028.rolledOver, true, 'Deve virar automaticamente de 2027 para 2028');
+  assert.equal(rollover2028.awardedYear, 2027, 'Deve conceder automaticamente o selo de 2027');
+  assert.deepEqual(storage.getCompletedYears('default').map(b => b.year), [2026, 2027], 'Deve acumular selos de 2026 e 2027');
+  assert.equal(storage.getProgress(defaultDays, 'default', 2028).filter(d => d.completed).length, 0, 'Ciclo 2028 inicia zerado');
+
+  // Testar ano bissexto (29/02/2028 -> mapeia seguramente para 28/02 sem quebrar)
+  const days2028 = projectDaysForYear(defaultDays, 2028);
+  const leapDay = getTodayDay(days2028, new Date(2028, 1, 29, 10, 0, 0));
+  assert.equal(leapDay.date, '2028-02-28', '29/02 em ano bissexto deve alinhar com 28/02');
+
+  // 4. Reset manual no meio do ciclo atual preserva selos, favoritos e destaques
+  storage.saveDayProgress(1, true, 'default', 2028);
+  storage.saveChapterProgress('Gênesis 1', true, 'default', 2028);
+  assert.equal(storage.getProgress(defaultDays, 'default', 2028).filter(d => d.completed).length, 1);
+
+  const resetInfo = storage.resetAnnualPlanProgress('default', 2028);
+  assert.ok(resetInfo.resetAt, 'Reset manual deve registrar timestamp resetAt');
+  assert.equal(storage.getProgress(defaultDays, 'default', 2028).filter(d => d.completed).length, 0, 'Dias de 2028 devem voltar para 0');
+  assert.equal(Object.keys(storage.getChapterProgress('default', 2028)).length, 0, 'Capítulos de 2028 devem ser limpos');
+  assert.deepEqual(storage.getCompletedYears('default').map(b => b.year), [2026, 2027], 'Reset manual NÃO apaga selos de anos concluídos');
+  assert.equal(storage.getFavorites('default').length, 1, 'Reset manual NÃO apaga favoritos');
+  assert.ok(storage.getHighlights('default')['Salmos 1:1'], 'Reset manual NÃO apaga destaques');
+
+  // Cloud payload anterior ao resetAt NÃO pode ressuscitar o Dia 1
+  const olderSameYearCloud = {
+    version: 5,
+    planYear: 2028,
+    lastCompletedDay: 1,
+    pendingDays: [],
+    completedChapters: ['Gênesis 1'],
+    updatedAt: '2028-01-01T00:00:00.000Z',
+    profiles: DEFAULT_PROFILES
+  };
+  cloudDbService.applyCloudPayload(olderSameYearCloud);
+  assert.equal(storage.getProgress(defaultDays, 'default', 2028).filter(d => d.completed).length, 0, 'Estado remoto anterior ao resetAt não pode desfazer o reset manual');
+
+  console.log('✓ QA Test 24 Aprovado: Selos anuais, virada automática 2026->2027->2028, reset manual e proteção Cloud Sync 100% validados.');
 });

@@ -12,7 +12,10 @@ import {
   BookMarked,
   Compass,
   GitCommit,
-  SlidersHorizontal
+  SlidersHorizontal,
+  Trophy,
+  Award,
+  X
 } from 'lucide-react';
 import { getMediaForDay, getDistinctBooksFromReadings } from '../data/dailyMedia';
 import { parseReading } from '../services/bibleService';
@@ -98,10 +101,16 @@ export default function Dashboard({
   dashboardLayout,
   onOpenMaps,
   onOpenCustomize,
-  onOptInPlan
+  onOptInPlan,
+  activePlanYear = new Date().getFullYear(),
+  completedYears = [],
+  showRolloverBanner = false,
+  rolledOverFromYear = null,
+  onDismissRolloverBanner,
+  onOpenAchievements
 }) {
   const currentDayData = days.find(d => d.id === currentDayId);
-  const currentMonthStr = currentDayData?.date ? currentDayData.date.split('-')[1] : '11';
+  const currentMonthStr = currentDayData?.date ? currentDayData.date.split('-')[1] : '01';
 
   const [filter, setFilter] = useState('pending'); // all, pending, completed
   const [selectedMonth, setSelectedMonth] = useState(currentMonthStr);
@@ -110,6 +119,10 @@ export default function Dashboard({
   const [selectedChannelId, setSelectedChannelId] = useState('bibleproject');
   const [resolvedVideo, setResolvedVideo] = useState(null);
   const [isResolvingVideo, setIsResolvingVideo] = useState(false);
+
+  useEffect(() => {
+    setSelectedMonth(currentMonthStr);
+  }, [currentMonthStr]);
 
   useEffect(() => {
     setShowVideoPlayer(false);
@@ -126,12 +139,12 @@ export default function Dashboard({
   const currentReadings = useMemo(
     () => (currentDayData?.readings && currentDayData.readings.length > 0
       ? currentDayData.readings
-      : ['1 Coríntios 14', '1 Coríntios 15', '1 Coríntios 16']),
+      : ['Gênesis 1', 'Gênesis 2', 'Salmos 1']),
     [currentDayData]
   );
 
-  const firstParsed = parseReading(currentReadings[0] || '1 Coríntios 14');
-  const activeBookName = firstParsed.book || '1 Coríntios';
+  const firstParsed = parseReading(currentReadings[0] || 'Gênesis 1');
+  const activeBookName = firstParsed.book || 'Gênesis';
   const activeChapterNum = firstParsed.chapter || '1';
 
   const dayBooks = useMemo(
@@ -244,26 +257,67 @@ export default function Dashboard({
   const ringCircumference = 2 * Math.PI * ringRadius;
   const ringOffset = ringCircumference - (progressPercent / 100) * ringCircumference;
 
+  const completedYearsSorted = useMemo(
+    () => [...(completedYears || [])].sort((a, b) => b.year - a.year),
+    [completedYears]
+  );
+  const rolloverCompletedPrevious = Boolean(
+    rolledOverFromYear && completedYearsSorted.some(b => b.year === rolledOverFromYear)
+  );
+
   return (
     <div className="w-full max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-6 overflow-x-clip">
 
-      {/* 1. HEADER COMPACTO: SAUDAÇÃO HUMANA + ANEL DE PROGRESSO ANUAL */}
+      {/* 1. HEADER COMPACTO: SAUDAÇÃO HUMANA + SELOS ANUAIS + ANEL DE PROGRESSO ANUAL */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
             {currentDayData?.dayOfWeek
               ? `${currentDayData.dayOfWeek.charAt(0).toUpperCase()}${currentDayData.dayOfWeek.slice(1)}, `
               : ''}
-            {formatDateBR(currentDayData?.date, true)} • Dia {currentDayId} de 365
+            {formatDateBR(currentDayData?.date, true, true)} • Dia {currentDayId} de 365
           </p>
           <h1 className="text-2xl sm:text-[26px] font-bold text-zinc-950 dark:text-zinc-50 tracking-tight mt-0.5">
             {getGreeting()}, {activeProfile?.name || 'Leitor'}
           </h1>
         </div>
 
-        <div className="flex items-center gap-2.5 self-start sm:self-auto">
+        <div className="flex items-center flex-wrap gap-2.5 self-start sm:self-auto">
+          {completedYearsSorted.length > 0 && (
+            <button
+              type="button"
+              onClick={() => onOpenAchievements && onOpenAchievements()}
+              className="flex items-center space-x-2.5 px-3.5 py-2 rounded-2xl bg-gradient-to-br from-amber-50/95 to-amber-100/60 dark:from-amber-500/15 dark:to-amber-500/5 sepia:from-[#F6E8CC] sepia:to-[#EFE0BE] border border-amber-300/80 dark:border-amber-500/35 sepia:border-[#D9BA82] hover:border-amber-400 dark:hover:border-amber-400/60 transition-all cursor-pointer shadow-2xs group"
+              title="Ver selos de leitura anual concluída e gerenciar ciclo"
+            >
+              <div className="w-8 h-8 rounded-xl bg-amber-500/15 dark:bg-amber-500/20 text-amber-600 dark:text-amber-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <Trophy className="w-4 h-4" />
+              </div>
+              <div className="text-left pr-0.5">
+                <div className="text-[11px] font-bold text-amber-950 dark:text-amber-200 sepia:text-[#3D2B1F] leading-tight">
+                  Leitura Anual Concluída
+                </div>
+                <div className="flex items-center gap-1 mt-0.5 flex-wrap">
+                  {completedYearsSorted.map(b => (
+                    <span
+                      key={b.year}
+                      className="inline-flex items-center px-1.5 py-0.2 rounded-md bg-amber-500/20 dark:bg-amber-400/20 text-amber-900 dark:text-amber-200 text-[10px] font-extrabold tracking-tight"
+                    >
+                      {b.year}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </button>
+          )}
+
           {isPlanActive && (
-            <div className="flex items-center space-x-3 px-3.5 py-2 rounded-2xl bg-white dark:bg-[#141417] sepia:bg-[#FAF6F0] border border-zinc-200/80 dark:border-zinc-800 sepia:border-[#E6DBC8] shadow-2xs">
+            <button
+              type="button"
+              onClick={() => onOpenAchievements && onOpenAchievements()}
+              className="flex items-center space-x-3 px-3.5 py-2 rounded-2xl bg-white dark:bg-[#141417] sepia:bg-[#FAF6F0] border border-zinc-200/80 dark:border-zinc-800 sepia:border-[#E6DBC8] hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors shadow-2xs cursor-pointer text-left"
+              title={`Gerenciar ciclo do Plano Anual ${activePlanYear}`}
+            >
               <div className="relative w-10 h-10 flex items-center justify-center shrink-0">
                 <svg className="w-10 h-10 -rotate-90" viewBox="0 0 44 44">
                   <circle
@@ -294,13 +348,13 @@ export default function Dashboard({
               </div>
               <div className="pr-1">
                 <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 leading-tight">
-                  Plano Anual
+                  Plano Anual {activePlanYear}
                 </div>
                 <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
                   {totalCompleted} de 365 dias lidos
                 </div>
               </div>
-            </div>
+            </button>
           )}
 
           <button
@@ -315,6 +369,51 @@ export default function Dashboard({
           </button>
         </div>
       </div>
+
+      {/* BANNER CELEBRATIVO DE VIRADA DE ANO / NOVO CICLO */}
+      {isPlanActive && showRolloverBanner && totalCompleted === 0 && (
+        <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-50/90 via-emerald-50/60 to-white dark:from-amber-500/12 dark:via-emerald-500/10 dark:to-[#141417] sepia:from-[#F6E8CC] sepia:via-[#EFE7D5] sepia:to-[#FAF6F0] border border-amber-300/80 dark:border-amber-500/35 sepia:border-[#D9BA82] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+          <div className="flex items-start space-x-3">
+            <div className="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
+              <Award className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="text-xs sm:text-sm font-bold text-zinc-950 dark:text-zinc-50 sepia:text-[#2C221E]">
+                {rolloverCompletedPrevious
+                  ? `Parabéns pela leitura anual de ${rolledOverFromYear}! Novo ciclo ${activePlanYear} iniciado`
+                  : `Feliz Ano Novo! Plano Anual ${activePlanYear} iniciado`}
+              </div>
+              <p className="text-xs text-zinc-600 dark:text-zinc-300 sepia:text-[#5C493E] mt-0.5 leading-relaxed">
+                {rolloverCompletedPrevious
+                  ? `Seu selo de Leitura Anual Concluída (${rolledOverFromYear}) está salvo no seu perfil e a contagem foi reiniciada automaticamente para o Dia 1 de ${activePlanYear}.`
+                  : `Sua contagem anual foi reiniciada automaticamente na virada do ano. Seus favoritos, grifos e estudos continuam preservados.`}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center space-x-2 shrink-0 self-end sm:self-center">
+            {onOpenAchievements && (
+              <button
+                type="button"
+                onClick={onOpenAchievements}
+                className="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition-colors cursor-pointer"
+              >
+                Ver selo
+              </button>
+            )}
+            {onDismissRolloverBanner && (
+              <button
+                type="button"
+                onClick={onDismissRolloverBanner}
+                className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                title="Dispensar aviso"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* MODO SEM PLANO ATIVO */}
       {!isPlanActive && (

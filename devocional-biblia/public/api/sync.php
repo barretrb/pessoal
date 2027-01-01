@@ -19,23 +19,49 @@ if (!is_dir($persistentDir)) {
 $dataFile = $persistentDir . '/vault.json';
 $sqliteFile = $persistentDir . '/devocional.sqlite';
 
-function getBaselineData() {
-    $progress = [];
-    for ($i = 1; $i <= 308; $i++) {
-        $progress[(string)$i] = ['completed' => true, 'completedAt' => '2026-11-04T23:59:59.000Z'];
+function normalizeCompletedYears($list, $isDefaultProfile = false) {
+    $byYear = [];
+    if ($isDefaultProfile) {
+        $byYear[2026] = [
+            'y' => 2026,
+            'at' => '2026-12-31'
+        ];
     }
+    if (is_array($list)) {
+        foreach ($list as $item) {
+            if (is_numeric($item)) {
+                $y = (int)$item;
+                $at = $y . '-12-31';
+            } elseif (is_array($item)) {
+                $y = (int)($item['year'] ?? ($item['y'] ?? 0));
+                $rawAt = $item['completedAt'] ?? ($item['at'] ?? ($y . '-12-31'));
+                $at = substr((string)$rawAt, 0, 10);
+            } else {
+                continue;
+            }
+            if ($y >= 2000 && $y <= 2200) {
+                $byYear[$y] = ['y' => $y, 'at' => $at];
+            }
+        }
+    }
+    ksort($byYear);
+    return array_values($byYear);
+}
+
+function getBaselineData() {
+    $currentYear = max((int)date('Y'), 2027);
     return [
-        'version' => 4,
+        'version' => 5,
+        'planYear' => $currentYear,
+        'resetAt' => null,
         'familyCode' => 'DEVOCIONAL-SYNC-RAFAEL',
-        'lastCompletedDay' => 308,
+        'lastCompletedDay' => 0,
         'pendingDays' => [],
-        'completedChapters' => [
-            'Lucas 1', 'Lucas 2', 'Lucas 3', 'Lucas 4', 'Lucas 5', 'Lucas 6', 'Lucas 7', 'Lucas 8', 'Lucas 9',
-            'Lucas 10', 'Lucas 11', 'Lucas 12', 'Lucas 13', 'Lucas 14', 'Lucas 15', 'Lucas 16', 'Lucas 17', 'Lucas 18',
-            'Lucas 19', 'Lucas 20', 'Lucas 21', 'Lucas 22', 'Lucas 23', 'Lucas 24',
-            'João 1', 'João 2', 'João 3', 'João 4', 'João 5', 'João 6', 'João 7', 'João 8', 'João 9',
-            'João 10', 'João 11', 'João 12', 'João 13', 'João 14', 'João 15', 'João 16', 'João 17', 'João 18',
-            'João 19', 'João 20', 'João 21'
+        'completedChapters' => [],
+        'completedYearsByProfile' => [
+            'default' => [
+                ['y' => 2026, 'at' => '2026-12-31']
+            ]
         ],
         'updatedAt' => date('c'),
         'profiles' => [
@@ -47,12 +73,13 @@ function getBaselineData() {
                 'pin' => '1234',
                 'requiresPin' => true,
                 'planOptIn' => true,
+                'planStartDate' => $currentYear . '-01-01',
                 'startDayId' => 1
             ]
         ],
         'activeProfileId' => 'default',
         'progressByProfile' => [
-            'default' => $progress
+            'default' => new stdClass()
         ],
         'favoritesByProfile' => ['default' => []],
         'highlightsByProfile' => ['default' => new stdClass()]
@@ -128,55 +155,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $payload = isset($incoming['data']) ? $incoming['data'] : $incoming;
             $current = loadStoredData($dataFile, $sqliteFile);
 
-            // Mesclagem Inteligente Não-Destrutiva
-            $currentLastDay = (int)($current['lastCompletedDay'] ?? 308);
-            $incomingLastDay = (int)($payload['lastCompletedDay'] ?? 0);
-            $newLastDay = max($currentLastDay, $incomingLastDay, 308);
+            $currentYear = (int)($current['planYear'] ?? 2026);
+            $incomingYear = (int)($payload['planYear'] ?? 2026);
 
-            // União de capítulos lidos
-            $chaptersSet = [];
-            foreach (($current['completedChapters'] ?? []) as $ch) { $chaptersSet[$ch] = true; }
-            foreach (($payload['completedChapters'] ?? []) as $ch) { $chaptersSet[$ch] = true; }
-            $mergedChapters = array_keys($chaptersSet);
-
-            // Mesclagem de progresso por perfil
-            $mergedProgress = $current['progressByProfile'] ?? ['default' => []];
-            if (isset($payload['progressByProfile']) && is_array($payload['progressByProfile'])) {
-                foreach ($payload['progressByProfile'] as $pId => $days) {
-                    if (!isset($mergedProgress[$pId])) $mergedProgress[$pId] = [];
-                    foreach ($days as $dId => $dData) {
-                        $isCompleted = !empty($dData['completed']);
-                        // Se completado em qualquer aparelho, prevalece como completado
-                        $mergedProgress[$pId][$dId] = [
-                            'completed' => $isCompleted || (!empty($mergedProgress[$pId][$dId]['completed'])),
-                            'completedAt' => $dData['completedAt'] ?? ($mergedProgress[$pId][$dId]['completedAt'] ?? date('c'))
-                        ];
-                    }
+            // Mesclagem de selos anuais (sempre cumulativa e preservada entre anos)
+            $mergedBadges = $current['completedYearsByProfile'] ?? [];
+            $mergedBadges['default'] = normalizeCompletedYears($mergedBadges['default'] ?? [], true);
+            if (isset($payload['completedYearsByProfile']) && is_array($payload['completedYearsByProfile'])) {
+                foreach ($payload['completedYearsByProfile'] as $pId => $list) {
+                    $existing = $mergedBadges[$pId] ?? [];
+                    $mergedBadges[$pId] = normalizeCompletedYears(array_merge($existing, is_array($list) ? $list : []), $pId === 'default');
                 }
             }
 
-            // Assegurar baseline até newLastDay para o Rafael
-            for ($d = 1; $d <= $newLastDay; $d++) {
-                $dKey = (string)$d;
-                if (!isset($mergedProgress['default'][$dKey]) || empty($mergedProgress['default'][$dKey]['completed'])) {
-                    $mergedProgress['default'][$dKey] = [
-                        'completed' => true,
-                        'completedAt' => '2026-11-04T23:59:59.000Z'
-                    ];
-                }
-            }
-
-            // Se o payload indicar pendências explícitas (ex: desmarcado intencionalmente)
-            if (isset($payload['pendingDays']) && is_array($payload['pendingDays'])) {
-                foreach ($payload['pendingDays'] as $pendingDay) {
-                    $mergedProgress['default'][(string)$pendingDay] = [
-                        'completed' => false,
-                        'completedAt' => null
-                    ];
-                }
-            }
-
-            // Mesclagem de perfis
+            // Mesclagem de perfis (sempre preservada)
             $profilesMap = [];
             foreach (($current['profiles'] ?? []) as $p) { $profilesMap[$p['id']] = $p; }
             foreach (($payload['profiles'] ?? []) as $p) {
@@ -187,7 +179,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
 
-            // Mesclagem de favoritos
+            // Mesclagem de favoritos (união por chave, independente do ano)
             $mergedFavorites = $current['favoritesByProfile'] ?? ['default' => []];
             if (isset($payload['favoritesByProfile']) && is_array($payload['favoritesByProfile'])) {
                 foreach ($payload['favoritesByProfile'] as $pId => $favs) {
@@ -204,7 +196,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
 
-            // Mesclagem de destaques (highlights)
+            // Mesclagem de destaques (highlights, independente do ano)
             $mergedHighlights = $current['highlightsByProfile'] ?? ['default' => []];
             if (isset($payload['highlightsByProfile']) && is_array($payload['highlightsByProfile'])) {
                 foreach ($payload['highlightsByProfile'] as $pId => $highs) {
@@ -213,12 +205,100 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
 
+            // Resolução de progresso anual: virada de ano ou reset manual
+            $currentResetTs = !empty($current['resetAt']) ? strtotime($current['resetAt']) : 0;
+            $incomingResetTs = !empty($payload['resetAt']) ? strtotime($payload['resetAt']) : 0;
+
+            if ($incomingYear > $currentYear) {
+                // Virada para novo ano: reinicia progresso diário e capítulos com os dados do novo ciclo
+                $finalYear = $incomingYear;
+                $finalResetAt = $payload['resetAt'] ?? null;
+                $newLastDay = max(0, (int)($payload['lastCompletedDay'] ?? 0));
+                $mergedChapters = array_values(array_unique($payload['completedChapters'] ?? []));
+                $mergedProgress = is_array($payload['progressByProfile'] ?? null) ? $payload['progressByProfile'] : ['default' => []];
+                $finalPending = is_array($payload['pendingDays'] ?? null) ? $payload['pendingDays'] : [];
+            } elseif ($incomingYear < $currentYear) {
+                // Dispositivo desatualizado em ano anterior: preserva progresso do ano mais novo no servidor
+                $finalYear = $currentYear;
+                $finalResetAt = $current['resetAt'] ?? null;
+                $newLastDay = max(0, (int)($current['lastCompletedDay'] ?? 0));
+                $mergedChapters = $current['completedChapters'] ?? [];
+                $mergedProgress = $current['progressByProfile'] ?? ['default' => []];
+                $finalPending = $current['pendingDays'] ?? [];
+            } elseif ($incomingResetTs > $currentResetTs) {
+                // Mesmo ano com reset manual mais recente: substitui progresso pelo estado reiniciado
+                $finalYear = $incomingYear;
+                $finalResetAt = $payload['resetAt'];
+                $newLastDay = max(0, (int)($payload['lastCompletedDay'] ?? 0));
+                $mergedChapters = array_values(array_unique($payload['completedChapters'] ?? []));
+                $mergedProgress = is_array($payload['progressByProfile'] ?? null) ? $payload['progressByProfile'] : ['default' => []];
+                $finalPending = is_array($payload['pendingDays'] ?? null) ? $payload['pendingDays'] : [];
+            } elseif ($currentResetTs > $incomingResetTs) {
+                // Reset no servidor é mais recente: ignora progresso antigo do cliente
+                $finalYear = $currentYear;
+                $finalResetAt = $current['resetAt'];
+                $newLastDay = max(0, (int)($current['lastCompletedDay'] ?? 0));
+                $mergedChapters = $current['completedChapters'] ?? [];
+                $mergedProgress = $current['progressByProfile'] ?? ['default' => []];
+                $finalPending = $current['pendingDays'] ?? [];
+            } else {
+                // Mesmo ano e mesma geração: mesclagem não-destrutiva (sem piso 308 para 2027+)
+                $finalYear = $incomingYear;
+                $finalResetAt = $current['resetAt'] ?? null;
+                $minFloor = ($finalYear === 2026 && $currentResetTs === 0) ? 308 : 0;
+                $currentLastDay = (int)($current['lastCompletedDay'] ?? $minFloor);
+                $incomingLastDay = (int)($payload['lastCompletedDay'] ?? 0);
+                $newLastDay = max($currentLastDay, $incomingLastDay, $minFloor);
+
+                $chaptersSet = [];
+                foreach (($current['completedChapters'] ?? []) as $ch) { $chaptersSet[$ch] = true; }
+                foreach (($payload['completedChapters'] ?? []) as $ch) { $chaptersSet[$ch] = true; }
+                $mergedChapters = array_keys($chaptersSet);
+
+                $mergedProgress = $current['progressByProfile'] ?? ['default' => []];
+                if (isset($payload['progressByProfile']) && is_array($payload['progressByProfile'])) {
+                    foreach ($payload['progressByProfile'] as $pId => $days) {
+                        if (!isset($mergedProgress[$pId]) || !is_array($mergedProgress[$pId])) $mergedProgress[$pId] = [];
+                        foreach ($days as $dId => $dData) {
+                            $isCompleted = !empty($dData['completed']);
+                            $mergedProgress[$pId][$dId] = [
+                                'completed' => $isCompleted || (!empty($mergedProgress[$pId][$dId]['completed'])),
+                                'completedAt' => $dData['completedAt'] ?? ($mergedProgress[$pId][$dId]['completedAt'] ?? date('c'))
+                            ];
+                        }
+                    }
+                }
+
+                $finalPending = is_array($payload['pendingDays'] ?? null) ? $payload['pendingDays'] : [];
+                $pendingLookup = array_flip(array_map('strval', $finalPending));
+
+                for ($d = 1; $d <= $newLastDay; $d++) {
+                    $dKey = (string)$d;
+                    if (isset($pendingLookup[$dKey])) {
+                        if (empty($mergedProgress['default'][$dKey]['completed'])) {
+                            $mergedProgress['default'][$dKey] = [
+                                'completed' => false,
+                                'completedAt' => null
+                            ];
+                        }
+                    } elseif (!isset($mergedProgress['default'][$dKey]) || empty($mergedProgress['default'][$dKey]['completed'])) {
+                        $mergedProgress['default'][$dKey] = [
+                            'completed' => true,
+                            'completedAt' => date('c')
+                        ];
+                    }
+                }
+            }
+
             $mergedData = [
-                'version' => 4,
+                'version' => 5,
+                'planYear' => $finalYear,
+                'resetAt' => $finalResetAt,
                 'familyCode' => $payload['familyCode'] ?? ($current['familyCode'] ?? 'DEVOCIONAL-SYNC-RAFAEL'),
                 'lastCompletedDay' => $newLastDay,
-                'pendingDays' => $payload['pendingDays'] ?? [],
+                'pendingDays' => $finalPending,
                 'completedChapters' => $mergedChapters,
+                'completedYearsByProfile' => $mergedBadges,
                 'updatedAt' => date('c'),
                 'profiles' => array_values($profilesMap),
                 'activeProfileId' => $payload['activeProfileId'] ?? ($current['activeProfileId'] ?? 'default'),

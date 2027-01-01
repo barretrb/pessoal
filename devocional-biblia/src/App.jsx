@@ -18,6 +18,7 @@ import PlanoDevocionalOnboardingModal from './components/PlanoDevocionalOnboardi
 import SelecaoPerfilScreen from './components/SelecaoPerfilScreen';
 import PersonalizarDashboardModal from './components/PersonalizarDashboardModal';
 import UsoFeaturesModal from './components/UsoFeaturesModal';
+import ConquistasAnuaisModal from './components/ConquistasAnuaisModal';
 
 import initialDays from './data/plano365.json';
 import lucasData from './data/lucas_nvt.json';
@@ -35,17 +36,29 @@ export default function App() {
   const [theme, setTheme] = useState(savedSettings.theme || 'light');
   const [redLetterEnabled, setRedLetterEnabled] = useState(savedSettings.redLetters ?? true);
 
-  const [profiles, setProfiles] = useState(() => storage.getProfiles());
   const [activeProfileId, setActiveProfileId] = useState(() => storage.getActiveProfileId());
+  const [initialRollover] = useState(() => {
+    const startId = storage.getActiveProfileId() || 'default';
+    return storage.ensureYearRollover(initialDays, startId);
+  });
+
+  const [profiles, setProfiles] = useState(() => storage.getProfiles());
   const [profileModalOpen, setProfileModalOpen] = useState(false);
+  const [achievementsModalOpen, setAchievementsModalOpen] = useState(false);
 
   const activeProfile = profiles.find(p => p.id === activeProfileId) || profiles[0] || { name: 'Rafael', avatar: '👨', role: 'admin' };
 
-  const [dashboardLayout, setDashboardLayout] = useState(() => storage.getDashboardLayout(activeProfileId));
-  const [days, setDays] = useState(() => storage.getProgress(initialDays, activeProfileId));
-  const [chapterProgress, setChapterProgress] = useState(() => storage.getChapterProgress(activeProfileId));
+  const [activePlanYear, setActivePlanYear] = useState(() =>
+    initialRollover?.activeYear || storage.getActivePlanYear(activeProfileId)
+  );
+  const [planYearState, setPlanYearState] = useState(() => storage.getPlanYearState(activeProfileId));
+  const [completedYears, setCompletedYears] = useState(() => storage.getCompletedYears(activeProfileId));
 
-  const todayDay = getTodayDay(days) || days[327] || days[305];
+  const [dashboardLayout, setDashboardLayout] = useState(() => storage.getDashboardLayout(activeProfileId));
+  const [days, setDays] = useState(() => storage.getProgress(initialDays, activeProfileId, activePlanYear));
+  const [chapterProgress, setChapterProgress] = useState(() => storage.getChapterProgress(activeProfileId, activePlanYear));
+
+  const todayDay = getTodayDay(days) || days[0];
   const currentDayId = todayDay.id;
 
   const isRafael = activeProfile?.id === 'default' || activeProfile?.name?.trim().toLowerCase() === 'rafael' || activeProfile?.role === 'admin';
@@ -56,7 +69,7 @@ export default function App() {
 
   const [selectedDayId, setSelectedDayId] = useState(currentDayId);
   const currentDayData = days.find(d => d.id === selectedDayId) || todayDay;
-  const currentDayReading = currentDayData?.readings?.[0] ? parseReading(currentDayData.readings[0]) : { book: '1 Coríntios', chapter: '14' };
+  const currentDayReading = currentDayData?.readings?.[0] ? parseReading(currentDayData.readings[0]) : { book: 'Gênesis', chapter: '1' };
 
   const [currentView, setCurrentView] = useState('dashboard');
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -132,14 +145,57 @@ export default function App() {
     storage.saveSettings({ ...currentSettings, theme, redLetters: redLetterEnabled });
   }, [theme, redLetterEnabled]);
 
+  const syncProfileStateFromStorage = (profileId, { runRollover = false } = {}) => {
+    const targetId = profileId || 'default';
+    let rolledOver = false;
+    if (runRollover) {
+      const res = storage.ensureYearRollover(initialDays, targetId);
+      rolledOver = !!res?.rolledOver;
+    }
+    const year = storage.getActivePlanYear(targetId);
+    const nextDays = storage.getProgress(initialDays, targetId, year);
+    setProfiles([...storage.getProfiles()]);
+    setActivePlanYear(year);
+    setPlanYearState(storage.getPlanYearState(targetId));
+    setCompletedYears(storage.getCompletedYears(targetId));
+    setDays([...nextDays]);
+    setChapterProgress({ ...storage.getChapterProgress(targetId, year) });
+    setFavorites(storage.getFavorites(targetId));
+    setHighlights(storage.getHighlights(targetId));
+    setDashboardLayout(storage.getDashboardLayout(targetId));
+    if (rolledOver) {
+      const newToday = getTodayDay(nextDays) || nextDays[0];
+      if (newToday) setSelectedDayId(newToday.id);
+      cloudDbService.triggerAutoSync();
+    }
+    return rolledOver;
+  };
+
+  const checkAndAwardAnnualCompletion = (nextDays, profileId, year) => {
+    if (!Array.isArray(nextDays) || nextDays.length === 0) return;
+    if (nextDays.every(d => d.completed)) {
+      const { added, badges } = storage.recordCompletedYear(year, profileId, {
+        completedAt: new Date().toISOString(),
+        daysCompleted: nextDays.length,
+        totalDays: nextDays.length
+      });
+      setCompletedYears(badges);
+      if (added) {
+        try {
+          confetti({
+            particleCount: 140,
+            spread: 100,
+            origin: { y: 0.55 }
+          });
+        } catch (e) {}
+      }
+    }
+  };
+
   const handleSelectProfile = (newId) => {
     setActiveProfileId(newId);
     storage.setActiveProfileId(newId);
-    setDays(storage.getProgress(initialDays, newId));
-    setChapterProgress(storage.getChapterProgress(newId));
-    setFavorites(storage.getFavorites(newId));
-    setHighlights(storage.getHighlights(newId));
-    setDashboardLayout(storage.getDashboardLayout(newId));
+    syncProfileStateFromStorage(newId, { runRollover: true });
   };
 
   const handleSelectProfileRequest = (targetProfile) => {
@@ -178,7 +234,7 @@ export default function App() {
     const ok = storage.updateAdminPin(newPin);
     setProfiles([...storage.getProfiles()]);
     if (ok) {
-      cloudDbService.pushToCloud();
+      cloudDbService.syncNow();
     }
     return ok;
   };
@@ -224,20 +280,34 @@ export default function App() {
     handleSelectProfile(currentActive);
   };
 
+  const handleResetCurrentYear = () => {
+    const targetId = activeProfileId || 'default';
+    storage.resetAnnualPlanProgress(targetId, activePlanYear, {
+      archiveIfComplete: true,
+      defaultDays: initialDays
+    });
+    syncProfileStateFromStorage(targetId, { runRollover: false });
+    const freshDays = storage.getProgress(initialDays, targetId, activePlanYear);
+    const freshToday = getTodayDay(freshDays) || freshDays[0];
+    if (freshToday) setSelectedDayId(freshToday.id);
+    cloudDbService.syncNow();
+  };
+
+  const handleDismissRolloverBanner = () => {
+    const targetId = activeProfileId || 'default';
+    const nextState = storage.dismissRolloverBanner(activePlanYear, targetId);
+    setPlanYearState({ ...nextState });
+  };
+
   const handleDataSyncedFromCloud = () => {
-    const profs = storage.getProfiles();
     const actId = storage.getActiveProfileId();
-    setProfiles(profs);
     setActiveProfileId(actId);
-    setDays([...storage.getProgress(initialDays, actId)]);
-    setChapterProgress({ ...storage.getChapterProgress(actId) });
-    setFavorites(storage.getFavorites(actId));
-    setHighlights(storage.getHighlights(actId));
-    setDashboardLayout(storage.getDashboardLayout(actId));
+    syncProfileStateFromStorage(actId, { runRollover: true });
   };
 
   const getProfileProgressStats = (pId) => {
-    const pDays = storage.getProgress(initialDays, pId);
+    const year = storage.getActivePlanYear(pId);
+    const pDays = storage.getProgress(initialDays, pId, year);
     const completedDays = pDays.filter(d => d.completed).length;
     return {
       completedDays,
@@ -245,14 +315,34 @@ export default function App() {
     };
   };
 
+  const getProfileCompletedYears = (pId) => {
+    return storage.getCompletedYears(pId);
+  };
+
   useEffect(() => {
+    if (initialRollover?.rolledOver) {
+      cloudDbService.triggerAutoSync();
+    }
+
     cloudDbService.fetchAndMergeLatest().then(updated => {
       if (updated) handleDataSyncedFromCloud();
     });
     telemetryService.fetchCloudTelemetry();
 
+    const checkRolloverIfNeeded = () => {
+      const actId = storage.getActiveProfileId();
+      if (actId) {
+        const res = storage.ensureYearRollover(initialDays, actId);
+        if (res?.rolledOver) {
+          syncProfileStateFromStorage(actId, { runRollover: false });
+          cloudDbService.triggerAutoSync();
+        }
+      }
+    };
+
     const handleFocusSync = () => {
       if (document.visibilityState === 'visible') {
+        checkRolloverIfNeeded();
         cloudDbService.fetchAndMergeLatest().then(updated => {
           if (updated) handleDataSyncedFromCloud();
         });
@@ -265,6 +355,7 @@ export default function App() {
 
     const pollInterval = setInterval(() => {
       if (document.visibilityState === 'visible') {
+        checkRolloverIfNeeded();
         cloudDbService.fetchAndMergeLatest().then(updated => {
           if (updated) handleDataSyncedFromCloud();
         });
@@ -298,42 +389,50 @@ export default function App() {
 
   const handleToggleComplete = (dayId, status) => {
     telemetryService.track('day_completed', { dayId, status });
-    storage.saveDayProgress(dayId, status, activeProfileId);
+    storage.saveDayProgress(dayId, status, activeProfileId, activePlanYear);
     supabaseSyncService.saveDayProgress(dayId, status);
 
     const targetDay = days.find(d => d.id === dayId);
     if (targetDay) {
-      const updatedCh = storage.setDayChaptersProgress(targetDay.readings, status, activeProfileId);
+      const updatedCh = storage.setDayChaptersProgress(targetDay.readings, status, activeProfileId, activePlanYear);
       setChapterProgress({ ...updatedCh });
       targetDay.readings.forEach(r => {
         const p = parseReading(r);
         supabaseSyncService.saveChapterProgress(p.book, p.chapter, status);
       });
     }
-    setDays(prevDays => 
-      prevDays.map(d => d.id === dayId ? { ...d, completed: status, completedAt: status ? new Date().toISOString() : null } : d)
+    const nextDays = days.map(d =>
+      d.id === dayId ? { ...d, completed: status, completedAt: status ? new Date().toISOString() : null } : d
     );
+    setDays(nextDays);
+    if (status) {
+      checkAndAwardAnnualCompletion(nextDays, activeProfileId, activePlanYear);
+    }
     cloudDbService.triggerAutoSync();
   };
 
   const handleToggleChapter = (chapterName, status) => {
     telemetryService.track('chapter_completed', { chapter: chapterName, status });
-    const updated = storage.saveChapterProgress(chapterName, status, activeProfileId);
+    const updated = storage.saveChapterProgress(chapterName, status, activeProfileId, activePlanYear);
     setChapterProgress({ ...updated });
 
     const p = parseReading(chapterName);
     supabaseSyncService.saveChapterProgress(p.book, p.chapter, status);
 
     const matchingDays = days.filter(d => d.readings && d.readings.includes(chapterName));
+    let nextDays = days;
+    let anyDayNewlyCompleted = false;
+
     matchingDays.forEach(matchingDay => {
       const allCompleted = matchingDay.readings.every(r => 
         r === chapterName ? status : !!updated[r]?.completed
       );
       
       if (allCompleted && !matchingDay.completed) {
-        storage.saveDayProgress(matchingDay.id, true, activeProfileId);
+        storage.saveDayProgress(matchingDay.id, true, activeProfileId, activePlanYear);
         supabaseSyncService.saveDayProgress(matchingDay.id, true);
-        setDays(prev => prev.map(d => d.id === matchingDay.id ? { ...d, completed: true, completedAt: new Date().toISOString() } : d));
+        nextDays = nextDays.map(d => d.id === matchingDay.id ? { ...d, completed: true, completedAt: new Date().toISOString() } : d);
+        anyDayNewlyCompleted = true;
         try {
           confetti({
             particleCount: 85,
@@ -342,11 +441,18 @@ export default function App() {
           });
         } catch (e) {}
       } else if (!allCompleted && matchingDay.completed) {
-        storage.saveDayProgress(matchingDay.id, false, activeProfileId);
+        storage.saveDayProgress(matchingDay.id, false, activeProfileId, activePlanYear);
         supabaseSyncService.saveDayProgress(matchingDay.id, false);
-        setDays(prev => prev.map(d => d.id === matchingDay.id ? { ...d, completed: false, completedAt: null } : d));
+        nextDays = nextDays.map(d => d.id === matchingDay.id ? { ...d, completed: false, completedAt: null } : d);
       }
     });
+
+    if (nextDays !== days) {
+      setDays(nextDays);
+      if (anyDayNewlyCompleted) {
+        checkAndAwardAnnualCompletion(nextDays, activeProfileId, activePlanYear);
+      }
+    }
 
     cloudDbService.syncNow();
   };
@@ -417,6 +523,10 @@ export default function App() {
 
   const completedDaysCount = days.filter(d => d.completed).length;
   const savedTotalCount = (favorites?.length || 0) + Object.keys(highlights || {}).length;
+  const showRolloverBanner = Boolean(
+    planYearState?.rolledOverFrom &&
+      planYearState?.rolloverBannerDismissedForYear !== activePlanYear
+  );
 
   return (
     <div className="min-h-screen w-full max-w-[100vw] overflow-x-clip transition-colors duration-200 bg-[#F9FAFB] dark:bg-[#09090B] sepia:bg-[#F5EFE6] text-zinc-900 dark:text-zinc-100 sepia:text-[#2C221E] flex flex-col font-sans">
@@ -436,6 +546,7 @@ export default function App() {
         onOpenStudyInfo={handleOpenStudyInfo}
         onOpenMaps={() => setMapasModalData({ isOpen: true, placeId: null })}
         onOpenFavorites={openFavoritesLibrary}
+        onOpenAchievements={() => setAchievementsModalOpen(true)}
         onOpenMetrics={() => setUsageMetricsOpen(true)}
         onOpenCustomize={() => setCustomizeModalOpen(true)}
         onOpenProfiles={() => setProfileModalOpen(true)}
@@ -443,6 +554,7 @@ export default function App() {
         activeBookName={activeBookName}
         activeBooksLabel={activeBooksLabel}
         activeProfile={activeProfile}
+        completedYears={completedYears}
         favoritesCount={savedTotalCount}
         pendingDayId={pendingDayId}
         theme={theme}
@@ -463,6 +575,7 @@ export default function App() {
         onOpenReaderToday={() => handleSelectDay(currentDayId)}
         onScrollToCalendar={handleScrollToCalendar}
         activeProfile={activeProfile}
+        completedYears={completedYears}
         activeBookName={activeBookName}
         activeBooksLabel={activeBooksLabel}
         favoritesCount={savedTotalCount}
@@ -471,6 +584,7 @@ export default function App() {
         onOpenMaps={() => setMapasModalData({ isOpen: true, placeId: null })}
         onOpenBibleNav={() => setBibleNavOpen(true)}
         onOpenStudyInfo={handleOpenStudyInfo}
+        onOpenAchievements={() => setAchievementsModalOpen(true)}
         onOpenMetrics={() => setUsageMetricsOpen(true)}
         onOpenCustomize={() => setCustomizeModalOpen(true)}
         onOpenFavorites={openFavoritesLibrary}
@@ -533,6 +647,12 @@ export default function App() {
                 });
               }}
               onOptInPlan={handleAcceptPlan}
+              activePlanYear={activePlanYear}
+              completedYears={completedYears}
+              showRolloverBanner={showRolloverBanner}
+              rolledOverFromYear={planYearState?.rolledOverFrom || null}
+              onDismissRolloverBanner={handleDismissRolloverBanner}
+              onOpenAchievements={() => setAchievementsModalOpen(true)}
             />
           ) : (
             <LeitorBiblico
@@ -612,6 +732,21 @@ export default function App() {
         onUpdateProfile={handleUpdateProfile}
         onLogout={handleLogout}
         getProfileProgressStats={getProfileProgressStats}
+        getProfileCompletedYears={getProfileCompletedYears}
+        activePlanYear={activePlanYear}
+        currentDayId={currentDayId}
+        onResetCurrentYear={handleResetCurrentYear}
+        onOpenAchievements={() => setAchievementsModalOpen(true)}
+      />
+
+      <ConquistasAnuaisModal
+        isOpen={achievementsModalOpen}
+        onClose={() => setAchievementsModalOpen(false)}
+        activeProfile={activeProfile}
+        activePlanYear={activePlanYear}
+        completedYears={completedYears}
+        completedDaysCount={completedDaysCount}
+        onResetCurrentYear={handleResetCurrentYear}
       />
 
       <PinAuthModal

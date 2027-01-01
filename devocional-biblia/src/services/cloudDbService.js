@@ -20,32 +20,39 @@ export const cloudDbService = {
     const profiles = storage.getProfiles();
     const activeProfileId = storage.getActiveProfileId();
     const cloudConfig = storage.getCloudConfig();
+    const planYear = storage.getActivePlanYear('default');
+    const yearState = storage.getPlanYearState('default');
 
     const progressByProfile = {};
     const chaptersByProfile = {};
     const favoritesByProfile = {};
     const highlightsByProfile = {};
-    const layoutByProfile = {};
+    const completedYearsByProfile = {};
 
     profiles.forEach(p => {
-      const pKey = storage._resolveKey('devocional_plano_progress_v1', p.id);
-      const chKey = storage._resolveKey('devocional_chapters_progress_v1', p.id);
+      const pKey = storage._resolveYearKey('devocional_plano_progress_v1', p.id, planYear);
+      const chKey = storage._resolveYearKey('devocional_chapters_progress_v1', p.id, planYear);
       const favKey = storage._resolveKey('devocional_favorites_v1', p.id);
       const hiKey = storage._resolveKey('devocional_highlights_v1', p.id);
-      const layKey = storage._resolveKey('devocional_dashboard_layout_v1', p.id);
 
       try {
         progressByProfile[p.id] = JSON.parse(localStorage.getItem(pKey) || '{}');
         chaptersByProfile[p.id] = JSON.parse(localStorage.getItem(chKey) || '{}');
         favoritesByProfile[p.id] = JSON.parse(localStorage.getItem(favKey) || '[]');
         highlightsByProfile[p.id] = JSON.parse(localStorage.getItem(hiKey) || '{}');
-        layoutByProfile[p.id] = JSON.parse(localStorage.getItem(layKey) || '{}');
+        const badges = storage.getCompletedYears(p.id);
+        if (badges.length > 0) {
+          completedYearsByProfile[p.id] = badges.map(b => ({
+            y: b.year,
+            at: typeof b.completedAt === 'string' ? b.completedAt.slice(0, 10) : `${b.year}-12-31`
+          }));
+        }
       } catch (e) {}
     });
 
-    // Determina dinamicamente o maior dia concluído do Rafael (mínimo 299)
+    // Determina dinamicamente o maior dia concluído do Rafael no ciclo atual
     const rafaelProgress = progressByProfile['default'] || {};
-    let maxCompletedDay = 308;
+    let maxCompletedDay = (planYear === 2026 && !yearState?.resetAt) ? 308 : 0;
     Object.entries(rafaelProgress).forEach(([dId, dData]) => {
       if (dData && dData.completed) {
         const num = Number(dId);
@@ -55,15 +62,22 @@ export const cloudDbService = {
       }
     });
 
-    // Identifica eventuais dias desmarcados (pendências intencionais abaixo do maxCompletedDay)
+    // Identifica dias ainda não concluídos abaixo do maxCompletedDay (evita preencher dias pulados)
     const pendingDays = [];
     for (let d = 1; d <= maxCompletedDay; d++) {
-      if (rafaelProgress[d] && rafaelProgress[d].completed === false) {
-        pendingDays.push(d);
+      const entry = rafaelProgress[d];
+      if (planYear === 2026 && !yearState?.resetAt) {
+        if (entry && entry.completed === false) {
+          pendingDays.push(d);
+        }
+      } else {
+        if (!entry || entry.completed !== true) {
+          pendingDays.push(d);
+        }
       }
     }
 
-    // Lista compacta de capítulos lidos do Rafael
+    // Lista compacta de capítulos lidos do Rafael no ano ativo
     const rafaelChapters = chaptersByProfile['default'] || {};
     const completedChapters = Object.entries(rafaelChapters)
       .filter(([_, cData]) => cData && cData.completed)
@@ -73,17 +87,20 @@ export const cloudDbService = {
     const compactProgress = {};
     Object.entries(rafaelProgress).forEach(([dId, dData]) => {
       const num = Number(dId);
-      if (num >= 300 || dData?.completed === false) {
+      if (num > Math.max(0, maxCompletedDay - 2) || dData?.completed === false) {
         compactProgress[dId] = dData;
       }
     });
 
     return {
-      version: 3,
+      version: 5,
+      planYear,
+      ...(yearState?.resetAt ? { resetAt: yearState.resetAt } : {}),
       familyCode: cloudConfig.familyCode || 'DEVOCIONAL-SYNC-RAFAEL',
       lastCompletedDay: maxCompletedDay,
       pendingDays,
-      completedChapters: completedChapters.slice(-30), // Guarda os últimos 30 capítulos completados na nuvem
+      completedChapters: completedChapters.slice(-15),
+      completedYearsByProfile,
       updatedAt: new Date().toISOString(),
       profiles: profiles.map(p => ({
         id: p.id,
@@ -105,9 +122,17 @@ export const cloudDbService = {
     };
   },
 
-  // Aplica dados da nuvem com mesclagem inteligente e não-destrutiva
+  // Aplica dados da nuvem com mesclagem inteligente, ano-a-ano e não-destrutiva
   applyCloudPayload(payload) {
-    if (!payload || (!payload.profiles && !payload.lastCompletedDay)) return false;
+    if (
+      !payload ||
+      (!payload.profiles &&
+        payload.lastCompletedDay === undefined &&
+        !payload.planYear &&
+        !payload.completedYearsByProfile)
+    ) {
+      return false;
+    }
 
     try {
       if (Array.isArray(payload.profiles)) {
@@ -130,82 +155,38 @@ export const cloudDbService = {
         storage.saveProfiles(mergedProfiles);
       }
 
-      // 1. Garantir que os dias concluídos do Rafael (até o lastCompletedDay) estejam marcados
-      const targetLastDay = Math.max(Number(payload.lastCompletedDay) || 305, 305);
-      const defKey = storage._resolveKey('devocional_plano_progress_v1', 'default');
-      const defStored = localStorage.getItem(defKey);
-      const defParsed = defStored ? JSON.parse(defStored) : {};
+      const remoteYear = Number(payload.planYear) || 2026;
+      const localYear = storage.getActivePlanYear('default');
+      const localYearState = storage.getPlanYearState('default') || {};
 
-      const pendingSet = new Set(Array.isArray(payload.pendingDays) ? payload.pendingDays : []);
-
-      for (let day = 1; day <= targetLastDay; day++) {
-        if (pendingSet.has(day)) {
-          defParsed[day] = { completed: false, completedAt: null };
-        } else if (!defParsed[day] || !defParsed[day].completed) {
-          defParsed[day] = {
-            completed: true,
-            completedAt: defParsed[day]?.completedAt || `2026-10-${String(Math.min(day - 273, 26)).padStart(2, '0')}`
-          };
-        }
+      // 0. Mesclagem de Selos de Leitura Anual Concluída (sempre preservados entre anos)
+      if (payload.completedYearsByProfile && typeof payload.completedYearsByProfile === 'object') {
+        Object.entries(payload.completedYearsByProfile).forEach(([pId, list]) => {
+          if (Array.isArray(list)) {
+            const existing = storage.getCompletedYears(pId);
+            const normalizedIncoming = list.map(item =>
+              typeof item === 'number'
+                ? { year: item }
+                : {
+                    year: item.year ?? item.y,
+                    completedAt: item.completedAt || item.at,
+                    daysCompleted: item.daysCompleted || 365,
+                    totalDays: item.totalDays || 365
+                  }
+            );
+            storage.saveCompletedYears([...existing, ...normalizedIncoming], pId);
+          }
+        });
       }
-      localStorage.setItem(defKey, JSON.stringify(defParsed));
-
-      // 2. Mesclagem de Progresso explícito de Dias (Se concluído em qualquer lugar, permanece concluído)
-      if (payload.progressByProfile) {
-        Object.entries(payload.progressByProfile).forEach(([pId, data]) => {
-          const key = storage._resolveKey('devocional_plano_progress_v1', pId);
-          const localStored = localStorage.getItem(key);
-          const localParsed = localStored ? JSON.parse(localStored) : {};
-          
-          const merged = { ...localParsed };
-          Object.entries(data || {}).forEach(([id, dRemote]) => {
-            const dLocal = localParsed?.[id];
-            const isCompleted = !!(dRemote?.completed || dLocal?.completed);
-            merged[id] = {
-              completed: isCompleted,
-              completedAt: dRemote?.completed ? dRemote.completedAt : (dLocal?.completedAt || null)
-            };
-          });
-
-          localStorage.setItem(key, JSON.stringify(merged));
+      if (remoteYear === 2026 && Number(payload.lastCompletedDay) >= 365) {
+        storage.recordCompletedYear(2026, 'default', {
+          completedAt: '2026-12-31T23:59:59.000Z',
+          daysCompleted: 365,
+          totalDays: 365
         });
       }
 
-      // 3. Mesclagem de Capítulos Lidos
-      const chKey = storage._resolveKey('devocional_chapters_progress_v1', 'default');
-      const chStored = localStorage.getItem(chKey);
-      const chParsed = chStored ? JSON.parse(chStored) : {};
-
-      if (Array.isArray(payload.completedChapters)) {
-        payload.completedChapters.forEach(ch => {
-          chParsed[ch] = { completed: true, completedAt: chParsed[ch]?.completedAt || new Date().toISOString() };
-        });
-      }
-      if (targetLastDay >= 308) {
-        ['João 16', 'João 17', 'João 18', 'João 19', 'João 20', 'João 21'].forEach(ch => {
-          if (!chParsed[ch]) chParsed[ch] = { completed: true, completedAt: '2026-11-04T23:59:59.000Z' };
-        });
-      }
-
-      if (payload.chaptersByProfile) {
-        Object.entries(payload.chaptersByProfile).forEach(([pId, data]) => {
-          const profileChKey = storage._resolveKey('devocional_chapters_progress_v1', pId);
-          const pStored = localStorage.getItem(profileChKey);
-          const pParsed = pStored ? JSON.parse(pStored) : {};
-          Object.entries(data || {}).forEach(([chName, cRemote]) => {
-            if (cRemote?.completed) {
-              pParsed[chName] = { completed: true, completedAt: cRemote.completedAt || new Date().toISOString() };
-            }
-          });
-          localStorage.setItem(profileChKey, JSON.stringify(pParsed));
-        });
-      } else {
-        localStorage.setItem(chKey, JSON.stringify(chParsed));
-      }
-
-
-
-      // 3. Mesclagem de Favoritos (união por chave)
+      // 1. Mesclagem de Favoritos (união por chave, independente do ano)
       if (payload.favoritesByProfile) {
         Object.entries(payload.favoritesByProfile).forEach(([pId, data]) => {
           const key = storage._resolveKey('devocional_favorites_v1', pId);
@@ -225,7 +206,7 @@ export const cloudDbService = {
         });
       }
 
-      // 4. Marcação de Marca-textos (Highlights)
+      // 2. Mesclagem de Marca-textos (Highlights, independente do ano)
       if (payload.highlightsByProfile) {
         Object.entries(payload.highlightsByProfile).forEach(([pId, data]) => {
           const key = storage._resolveKey('devocional_highlights_v1', pId);
@@ -235,8 +216,137 @@ export const cloudDbService = {
         });
       }
 
+      // 3. Proteção contra regressão de ano: se a nuvem ainda está num ano anterior (ex.: 2026)
+      // e o aparelho já virou para o novo ano (ex.: 2027), NÃO sobrescreve a contagem do novo ano!
+      if (remoteYear < localYear) {
+        const config = storage.getCloudConfig();
+        config.lastSyncedAt = new Date().toISOString();
+        storage.saveCloudConfig(config);
+        return true;
+      }
+
+      // Se a nuvem avançou para um ano mais novo, atualiza o ano ativo local
+      if (remoteYear > localYear) {
+        storage.savePlanYearState(
+          {
+            ...localYearState,
+            activeYear: remoteYear,
+            resetAt: payload.resetAt || null,
+            rolledOverFrom: localYear,
+            rolledOverAt: new Date().toISOString()
+          },
+          'default'
+        );
+      }
+
+      const remoteResetTs = payload.resetAt ? new Date(payload.resetAt).getTime() : 0;
+      const localResetTs =
+        remoteYear === localYear && localYearState?.resetAt
+          ? new Date(localYearState.resetAt).getTime()
+          : 0;
+
+      // Se o reset local for mais recente que o estado remoto do mesmo ano, preserva o reset local
+      if (remoteYear === localYear && localResetTs > remoteResetTs) {
+        return true;
+      }
+
+      const shouldReplaceForRemoteReset = remoteYear > localYear || remoteResetTs > localResetTs;
+      if (remoteResetTs > localResetTs) {
+        storage.savePlanYearState(
+          {
+            ...localYearState,
+            activeYear: remoteYear,
+            resetAt: payload.resetAt
+          },
+          'default'
+        );
+      }
+
+      // 4. Progresso dos dias do ano-alvo (sem piso legado 305 para 2027+)
+      const targetLastDay =
+        remoteYear === 2026 && !remoteResetTs
+          ? Math.max(Number(payload.lastCompletedDay) || 305, 305)
+          : Math.max(Number(payload.lastCompletedDay) || 0, 0);
+
+      const defKey = storage._resolveYearKey('devocional_plano_progress_v1', 'default', remoteYear);
+      const defStored = shouldReplaceForRemoteReset ? null : localStorage.getItem(defKey);
+      const defParsed = defStored ? JSON.parse(defStored) : {};
+
+      const pendingSet = new Set(Array.isArray(payload.pendingDays) ? payload.pendingDays.map(Number) : []);
+
+      for (let day = 1; day <= targetLastDay; day++) {
+        if (pendingSet.has(day)) {
+          if (shouldReplaceForRemoteReset || !defParsed[day]?.completed) {
+            defParsed[day] = { completed: false, completedAt: null };
+          }
+        } else if (!defParsed[day] || !defParsed[day].completed) {
+          defParsed[day] = {
+            completed: true,
+            completedAt: defParsed[day]?.completedAt || payload.updatedAt || new Date().toISOString()
+          };
+        }
+      }
+      localStorage.setItem(defKey, JSON.stringify(defParsed));
+
+      // 5. Mesclagem de Progresso explícito de Dias
+      if (payload.progressByProfile) {
+        Object.entries(payload.progressByProfile).forEach(([pId, data]) => {
+          const key = storage._resolveYearKey('devocional_plano_progress_v1', pId, remoteYear);
+          const localStored = shouldReplaceForRemoteReset ? null : localStorage.getItem(key);
+          const localParsed = localStored ? JSON.parse(localStored) : {};
+
+          const merged = { ...localParsed };
+          Object.entries(data || {}).forEach(([id, dRemote]) => {
+            const dLocal = localParsed?.[id];
+            const isCompleted = shouldReplaceForRemoteReset
+              ? !!dRemote?.completed
+              : !!(dRemote?.completed || dLocal?.completed);
+            merged[id] = {
+              completed: isCompleted,
+              completedAt: dRemote?.completed ? dRemote.completedAt : (dLocal?.completedAt || null)
+            };
+          });
+
+          localStorage.setItem(key, JSON.stringify(merged));
+        });
+      }
+
+      // 6. Mesclagem de Capítulos Lidos do ano-alvo
+      const chKey = storage._resolveYearKey('devocional_chapters_progress_v1', 'default', remoteYear);
+      const chStored = shouldReplaceForRemoteReset ? null : localStorage.getItem(chKey);
+      const chParsed = chStored ? JSON.parse(chStored) : {};
+
+      if (Array.isArray(payload.completedChapters)) {
+        payload.completedChapters.forEach(ch => {
+          chParsed[ch] = { completed: true, completedAt: chParsed[ch]?.completedAt || new Date().toISOString() };
+        });
+      }
+      if (remoteYear === 2026 && !remoteResetTs && targetLastDay >= 308) {
+        ['João 16', 'João 17', 'João 18', 'João 19', 'João 20', 'João 21'].forEach(ch => {
+          if (!chParsed[ch]) chParsed[ch] = { completed: true, completedAt: '2026-11-04T23:59:59.000Z' };
+        });
+      }
+
+      if (payload.chaptersByProfile) {
+        Object.entries(payload.chaptersByProfile).forEach(([pId, data]) => {
+          const profileChKey = storage._resolveYearKey('devocional_chapters_progress_v1', pId, remoteYear);
+          const pStored = shouldReplaceForRemoteReset ? null : localStorage.getItem(profileChKey);
+          const pParsed = pStored ? JSON.parse(pStored) : {};
+          Object.entries(data || {}).forEach(([chName, cRemote]) => {
+            if (cRemote?.completed) {
+              pParsed[chName] = { completed: true, completedAt: cRemote.completedAt || new Date().toISOString() };
+            }
+          });
+          localStorage.setItem(profileChKey, JSON.stringify(pParsed));
+        });
+      } else {
+        localStorage.setItem(chKey, JSON.stringify(chParsed));
+      }
+
       const config = storage.getCloudConfig();
+      config.planYear = remoteYear;
       config.lastCompletedDay = targetLastDay;
+      if (payload.resetAt) config.resetAt = payload.resetAt;
       config.lastSyncedAt = payload.updatedAt || new Date().toISOString();
       storage.saveCloudConfig(config);
 
@@ -245,6 +355,10 @@ export const cloudDbService = {
       console.error("Erro ao aplicar dados da nuvem:", e);
       return false;
     }
+  },
+
+  pushToCloud(onSyncSuccess = null) {
+    return this.syncNow(onSyncSuccess);
   },
 
   // Sincronização Imediata sob Demanda (sem debounce)
@@ -334,8 +448,21 @@ export const cloudDbService = {
         if (hRes.ok) {
           const json = await hRes.json();
           const remotePayload = json?.data;
-          if (remotePayload && (remotePayload.profiles || remotePayload.lastCompletedDay || remotePayload.completedChapters)) {
-            return this.applyCloudPayload(remotePayload);
+          if (
+            remotePayload &&
+            (remotePayload.profiles ||
+              remotePayload.lastCompletedDay !== undefined ||
+              remotePayload.completedChapters ||
+              remotePayload.planYear ||
+              remotePayload.completedYearsByProfile)
+          ) {
+            const remoteYear = Number(remotePayload.planYear) || 2026;
+            const localYear = storage.getActivePlanYear('default');
+            const applied = this.applyCloudPayload(remotePayload);
+            if (applied && remoteYear < localYear) {
+              this.triggerAutoSync();
+            }
+            return applied;
           }
         }
       } catch (hErr) {}
@@ -353,8 +480,21 @@ export const cloudDbService = {
         if (res.ok) {
           const json = await res.json();
           const remotePayload = json?.data;
-          if (remotePayload && (remotePayload.profiles || remotePayload.lastCompletedDay || remotePayload.completedChapters)) {
-            return this.applyCloudPayload(remotePayload);
+          if (
+            remotePayload &&
+            (remotePayload.profiles ||
+              remotePayload.lastCompletedDay !== undefined ||
+              remotePayload.completedChapters ||
+              remotePayload.planYear ||
+              remotePayload.completedYearsByProfile)
+          ) {
+            const remoteYear = Number(remotePayload.planYear) || 2026;
+            const localYear = storage.getActivePlanYear('default');
+            const applied = this.applyCloudPayload(remotePayload);
+            if (applied && remoteYear < localYear) {
+              this.triggerAutoSync();
+            }
+            return applied;
           }
         }
       } catch (netErr) {}

@@ -13,7 +13,11 @@ import {
   Edit2,
   Calendar,
   Sparkles,
-  LogOut
+  LogOut,
+  Trophy,
+  Award,
+  RotateCcw,
+  AlertTriangle
 } from 'lucide-react';
 
 const AVATAR_OPTIONS = ['👨', '👩', '👦', '👧', '👴', '👵', '✝️', '📖', '🕊️', '❤️'];
@@ -29,7 +33,12 @@ export default function PerfilModal({
   onUpdateAdminPin,
   onUpdateProfile,
   onLogout,
-  getProfileProgressStats
+  getProfileProgressStats,
+  getProfileCompletedYears,
+  activePlanYear = new Date().getFullYear(),
+  currentDayId = 1,
+  onResetCurrentYear,
+  onOpenAchievements
 }) {
   const [isCreating, setIsCreating] = useState(false);
   const [newName, setNewName] = useState('');
@@ -41,11 +50,14 @@ export default function PerfilModal({
   const [newPinValue, setNewPinValue] = useState('');
   const [pinSuccessMsg, setPinSuccessMsg] = useState(false);
   const [pinErrorMsg, setPinErrorMsg] = useState('');
+  const [confirmingReset, setConfirmingReset] = useState(false);
+  const [resetDoneMsg, setResetDoneMsg] = useState(false);
 
   if (!isOpen) return null;
 
   const activeProfile = profiles.find(p => p.id === activeProfileId) || profiles[0];
   const isAdmin = activeProfile?.role === 'admin';
+  const activeBadges = getProfileCompletedYears ? getProfileCompletedYears(activeProfile?.id) : [];
 
   const handleCreate = (e) => {
     e.preventDefault();
@@ -112,6 +124,7 @@ export default function PerfilModal({
               const isActive = p.id === activeProfileId;
               const isTargetAdmin = p.role === 'admin';
               const stats = getProfileProgressStats ? getProfileProgressStats(p.id) : { completedDays: 0, percent: 0 };
+              const pBadges = getProfileCompletedYears ? getProfileCompletedYears(p.id) : [];
 
               return (
                 <div
@@ -128,7 +141,7 @@ export default function PerfilModal({
                       {p.avatar || '👤'}
                     </span>
                     <div className="min-w-0">
-                      <div className="flex items-center space-x-2">
+                      <div className="flex items-center space-x-2 flex-wrap gap-y-1">
                         <span className="font-bold text-sm text-zinc-900 dark:text-zinc-100 truncate">
                           {p.name}
                         </span>
@@ -149,9 +162,23 @@ export default function PerfilModal({
                       </div>
                       
                       <p className="text-xs text-zinc-500 dark:text-zinc-400 flex items-center space-x-1 mt-0.5">
-                        <BookOpen className="w-3.5 h-3.5 text-amber-500" />
-                        <span>{stats.completedDays} de 365 dias ({stats.percent}%)</span>
+                        <BookOpen className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                        <span>{stats.completedDays} de 365 dias ({stats.percent}%) • {activePlanYear}</span>
                       </p>
+
+                      {pBadges.length > 0 && (
+                        <div className="flex items-center flex-wrap gap-1 mt-1.5">
+                          {pBadges.map(b => (
+                            <span
+                              key={b.year}
+                              className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100/90 dark:bg-amber-500/20 text-amber-900 dark:text-amber-300 border border-amber-300/80 dark:border-amber-500/40"
+                            >
+                              <Trophy className="w-2.5 h-2.5 text-amber-600 dark:text-amber-400" />
+                              <span>Concluído {b.year}</span>
+                            </span>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </div>
 
@@ -183,8 +210,8 @@ export default function PerfilModal({
             })}
           </div>
 
-          {/* Seção de Preferências: Plano Devocional Anual vs Modo Livre */}
-          <div className="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-800/90 shadow-2xs space-y-2.5">
+          {/* Seção de Preferências: Plano Devocional Anual vs Modo Livre + Reinício de Ciclo */}
+          <div className="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-800/90 shadow-2xs space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
                 <div className="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center">
@@ -192,7 +219,7 @@ export default function PerfilModal({
                 </div>
                 <div>
                   <h4 className="text-xs font-bold text-zinc-900 dark:text-zinc-100">
-                    Plano Devocional Anual
+                    Plano Devocional Anual ({activePlanYear})
                   </h4>
                   <p className="text-[10px] text-zinc-500 dark:text-zinc-400">
                     Para o perfil ativo: <strong>{activeProfile?.name}</strong>
@@ -211,9 +238,15 @@ export default function PerfilModal({
 
             <p className="text-[11px] text-zinc-600 dark:text-zinc-300 leading-relaxed">
               {activeProfile?.planOptIn !== false
-                ? `Seu plano está ativo ${activeProfile?.planStartDate ? `desde ${activeProfile.planStartDate}` : 'desde 01/01/2026'}. As metas diárias e o calendário estão visíveis.`
+                ? `Ciclo ${activePlanYear} ativo ${activeProfile?.planStartDate ? `desde ${activeProfile.planStartDate.split('-').reverse().join('/')}` : `desde 01/01/${activePlanYear}`}. A contagem reinicia automaticamente a cada virada de ano (1º de janeiro).`
                 : 'O plano devocional está oculto. Você tem acesso livre à Bíblia completa, aos comentários teológicos e ao Arqueamento BibleArc sem metas ou atrasos.'}
             </p>
+
+            {resetDoneMsg && (
+              <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-[11px] font-semibold">
+                ✓ Contagem de {activePlanYear} reiniciada! Seus selos, favoritos e grifos foram preservados.
+              </div>
+            )}
 
             <button
               type="button"
@@ -224,11 +257,11 @@ export default function PerfilModal({
                   onUpdateProfile(activeProfile.id, {
                     planOptIn: willEnable,
                     planStartDate: willEnable ? todayStr : null,
-                    startDayId: willEnable ? 306 : null
+                    startDayId: willEnable ? (currentDayId || 1) : null
                   });
                 }
               }}
-              className={`w-full py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center space-x-1.5 shadow-2xs ${
+              className={`w-full py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center space-x-1.5 shadow-2xs cursor-pointer ${
                 activeProfile?.planOptIn !== false
                   ? 'bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-700 dark:hover:bg-zinc-600 text-zinc-700 dark:text-zinc-200'
                   : 'bg-amber-500 hover:bg-amber-600 text-white shadow-amber-500/20'
@@ -241,6 +274,68 @@ export default function PerfilModal({
                   : 'Ativar Plano Devocional a partir de Hoje'}
               </span>
             </button>
+
+            {/* Conquistas e Reinício Manual do Ciclo */}
+            <div className="pt-2 border-t border-zinc-100 dark:border-zinc-700/70 space-y-2">
+              {onOpenAchievements && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onOpenAchievements();
+                  }}
+                  className="w-full py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100/80 dark:bg-amber-500/15 dark:hover:bg-amber-500/25 text-amber-900 dark:text-amber-300 border border-amber-300/70 dark:border-amber-500/35 text-xs font-bold flex items-center justify-center space-x-1.5 transition-colors cursor-pointer"
+                >
+                  <Award className="w-3.5 h-3.5" />
+                  <span>
+                    Ver Selos Anuais {activeBadges.length > 0 ? `(${activeBadges.map(b => b.year).join(', ')})` : ''}
+                  </span>
+                </button>
+              )}
+
+              {activeProfile?.planOptIn !== false && onResetCurrentYear && (
+                confirmingReset ? (
+                  <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 space-y-2">
+                    <div className="flex items-start space-x-2">
+                      <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                      <p className="text-[11px] text-amber-950 dark:text-amber-200 leading-relaxed">
+                        Reiniciar a contagem de <strong>{activePlanYear}</strong> para 0/365? Seus selos de anos concluídos, favoritos e destaques não serão apagados.
+                      </p>
+                    </div>
+                    <div className="flex items-center justify-end space-x-2">
+                      <button
+                        type="button"
+                        onClick={() => setConfirmingReset(false)}
+                        className="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-zinc-600 dark:text-zinc-300 cursor-pointer"
+                      >
+                        Cancelar
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onResetCurrentYear();
+                          setConfirmingReset(false);
+                          setResetDoneMsg(true);
+                          setTimeout(() => setResetDoneMsg(false), 3000);
+                        }}
+                        className="px-3 py-1 rounded-lg text-[11px] font-bold bg-amber-600 hover:bg-amber-700 text-white cursor-pointer"
+                      >
+                        Sim, reiniciar {activePlanYear}
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setConfirmingReset(true)}
+                    className="w-full py-2 px-3 rounded-xl bg-zinc-50 hover:bg-zinc-100 dark:bg-zinc-900/70 dark:hover:bg-zinc-700/70 text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700 text-xs font-semibold flex items-center justify-center space-x-1.5 transition-colors cursor-pointer"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+                    <span>Reiniciar contagem de {activePlanYear}</span>
+                  </button>
+                )
+              )}
+            </div>
           </div>
 
           {/* Seção Exclusiva do Admin: Alterar PIN de Segurança */}

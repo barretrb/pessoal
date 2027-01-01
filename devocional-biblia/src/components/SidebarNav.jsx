@@ -14,7 +14,8 @@ import {
   Calendar,
   PanelLeftClose,
   PanelLeftOpen,
-  SlidersHorizontal
+  SlidersHorizontal,
+  Trophy
 } from 'lucide-react';
 import { telemetryService } from '../services/telemetryService';
 
@@ -28,6 +29,7 @@ export default function SidebarNav({
   onOpenStudyInfo,
   onOpenMaps,
   onOpenFavorites,
+  onOpenAchievements,
   onOpenMetrics,
   onOpenCustomize,
   onOpenProfiles,
@@ -35,6 +37,7 @@ export default function SidebarNav({
   activeBookName = '1 Coríntios',
   activeBooksLabel,
   activeProfile,
+  completedYears = [],
   favoritesCount = 0,
   pendingDayId,
   theme,
@@ -213,6 +216,30 @@ export default function SidebarNav({
               </span>
             )}
           </button>
+
+          {onOpenAchievements && (
+            <button
+              onClick={onOpenAchievements}
+              className={navItemClass(false)}
+              title={
+                collapsed
+                  ? completedYears.length > 0
+                    ? `Selos Anuais (${completedYears.map(b => b.year).join(', ')})`
+                    : 'Conquistas & Ciclo Anual'
+                  : undefined
+              }
+            >
+              <span className={`flex items-center ${collapsed ? '' : 'space-x-2.5'}`}>
+                <Trophy className={`w-4 h-4 shrink-0 ${completedYears.length > 0 ? 'text-amber-500' : ''}`} />
+                {!collapsed && <span>Selos Anuais</span>}
+              </span>
+              {!collapsed && completedYears.length > 0 && (
+                <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-md bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300">
+                  {completedYears[completedYears.length - 1].year}
+                </span>
+              )}
+            </button>
+          )}
 
           {onOpenCustomize && (
             <button
