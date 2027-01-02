@@ -213,7 +213,7 @@ export default function NavegacaoBibliaModal({
                             >
                               <span>{chNum}</span>
                               {isDone && (
-                                <span className="absolute top-0 right-0.5 text-[8px] text-emerald-600 dark:text-emerald-400 font-black">✓</span>
+                                <span className="absolute top-0 right-0.5 text-[8px] text-emerald-600 dark:text-emerald-400 font-semibold">✓</span>
                               )}
                             </button>
                           );

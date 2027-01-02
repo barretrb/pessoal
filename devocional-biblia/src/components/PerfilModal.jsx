@@ -99,7 +99,7 @@ export default function PerfilModal({
               <Users className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-base text-zinc-900 dark:text-zinc-50">
+              <h3 className="font-semibold text-base text-zinc-900 dark:text-zinc-50">
                 Gerenciamento de Contas
               </h3>
               <p className="text-xs text-zinc-500 dark:text-zinc-400">
@@ -146,7 +146,7 @@ export default function PerfilModal({
                           {p.name}
                         </span>
                         {isTargetAdmin && (
-                          <span className="inline-flex items-center space-x-1 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500 text-white shadow-2xs">
+                          <span className="inline-flex items-center space-x-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500 text-white shadow-2xs">
                             <ShieldCheck className="w-3 h-3" />
                             <span>Admin</span>
                           </span>
@@ -227,7 +227,7 @@ export default function PerfilModal({
                 </div>
               </div>
 
-              <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
+              <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
                 activeProfile?.planOptIn !== false
                   ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
                   : 'bg-zinc-100 text-zinc-600 dark:bg-zinc-700 dark:text-zinc-300'

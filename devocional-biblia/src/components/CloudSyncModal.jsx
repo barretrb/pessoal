@@ -162,7 +162,7 @@ export default function CloudSyncModal({
               <Database className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-base text-zinc-900 dark:text-zinc-50">
+              <h3 className="font-semibold text-base text-zinc-900 dark:text-zinc-50">
                 Banco de Dados & Nuvem
               </h3>
               <p className="text-xs text-zinc-500 dark:text-zinc-400">
@@ -309,7 +309,7 @@ export default function CloudSyncModal({
           <button
             onClick={handleSyncNow}
             disabled={isSyncing}
-            className="w-full py-3 rounded-2xl bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-900 font-extrabold text-xs shadow-lg transition-all flex items-center justify-center space-x-2 disabled:opacity-50"
+            className="w-full py-3 rounded-2xl bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-900 font-semibold text-xs shadow-lg transition-all flex items-center justify-center space-x-2 disabled:opacity-50"
           >
             <RefreshCw className={`w-4 h-4 ${isSyncing ? 'animate-spin' : ''}`} />
             <span>{isSyncing ? 'Sincronizando Nuvem...' : 'Sincronizar Todos os Dados Agora'}</span>

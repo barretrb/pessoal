@@ -169,7 +169,7 @@ export default function ConquistasAnuaisModal({
             <div>
               <h3
                 id="conquistas-modal-title"
-                className="font-extrabold text-base sm:text-lg text-zinc-950 dark:text-zinc-50 sepia:text-[#2C221E] tracking-tight"
+                className="font-semibold text-base sm:text-lg text-zinc-950 dark:text-zinc-50 sepia:text-[#2C221E] tracking-tight"
               >
                 Conquistas & Ciclos Anuais
               </h3>
@@ -225,7 +225,7 @@ export default function ConquistasAnuaisModal({
                       <div className="flex items-center gap-3.5 min-w-0">
                         <AnnualSealMedallion year={badge.year} />
                         <div className="min-w-0">
-                          <h4 className="text-sm sm:text-base font-extrabold text-zinc-950 dark:text-amber-50 sepia:text-[#2C221E] tracking-tight truncate">
+                          <h4 className="text-sm sm:text-base font-semibold text-zinc-950 dark:text-amber-50 sepia:text-[#2C221E] tracking-tight truncate">
                             Bíblia Completa • {badge.year}
                           </h4>
                           <p className="text-xs text-zinc-600 dark:text-zinc-300 sepia:text-[#5C493E] mt-0.5 leading-snug">

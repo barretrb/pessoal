@@ -51,7 +51,7 @@ export default function ImagensHistoricasModal({ isOpen, onClose }) {
             </div>
             <div>
               <div className="flex items-center gap-1.5 flex-wrap">
-                <h2 className="text-sm sm:text-lg font-black text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
+                <h2 className="text-sm sm:text-lg font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
                   <span>Acervo Histórico & Arqueológico Bíblico</span>
                 </h2>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-300/40">
@@ -148,7 +148,7 @@ export default function ImagensHistoricasModal({ isOpen, onClose }) {
 
                     <div>
                       <span className="text-[10px] text-zinc-300 font-mono font-semibold block">{item.date}</span>
-                      <h4 className="font-black text-base sm:text-lg text-white drop-shadow-md leading-tight">
+                      <h4 className="font-semibold text-base sm:text-lg text-white drop-shadow-md leading-tight">
                         {item.title}
                       </h4>
                     </div>
@@ -176,7 +176,7 @@ export default function ImagensHistoricasModal({ isOpen, onClose }) {
 
                   {/* Nota Arqueológica e Referências Bíblicas */}
                   <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800 space-y-2">
-                    <div className="flex items-center space-x-1.5 text-amber-800 dark:text-amber-300 font-black text-xs">
+                    <div className="flex items-center space-x-1.5 text-amber-800 dark:text-amber-300 font-semibold text-xs">
                       <BookOpen className="w-3.5 h-3.5 shrink-0" />
                       <span>{item.bibleRef}</span>
                     </div>

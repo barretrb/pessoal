@@ -32,7 +32,7 @@ export default function PinAuthModal({
           <Lock className="w-6 h-6" />
         </div>
 
-        <h3 className="font-extrabold text-base text-zinc-900 dark:text-zinc-100">
+        <h3 className="font-semibold text-base text-zinc-900 dark:text-zinc-100">
           Acesso Protegido
         </h3>
         <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 mb-4">

@@ -85,7 +85,7 @@ export default function PersonalizarDashboardModal({
               <Sliders className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-base text-zinc-50">
+              <h3 className="font-semibold text-base text-zinc-50">
                 Personalizar Tela Inicial
               </h3>
               <p className="text-xs text-zinc-400">
@@ -145,7 +145,7 @@ export default function PersonalizarDashboardModal({
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center space-x-1.5 shrink-0 transition-all ${
                         isHidden 
                           ? 'bg-zinc-800 text-zinc-400 border border-zinc-700 hover:text-zinc-200' 
-                          : 'bg-amber-500 text-zinc-950 shadow-sm hover:bg-amber-400 font-extrabold'
+                          : 'bg-amber-500 text-zinc-950 shadow-sm hover:bg-amber-400 font-semibold'
                       }`}
                       title={isHidden ? "Caixa Ocultada (Clique para exibir)" : "Caixa Visível (Clique para ocultar)"}
                     >
@@ -203,7 +203,7 @@ export default function PersonalizarDashboardModal({
 
           <button
             onClick={onClose}
-            className="inline-flex items-center space-x-1.5 px-6 py-2.5 bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-black rounded-xl shadow-md transition-all active:scale-95"
+            className="inline-flex items-center space-x-1.5 px-6 py-2.5 bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-semibold rounded-xl shadow-md transition-all active:scale-95"
           >
             <Check className="w-4 h-4 stroke-[3]" />
             <span>Pronto</span>

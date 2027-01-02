@@ -20,7 +20,7 @@ export default function PlanoDevocionalOnboardingModal({
           <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-600 to-orange-500 flex items-center justify-center text-white shadow-lg shadow-orange-500/20 mb-3">
             <Sparkles className="w-6 h-6" />
           </div>
-          <h2 className="text-xl sm:text-2xl font-black text-zinc-900 dark:text-zinc-50 sepia:text-[#433422] tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-semibold text-zinc-900 dark:text-zinc-50 sepia:text-[#433422] tracking-tight">
             Bem-vindo(a), {profileName || 'Leitor'}!
           </h2>
           <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 sepia:text-[#76634c] mt-1 leading-relaxed">
@@ -42,7 +42,7 @@ export default function PlanoDevocionalOnboardingModal({
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center space-x-2">
-                  <h3 className="font-extrabold text-sm sm:text-base text-zinc-900 dark:text-zinc-100 sepia:text-[#433422]">
+                  <h3 className="font-semibold text-sm sm:text-base text-zinc-900 dark:text-zinc-100 sepia:text-[#433422]">
                     Sim, iniciar o Plano Devocional
                   </h3>
                   <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-amber-500 text-white shrink-0">

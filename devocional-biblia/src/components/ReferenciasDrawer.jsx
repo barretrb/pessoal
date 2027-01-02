@@ -104,7 +104,7 @@ export default function ReferenciasDrawer({
         {sourceText && (
           <div className="px-4 sm:px-5 py-3.5 bg-amber-50/70 dark:bg-amber-950/30 border-b border-amber-200/70 dark:border-amber-900/40 shrink-0">
             <div className="flex items-center justify-between gap-2 mb-1">
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-800 dark:text-amber-300">
                 Texto Base • {verseKey}
               </span>
               <span className="text-[10px] font-medium text-amber-700/80 dark:text-amber-400/80">

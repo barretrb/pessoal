@@ -301,7 +301,7 @@ export default function Dashboard({
                   {completedYearsSorted.map(b => (
                     <span
                       key={b.year}
-                      className="inline-flex items-center px-1.5 py-0.2 rounded-md bg-amber-500/20 dark:bg-amber-400/20 text-amber-900 dark:text-amber-200 text-[10px] font-extrabold tracking-tight"
+                      className="inline-flex items-center px-1.5 py-0.2 rounded-md bg-amber-500/20 dark:bg-amber-400/20 text-amber-900 dark:text-amber-200 text-[10px] font-semibold tracking-tight"
                     >
                       {b.year}
                     </span>

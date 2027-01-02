@@ -230,7 +230,7 @@ export default function UsoFeaturesModal({ isOpen, onClose, activeProfile }) {
               >
                 <span>{u.avatar || '👤'}</span>
                 <span className="font-bold">{u.name}:</span>
-                <span className="font-extrabold text-amber-600 dark:text-amber-400">{u.totalInteractions}</span>
+                <span className="font-bold text-amber-600 dark:text-amber-400">{u.totalInteractions}</span>
                 <span className="text-[10px] text-zinc-400">({u.percentOfTotal}%)</span>
               </div>
             ))}

@@ -81,7 +81,7 @@ export default function EstudoLivroModal({
             <BookMarked className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <h2 className="text-sm sm:text-base font-black tracking-tight text-zinc-900 dark:text-zinc-50 sepia:text-[#433422] truncate">
+            <h2 className="text-sm sm:text-base font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 sepia:text-[#433422] truncate">
               Bíblia de Estudos • Panorama Teológico
             </h2>
             <p className="text-[11px] text-zinc-500 dark:text-zinc-400 sepia:text-[#76634c] truncate">
@@ -153,7 +153,7 @@ export default function EstudoLivroModal({
             >
               <div className="flex items-center space-x-2 truncate">
                 <span className="text-amber-600 dark:text-amber-400">Livro Atual:</span>
-                <span className="text-zinc-900 dark:text-zinc-50 font-extrabold">{currentBook.name}</span>
+                <span className="text-zinc-900 dark:text-zinc-50 font-semibold">{currentBook.name}</span>
                 <span className="text-xs text-zinc-500 dark:text-zinc-400 font-normal">({currentBook.category} • {currentBook.testament})</span>
               </div>
               <ChevronDown className={`w-4 h-4 text-zinc-400 transition-transform ${showBookPicker ? 'rotate-180' : ''}`} />
@@ -234,7 +234,7 @@ export default function EstudoLivroModal({
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
                   {currentBook.testament} • {currentBook.category}
                 </span>
-                <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-50 mt-0.5">
+                <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 mt-0.5">
                   {currentBook.name}
                 </h1>
                 <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">

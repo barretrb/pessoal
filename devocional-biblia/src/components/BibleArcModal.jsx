@@ -168,7 +168,7 @@ export default function BibleArcModal({
             <div className="w-6 h-6 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-xs shadow-2xs shrink-0">
               ⌒
             </div>
-            <h3 className="font-extrabold text-sm sm:text-base text-zinc-900 dark:text-zinc-100 truncate">
+            <h3 className="font-semibold text-sm sm:text-base text-zinc-900 dark:text-zinc-100 truncate">
               {chapterStudy.chapterTitle}
             </h3>
           </div>
@@ -251,7 +251,7 @@ export default function BibleArcModal({
               </div>
             ) : (
               <div className="min-w-0 flex-1">
-                <h4 className="font-extrabold text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 truncate">
+                <h4 className="font-semibold text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 truncate">
                   {activeTheme.themeTitle}
                 </h4>
                 <p className="text-[11px] text-indigo-600 dark:text-indigo-400 font-semibold truncate">
@@ -309,7 +309,7 @@ export default function BibleArcModal({
             >
               <Layers className="w-3.5 h-3.5 shrink-0" />
               <span>Diagrama</span>
-              <span className="text-[10px] px-1 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-extrabold">
+              <span className="text-[10px] px-1 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-semibold">
                 {arcs.length}
               </span>
             </button>
@@ -488,7 +488,7 @@ export default function BibleArcModal({
                     >
                       <div className="flex items-start space-x-3">
                         {/* Badge do Número da Proposição */}
-                        <div className={`w-7 h-7 rounded-xl flex items-center justify-center font-extrabold text-xs shrink-0 shadow-2xs ${
+                        <div className={`w-7 h-7 rounded-xl flex items-center justify-center font-semibold text-xs shrink-0 shadow-2xs ${
                           isMain 
                             ? 'bg-amber-500 text-white' 
                             : 'bg-indigo-600 text-white'
@@ -499,7 +499,7 @@ export default function BibleArcModal({
                         {/* Texto Completo da Proposição */}
                         <div className="min-w-0 flex-1 space-y-1">
                           {isMain && (
-                            <span className="inline-flex items-center space-x-1 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-200 border border-amber-300/40">
+                            <span className="inline-flex items-center space-x-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-200 border border-amber-300/40">
                               <Star className="w-3 h-3 fill-amber-500" />
                               <span>Tese Central do Texto</span>
                             </span>
@@ -562,7 +562,7 @@ export default function BibleArcModal({
                   <BookOpen className="w-4 h-4" />
                   <span>O Fluxo de Pensamento do Autor Sagrado</span>
                 </span>
-                <h4 className="font-extrabold text-sm sm:text-base text-indigo-950 dark:text-indigo-100">
+                <h4 className="font-semibold text-sm sm:text-base text-indigo-950 dark:text-indigo-100">
                   {activeTheme.themeTitle}
                 </h4>
                 <p className="text-xs text-zinc-600 dark:text-zinc-400">
@@ -591,7 +591,7 @@ export default function BibleArcModal({
                   <Heart className="w-4 h-4 fill-emerald-500 text-emerald-500" />
                   <span>Como Isso Transforma Minha Vida Hoje</span>
                 </span>
-                <h4 className="font-extrabold text-sm sm:text-base text-emerald-950 dark:text-emerald-100">
+                <h4 className="font-semibold text-sm sm:text-base text-emerald-950 dark:text-emerald-100">
                   Aplicação Prática da Verdade
                 </h4>
               </div>
