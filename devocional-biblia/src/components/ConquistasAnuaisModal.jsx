@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   X,
   Trophy,
@@ -73,11 +73,35 @@ export default function ConquistasAnuaisModal({
 }) {
   const [confirmingReset, setConfirmingReset] = useState(false);
   const [resetSuccess, setResetSuccess] = useState(false);
-  const [copiedYear, setCopiedYear] = useState(null);
+  const [shareFeedback, setShareFeedback] = useState(null);
+
+  const handleClose = useCallback(() => {
+    setConfirmingReset(false);
+    onClose();
+  }, [onClose]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        handleClose();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, handleClose]);
 
   if (!isOpen) return null;
 
-  const progressPercent = Math.min(100, Math.round((completedDaysCount / 365) * 100));
+  const rawPercent = (completedDaysCount / 365) * 100;
+  const progressBarWidth =
+    completedDaysCount <= 0 ? 0 : Math.min(100, Math.max(rawPercent, 2));
+  const progressPercentLabel =
+    completedDaysCount <= 0
+      ? '0%'
+      : rawPercent < 1
+        ? `${rawPercent.toFixed(1).replace('.', ',')}%`
+        : `${Math.min(100, Math.round(rawPercent))}%`;
   const sortedBadges = [...completedYears].sort((a, b) => b.year - a.year);
 
   const handleConfirmReset = () => {
@@ -89,29 +113,53 @@ export default function ConquistasAnuaisModal({
     setTimeout(() => setResetSuccess(false), 3000);
   };
 
+  const showShareFeedback = (year, status) => {
+    setShareFeedback({ year, status });
+    setTimeout(() => {
+      setShareFeedback(prev => (prev?.year === year ? null : prev));
+    }, 2400);
+  };
+
   const handleShareBadge = async (badge, completedDateStr) => {
     const shareText = `Concluí a leitura completa da Bíblia em ${badge.year} (${badge.daysCompleted || 365} dias • finalizado em ${completedDateStr}) no Devocional 365!`;
-    try {
-      if (typeof navigator !== 'undefined' && navigator.share) {
+    if (typeof navigator !== 'undefined' && navigator.share) {
+      try {
         await navigator.share({
           title: `Bíblia Completa • ${badge.year}`,
           text: shareText
         });
         return;
+      } catch (e) {
+        if (e?.name === 'AbortError') return;
+        console.warn('Falha no navigator.share, tentando clipboard:', e);
       }
+    }
+
+    try {
       if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(shareText);
-        setCopiedYear(badge.year);
-        setTimeout(() => setCopiedYear(null), 2200);
+        showShareFeedback(badge.year, 'copied');
+        return;
       }
-    } catch (e) {
-      // Cancelamento do diálogo de compartilhamento pelo usuário
+      showShareFeedback(badge.year, 'error');
+    } catch (err) {
+      console.warn('Falha ao copiar conquista para a área de transferência:', err);
+      showShareFeedback(badge.year, 'error');
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm animate-in fade-in">
-      <div className="bg-white dark:bg-[#141417] sepia:bg-[#FAF6F0] rounded-3xl max-w-lg w-full shadow-2xl border border-zinc-200 dark:border-zinc-800 sepia:border-[#E6DBC8] overflow-hidden flex flex-col max-h-[92vh]">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm animate-in fade-in"
+      onClick={handleClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="conquistas-modal-title"
+    >
+      <div
+        className="bg-white dark:bg-[#141417] sepia:bg-[#FAF6F0] rounded-3xl max-w-lg w-full shadow-2xl border border-zinc-200 dark:border-zinc-800 sepia:border-[#E6DBC8] overflow-hidden flex flex-col max-h-[92vh]"
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Cabeçalho */}
         <div className="p-5 border-b border-zinc-200/80 dark:border-zinc-800 sepia:border-[#E6DBC8] flex items-center justify-between bg-gradient-to-br from-amber-500/12 via-amber-500/5 to-transparent">
           <div className="flex items-center gap-3">
@@ -119,7 +167,10 @@ export default function ConquistasAnuaisModal({
               <Trophy className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-base sm:text-lg text-zinc-950 dark:text-zinc-50 sepia:text-[#2C221E] tracking-tight">
+              <h3
+                id="conquistas-modal-title"
+                className="font-extrabold text-base sm:text-lg text-zinc-950 dark:text-zinc-50 sepia:text-[#2C221E] tracking-tight"
+              >
                 Conquistas & Ciclos Anuais
               </h3>
               <p className="text-xs text-zinc-500 dark:text-zinc-400 sepia:text-[#6E5A4F]">
@@ -133,12 +184,10 @@ export default function ConquistasAnuaisModal({
 
           <button
             type="button"
-            onClick={() => {
-              setConfirmingReset(false);
-              onClose();
-            }}
+            onClick={handleClose}
             className="p-2 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 rounded-xl cursor-pointer"
             title="Fechar"
+            aria-label="Fechar modal"
           >
             <X className="w-5 h-5" />
           </button>
@@ -166,7 +215,7 @@ export default function ConquistasAnuaisModal({
                     typeof badge.completedAt === 'string' && badge.completedAt.length >= 10
                       ? formatDateBR(badge.completedAt.slice(0, 10), false, true)
                       : `31/12/${badge.year}`;
-                  const isCopied = copiedYear === badge.year;
+                  const feedback = shareFeedback?.year === badge.year ? shareFeedback.status : null;
 
                   return (
                     <div
@@ -188,11 +237,24 @@ export default function ConquistasAnuaisModal({
                       <button
                         type="button"
                         onClick={() => handleShareBadge(badge, completedDateStr)}
-                        className="p-2 rounded-xl border border-amber-400/30 bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 transition-colors shrink-0 cursor-pointer"
+                        className="px-2.5 py-2 rounded-xl border border-amber-400/30 bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 transition-colors shrink-0 cursor-pointer flex items-center gap-1.5"
                         title="Compartilhar ou copiar conquista"
+                        aria-label={`Compartilhar conquista de ${badge.year}`}
                       >
-                        {isCopied ? (
-                          <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                        {feedback === 'copied' ? (
+                          <>
+                            <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                            <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+                              Copiado!
+                            </span>
+                          </>
+                        ) : feedback === 'error' ? (
+                          <>
+                            <AlertTriangle className="w-4 h-4 text-rose-500" />
+                            <span className="text-[11px] font-bold text-rose-600 dark:text-rose-400">
+                              Erro
+                            </span>
+                          </>
                         ) : (
                           <Share2 className="w-4 h-4" />
                         )}
@@ -224,7 +286,7 @@ export default function ConquistasAnuaisModal({
                 </span>
               </div>
               <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 shrink-0">
-                {progressPercent}%
+                {progressPercentLabel}
               </span>
             </div>
 
@@ -232,7 +294,7 @@ export default function ConquistasAnuaisModal({
               <div className="w-full h-2 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
                 <div
                   className="h-full rounded-full bg-emerald-600 dark:bg-emerald-400 transition-all duration-500"
-                  style={{ width: `${progressPercent}%` }}
+                  style={{ width: `${progressBarWidth}%` }}
                 />
               </div>
               <div className="flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400">
@@ -241,10 +303,10 @@ export default function ConquistasAnuaisModal({
               </div>
             </div>
 
-            <div className="flex items-start gap-2 text-[11px] text-zinc-600 dark:text-zinc-400 sepia:text-[#5C493E] leading-relaxed pt-1">
-              <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
+            <div className="flex items-center gap-2 text-[11px] text-zinc-600 dark:text-zinc-400 sepia:text-[#5C493E] pt-0.5">
+              <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
               <span>
-                Na virada de cada ano (1º de janeiro), a contagem reinicia automaticamente para um novo plano de 365 dias, preservando todos os seus selos, favoritos, grifos e estudos.
+                Em 1º de janeiro o plano reinicia para 365 dias, preservando selos, favoritos e estudos.
               </span>
             </div>
 
@@ -255,14 +317,18 @@ export default function ConquistasAnuaisModal({
               </div>
             )}
 
-            {completedDaysCount === 0 && onStartReading && (
+            {completedDaysCount < 365 && onStartReading && (
               <button
                 type="button"
                 onClick={onStartReading}
                 className="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-sm shadow-amber-500/20 transition-colors cursor-pointer"
               >
                 <BookOpen className="w-4 h-4" />
-                <span>Começar leitura de {activePlanYear}</span>
+                <span>
+                  {completedDaysCount === 0
+                    ? `Começar leitura de ${activePlanYear}`
+                    : `Continuar leitura de ${activePlanYear}`}
+                </span>
               </button>
             )}
 
