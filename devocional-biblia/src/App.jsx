@@ -747,6 +747,10 @@ export default function App() {
         completedYears={completedYears}
         completedDaysCount={completedDaysCount}
         onResetCurrentYear={handleResetCurrentYear}
+        onStartReading={() => {
+          setAchievementsModalOpen(false);
+          handleSelectDay(currentDayId);
+        }}
       />
 
       <PinAuthModal
